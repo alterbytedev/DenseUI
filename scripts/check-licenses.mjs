@@ -2,9 +2,9 @@
 // THIRD_PARTY.md in step with package.json. Run with --write to update that file.
 import { readFileSync, writeFileSync } from "node:fs";
 
-// MPL-2.0 and CC-BY are accepted for development tools only: nothing from node_modules ships with the kit.
+// MPL-2.0, CC-BY and OFL (fonts) are accepted for development tools only: nothing from node_modules ships with the kit.
 const ALWAYS = ["MIT", "MIT-0", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "BlueOak-1.0.0", "CC0-1.0", "Unlicense", "Python-2.0"];
-const DEV_ONLY = ["MPL-2.0", "CC-BY-4.0", "CC-BY-3.0"];
+const DEV_ONLY = ["MPL-2.0", "CC-BY-4.0", "CC-BY-3.0", "OFL-1.1"];
 
 const { packages } = JSON.parse(readFileSync("package-lock.json", "utf8"));
 const manifest = JSON.parse(readFileSync("package.json", "utf8"));

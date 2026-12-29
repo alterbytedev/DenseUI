@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
 import { AppShell, AppHeader, Toolbar, AppBody, Sidebar, Main, StatusBar } from "../registry/alterbyte/app-shell";
@@ -6,6 +6,8 @@ import { Button } from "../registry/alterbyte/button";
 import { Badge } from "../registry/alterbyte/badge";
 import { Input, Select, Checkbox, Field } from "../registry/alterbyte/form";
 import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyte/density";
+
+import { Console } from "./console/console";
 
 const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind"];
 
@@ -24,7 +26,7 @@ function Demo() {
     <AppShell>
       <AppHeader>
         <b>ALTERBYTE UI</b>
-        <Button variant="ghost" onClick={() => setMsg("Clicked: Help")}>Help</Button>
+        <Button variant="ghost" onClick={() => { location.hash = ""; }}>Console</Button>
         <Input aria-label="Search" placeholder="Search..." style={{ maxWidth: 360 }} />
         <Badge tone="critical">3 CRITICAL</Badge>
         <span style={{ marginLeft: "auto" }}><DensitySwitch /></span>
@@ -87,4 +89,13 @@ function Demo() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<DensityProvider><Demo /></DensityProvider>);
+const onHash = (notify: () => void) => { window.addEventListener("hashchange", notify); return () => window.removeEventListener("hashchange", notify); };
+function App() {
+  const hash = useSyncExternalStore(onHash, () => location.hash);
+  // Separate keys: the console starts at ultra, the component pages at compact.
+  return hash === "#components"
+    ? <DensityProvider key="components"><Demo /></DensityProvider>
+    : <DensityProvider key="console" defaultDensity="ultra" storageKey="ab-console-density"><Console /></DensityProvider>;
+}
+
+createRoot(document.getElementById("root")!).render(<App />);

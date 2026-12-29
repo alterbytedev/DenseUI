@@ -13,6 +13,7 @@ None of these are copied into your app.
 | Package | Version | License |
 | --- | --- | --- |
 | @axe-core/playwright | ^4.14.1 | MPL-2.0 |
+| @fontsource-variable/inter | ^6.0.1 | OFL-1.1 |
 | @playwright/test | ^1.66.1 | Apache-2.0 |
 | @tailwindcss/vite | ^4.3.5 | MIT |
 | @testing-library/dom | ^10.4.2 | MIT |

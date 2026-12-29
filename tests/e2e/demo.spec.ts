@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   problems = [];
   page.on("pageerror", (e) => problems.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
-  await page.goto("/");
+  await page.goto("/#components");
 });
 test.afterEach(() => expect(problems).toEqual([]));
 

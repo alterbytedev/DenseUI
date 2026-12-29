@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "alterbyte-ui",
+  "homepage": "https://github.com",
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:block",
+      "title": "Alterbyte UI foundation",
+      "description": "Density tokens, buttons, form fields, badges, app shell.",
+      "files": [
+        {
+          "path": "registry/alterbyte/alterbyte.css",
+          "type": "registry:file",
+          "target": "components/alterbyte/alterbyte.css"
+        },
+        {
+          "path": "registry/alterbyte/cx.ts",
+          "type": "registry:file",
+          "target": "components/alterbyte/cx.ts"
+        },
+        {
+          "path": "registry/alterbyte/button.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/button.tsx"
+        },
+        {
+          "path": "registry/alterbyte/form.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/form.tsx"
+        },
+        {
+          "path": "registry/alterbyte/badge.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/badge.tsx"
+        },
+        {
+          "path": "registry/alterbyte/density.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/density.tsx"
+        },
+        {
+          "path": "registry/alterbyte/app-shell.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/app-shell.tsx"
+        }
+      ]
+    }
+  ]
+}

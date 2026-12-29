@@ -19,7 +19,7 @@ describe("no hardcoded sizes or colors in component rules", () => {
   it("takes every height from a token", () => {
     const heights = [...rules.matchAll(/(?:^|[\s{;])(?:min-|max-)?height:\s*([^;]+);/g)].map((m) => m[1]);
     expect(heights.length).toBeGreaterThan(3);
-    expect(heights.filter((h) => !h.includes("var(--ab-") && h !== "0" && h !== "100dvh")).toEqual([]);
+    expect(heights.filter((h) => !h.includes("var(--ab-") && h !== "0" && h !== "100dvh" && h !== "var(--available-height)")).toEqual([]);
   });
   it("takes every font size and color from a token", () => {
     expect(rules.match(/font-size:\s*[\d.]+px/g)).toBeNull();
@@ -36,7 +36,7 @@ it("maps only tokens that exist into the Tailwind theme", () => {
 describe("contrast (WCAG AA)", () => {
   it.each([
     ["text", "bg"], ["text", "surface"], ["text", "subtle"], ["text", "control"], ["text", "hover"],
-    ["muted", "bg"], ["muted", "surface"], ["crit", "bg"], ["crit", "surface"],
+    ["muted", "bg"], ["muted", "zebra"], ["title-muted", "title-to"], ["table-text", "table-head"], ["table-text", "title-to"], ["text", "selected"], ["ok", "selected"], ["warn", "selected"], ["crit", "selected"], ["ok", "hover"], ["warn", "hover"], ["crit", "hover"], ["muted", "hover"], ["muted", "selected"], ["primary", "bg"], ["muted", "surface"], ["crit", "bg"], ["crit", "surface"],
     ["on-dark", "head"], ["on-dark", "bar"], ["on-dark", "primary"], ["on-dark", "dark-control"], ["on-dark", "dark-hover"], ["dark-muted", "dark-control"],
     ["on-dark", "ok"], ["on-dark", "warn"], ["on-dark", "crit"], ["on-dark", "info"], ["on-dark", "neutral"],
   ])("text %s on %s is at least 4.5", (a, b) => expect(contrast(a, b)).toBeGreaterThanOrEqual(4.5));

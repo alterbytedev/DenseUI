@@ -1,7 +1,9 @@
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
-import { AppShell, AppHeader, Toolbar, AppBody, Sidebar, Main, StatusBar } from "../registry/alterbyte/app-shell";
+import { AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar } from "../registry/alterbyte/app-shell";
+import { ChartPage, GridPage, NavigationPage, TreePage } from "./gallery";
+import { Toolbar, ToolbarButton } from "../registry/alterbyte/toolbar";
 import { Button } from "../registry/alterbyte/button";
 import { Badge } from "../registry/alterbyte/badge";
 import { Input, Select, Checkbox, Field } from "../registry/alterbyte/form";
@@ -9,7 +11,7 @@ import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyt
 
 import { Console } from "./console/console";
 
-const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind"];
+const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts"];
 
 function Demo() {
   const { density } = useDensity();
@@ -31,9 +33,9 @@ function Demo() {
         <Badge tone="critical">3 CRITICAL</Badge>
         <span style={{ marginLeft: "auto" }}><DensitySwitch /></span>
       </AppHeader>
-      <Toolbar aria-label="Actions">
-        {["Actions ▾", "Start", "Stop", "Restart", "Export CSV ▾", "Refresh"].map((x) => (
-          <Button key={x} onClick={() => setMsg(`Clicked: ${x}`)}>{x}</Button>
+      <Toolbar landmark aria-label="Actions">
+        {["Start", "Stop", "Restart", "Export CSV", "Refresh"].map((x) => (
+          <ToolbarButton key={x} onClick={() => setMsg(`Clicked: ${x}`)}>{x}</ToolbarButton>
         ))}
       </Toolbar>
       <AppBody>
@@ -82,6 +84,10 @@ function Demo() {
               <span className="text-ab-small text-ab-muted">text-ab-small text-ab-muted</span>
             </div>
           ))}
+          {page === "Data grid" && <GridPage />}
+          {page === "Tree" && <TreePage />}
+          {page === "Navigation" && <NavigationPage />}
+          {page === "Charts" && <ChartPage />}
         </Main>
       </AppBody>
       <StatusBar><span role="status">{msg}</span><span>Density: {density}</span></StatusBar>

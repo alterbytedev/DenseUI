@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "object-header",
+  "title": "Alterbyte UI object header",
+  "description": "Name, status, facts and actions of the thing on screen.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/object-header.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport type Fact = { label: string; value: ReactNode };\n\n/** Name of the thing on screen, its status, a line of facts, and actions as children. */\nexport function ObjectHeader({ title, status, facts = [], className, children, ...props }: Omit<ComponentProps<\"section\">, \"title\"> & { title: string; status?: ReactNode; facts?: Fact[] }) {\n  return (\n    <section aria-label={title} className={cx(\"ab-object\", className)} {...props}>\n      <h1>{title}</h1>\n      {status}\n      {facts.length ? <dl>{facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl> : null}\n      {children ? <div className=\"ab-object-actions\">{children}</div> : null}\n    </section>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/object-header.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

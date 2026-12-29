@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-strip",
+  "title": "Alterbyte UI stat strip",
+  "description": "One row of key figures.",
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/sparkline"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/stat-strip.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\nimport { Sparkline } from \"./sparkline\";\n\n/** One row of key figures that wraps on small screens. Put <Stat> inside. */\nexport function StatStrip({ className, children, \"aria-label\": label = \"Key figures\", ...props }: ComponentProps<\"section\">) {\n  return <section aria-label={label} className={cx(\"ab-stats\", className)} {...props}><dl>{children}</dl></section>;\n}\n\n/** `tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out. */\nexport function Stat({ label, value, unit, trend, tone, className }: { label: string; value: ReactNode; unit?: ReactNode; trend?: number[]; tone?: \"warning\" | \"critical\"; className?: string }) {\n  return (\n    <div data-tone={tone} className={cx(\"ab-stat\", className)}>\n      <dt title={label}>{label}</dt>\n      <dd>{value}{unit ? <small>{unit}</small> : null}</dd>\n      {trend ? <dd className=\"ab-stat-trend\"><Sparkline values={trend} width={36} height={16} /></dd> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/stat-strip.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

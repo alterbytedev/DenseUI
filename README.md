@@ -2,7 +2,7 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Status: v0.1 in progress. The foundation is done; data grid, tree and dialogs come next.
+Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels and charts are done. Dialogs, menus, toasts and the dark theme come next.
 
 ## Densities
 
@@ -16,14 +16,21 @@ Set it with `<html data-density="compact">`, on any container, or with `<Density
 
 ## Use it in Next.js
 
-The kit is not published yet. From a clone of this repo, in your own app:
+The kit is not published yet, so serve it from a clone of this repo:
+
+```bash
+npm install && npm run registry      # leave this running
+```
+
+Then in your own app:
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest add /path/to/alterbyte-ui/public/r/foundation.json
+npx shadcn@latest registry add @alterbyte=http://localhost:4321/r/{name}.json
+npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
 ```
 
-The files land in `components/alterbyte/`. Add one line to `app/globals.css`, next to the other imports:
+The files land in `components/alterbyte/`. A part brings along what it needs. Add one line to `app/globals.css`, next to the other imports:
 
 ```css
 @import "tailwindcss";
@@ -38,7 +45,7 @@ import { Button } from "@/components/alterbyte/button";
 
 ### Without Tailwind
 
-Copy `registry/alterbyte/` into your app and import `alterbyte.css` instead of `tailwind.css`. The components look the same.
+The grid, tabs, toolbar and chart also need the packages listed in [THIRD_PARTY.md](THIRD_PARTY.md). Copy `registry/alterbyte/` into your app and import `alterbyte.css` instead of `tailwind.css`. The components look the same.
 
 ### Tailwind utilities
 
@@ -56,7 +63,70 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 
 ## Components
 
-Button, Input, Select, Checkbox, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, Toolbar, AppBody, Sidebar, Main, StatusBar.
+| Install | Gives you |
+| --- | --- |
+| `foundation` | Button, Input, Select, Checkbox, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar |
+| `data-grid` | DataGrid: sort, filter, select (Shift for a range), pages, show and hide columns |
+| `data-table` | DataTable: read-only, with the densest rows |
+| `tree` | Tree: levels, filter, full keyboard support |
+| `tabs` | Tabs, TabList, Tab, TabPanel |
+| `toolbar` | Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator |
+| `breadcrumb` | Breadcrumb, BreadcrumbItem |
+| `object-header` | ObjectHeader: name, status, facts and actions |
+| `stat-strip` | StatStrip, Stat |
+| `panel` | Panel, PanelGrid (12 columns) |
+| `time-chart` | TimeChart, TimeChartPanel: lines or stacked areas, limit line, table view |
+| `meter`, `sparkline`, `status` | Meter, BarValue, Sparkline, StatusDot, StatusText |
+
+Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
+
+### Build a console
+
+```tsx
+"use client";
+import { AppBody, AppShell, Main, Sidebar } from "@/components/alterbyte/app-shell";
+import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
+import { Meter } from "@/components/alterbyte/meter";
+import { Panel, PanelGrid } from "@/components/alterbyte/panel";
+import { Stat, StatStrip } from "@/components/alterbyte/stat-strip";
+import { TimeChartPanel } from "@/components/alterbyte/time-chart";
+import { Tree } from "@/components/alterbyte/tree";
+
+type Host = { id: string; site: string; cpu: number };
+
+// Outside the component, so the grid does not redo its work on every render.
+const columns: GridColumn<Host>[] = [
+  { id: "id", header: "Host", value: (h) => h.id },
+  { id: "site", header: "Site", value: (h) => h.site, filter: true },
+  { id: "cpu", header: "CPU", value: (h) => h.cpu, cell: (h) => <Meter value={h.cpu} /> },
+];
+
+export function Console({ hosts, times, cpu }: { hosts: Host[]; times: string[]; cpu: number[] }) {
+  return (
+    <AppShell data-density="ultra">
+      <StatStrip>
+        <Stat label="Hosts" value={hosts.length} />
+        <Stat label="CPU" value={cpu.at(-1)} unit="%" trend={cpu} />
+      </StatStrip>
+      <AppBody>
+        <Sidebar aria-label="Sites"><Tree label="Sites" searchable nodes={[{ id: "jkt", label: "Jakarta" }]} /></Sidebar>
+        <Main>
+          <PanelGrid style={{ flex: 1, gridTemplateRows: "200px minmax(0, 1fr)" }}>
+            <TimeChartPanel span={12} title="CPU" note="%" times={times} series={[{ name: "CPU", values: cpu }]} />
+            <Panel span={12} title="Hosts">
+              <DataGrid label="Hosts" columns={columns} rows={hosts} rowId={(h) => h.id} selectable pageSize={50} />
+            </Panel>
+          </PanelGrid>
+        </Main>
+      </AppBody>
+    </AppShell>
+  );
+}
+```
+
+`demo/console/` is a full screen built only from these parts.
+
+DataGrid works on rows already in the browser. Server-side paging and virtual scrolling are not in it yet; set `pageSize` for more than a few hundred rows.
 
 ## Develop
 

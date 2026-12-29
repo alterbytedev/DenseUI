@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Alterbyte UI tabs",
+  "description": "Tabs, plain or framed like a panel. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/tabs.tsx",
+      "content": "\"use client\";\nimport type { ComponentProps } from \"react\";\nimport { Tabs as Base } from \"@base-ui/react/tabs\";\nimport { cx } from \"./cx\";\n\ntype Plain<P> = Omit<P, \"className\"> & { className?: string };\n\n/** `framed` gives it the border and title bar of a Panel. */\nexport function Tabs({ framed, className, ...props }: Plain<ComponentProps<typeof Base.Root>> & { framed?: boolean }) {\n  return <Base.Root data-framed={framed || undefined} className={cx(\"ab-tabs\", framed && \"ab-frame\", className)} {...props} />;\n}\n/** Needs an aria-label. Arrow keys switch tabs. */\nexport function TabList({ className, activateOnFocus = true, ...props }: Plain<ComponentProps<typeof Base.List>>) {\n  return <Base.List activateOnFocus={activateOnFocus} className={cx(\"ab-tablist\", className)} {...props} />;\n}\nexport function Tab({ className, ...props }: Plain<ComponentProps<typeof Base.Tab>>) {\n  return <Base.Tab className={cx(\"ab-tab\", className)} {...props} />;\n}\nexport function TabPanel({ className, ...props }: Plain<ComponentProps<typeof Base.Panel>>) {\n  return <Base.Panel className={cx(\"ab-tabpanel\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/tabs.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

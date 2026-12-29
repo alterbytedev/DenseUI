@@ -4,6 +4,9 @@ import { createContext, useCallback, useContext, useSyncExternalStore, type Reac
 export type Density = "ultra" | "compact" | "comfortable";
 export const DENSITIES: Density[] = ["ultra", "compact", "comfortable"];
 
+/** Density where an element sits. Popups render outside that place, so they need to be told. */
+export const densityOf = (el: Element) => el.closest("[data-density]")?.getAttribute("data-density") ?? undefined;
+
 const Ctx = createContext<{ density: Density; setDensity: (d: Density) => void } | null>(null);
 
 // The saved density lives in localStorage. When storage is blocked it lives here, until reload.

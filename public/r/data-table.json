@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table",
+  "title": "Alterbyte UI data table",
+  "description": "Read-only table with the densest rows.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/data-table.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport type Column<T> = {\n  id: string;\n  header: string;\n  /** Plain value: shown as is, and used by DataGrid to sort and filter. */\n  value: (row: T) => string | number | null | undefined;\n  /** Custom content. Default: the value. */\n  cell?: (row: T) => ReactNode;\n  /** \"end\" for numbers. */\n  align?: \"start\" | \"end\";\n  /** Monospace, for ids and code. */\n  mono?: boolean;\n  /** Any CSS width. */\n  width?: number | string;\n  /** Shares the free width and cuts long text with \"...\". The full value shows on hover. */\n  truncate?: boolean;\n  className?: string;\n};\n\nexport const cellClass = <T,>(c: Column<T>) => cx(c.align === \"end\" && \"ab-end\", c.mono && \"ab-mono\", c.truncate && \"ab-cut\", c.className);\nexport const cellTitle = <T,>(c: Column<T>, row: T) => (c.truncate ? String(c.value(row) ?? \"\") : undefined);\n\n/** Read-only table with the densest rows. For sorting, filters and selection use DataGrid. */\nexport function DataTable<T>({ label, columns, rows, rowId, empty = \"No data\", className }: { label: string; columns: Column<T>[]; rows: T[]; rowId: (row: T) => string; empty?: ReactNode; className?: string }) {\n  return (\n    <div role=\"group\" aria-label={`${label}, table`} tabIndex={0} className={cx(\"ab-scroll\", className)}>\n      <table className=\"ab-table\">\n        <thead><tr>{columns.map((c) => <th key={c.id} scope=\"col\" className={cx(c.align === \"end\" && \"ab-end\", c.className)} style={{ width: c.width }}>{c.header}</th>)}</tr></thead>\n        <tbody>\n          {rows.length === 0 ? <tr><td colSpan={columns.length} className=\"ab-empty\">{empty}</td></tr> : null}\n          {rows.map((row) => <tr key={rowId(row)}>{columns.map((c) => <td key={c.id} title={cellTitle(c, row)} className={cellClass(c)}>{c.cell ? c.cell(row) : c.value(row)}</td>)}</tr>)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/data-table.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

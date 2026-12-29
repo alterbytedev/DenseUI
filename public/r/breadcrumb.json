@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "title": "Alterbyte UI breadcrumb",
+  "description": "Breadcrumb for links, buttons or router links.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/breadcrumb.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\n/** Wrap the steps: `<Breadcrumb><BreadcrumbItem href=\"/\">Home</BreadcrumbItem>...</Breadcrumb>` */\nexport function Breadcrumb({ className, children, \"aria-label\": label = \"Breadcrumb\", ...props }: ComponentProps<\"nav\">) {\n  return <nav aria-label={label} className={cx(\"ab-breadcrumb\", className)} {...props}><ol>{children}</ol></nav>;\n}\n\n/** With `href` it is a link, with `onClick` a button, with neither the current page. For a router link, pass it as `render`. */\nexport function BreadcrumbItem({ href, onClick, render, children }: { href?: string; onClick?: () => void; render?: ReactNode; children?: ReactNode }) {\n  return (\n    <li>\n      {render ?? (href ? <a href={href} onClick={onClick}>{children}</a>\n        : onClick ? <button type=\"button\" onClick={onClick}>{children}</button>\n        : <span aria-current=\"page\">{children}</span>)}\n    </li>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/breadcrumb.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

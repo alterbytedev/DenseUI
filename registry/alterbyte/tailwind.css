@@ -12,10 +12,12 @@
   --spacing-ab-row: var(--ab-row);
   --spacing-ab-pad: var(--ab-pad);
   --spacing-ab-gap: var(--ab-gap);
+  --spacing-ab-data-row: var(--ab-data-row);
   --spacing-ab-side: var(--ab-side);
   --spacing-ab-icon: var(--ab-icon);
   --spacing-ab-target: var(--ab-target);
   --text-ab: var(--ab-font);
+  --text-ab-data: var(--ab-data-font);
   --text-ab-small: var(--ab-small);
 
   --color-ab-bg: var(--ab-bg);
@@ -37,4 +39,12 @@
   --color-ab-crit: var(--ab-crit);
   --color-ab-info: var(--ab-info);
   --color-ab-neutral: var(--ab-neutral);
+  --color-ab-series-1: var(--ab-series-1);
+  --color-ab-series-2: var(--ab-series-2);
+  --color-ab-series-3: var(--ab-series-3);
+  --color-ab-series-4: var(--ab-series-4);
+  --color-ab-series-5: var(--ab-series-5);
+  --color-ab-series-6: var(--ab-series-6);
+  --color-ab-series-7: var(--ab-series-7);
+  --color-ab-series-8: var(--ab-series-8);
 }

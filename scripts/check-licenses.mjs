@@ -23,17 +23,46 @@ const table = (deps = {}) => Object.keys(deps).sort().map((n) => `| ${n} | ${dep
 const head = "| Package | Version | License |\n| --- | --- | --- |\n";
 const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 const shipped = [...new Set(registry.items.flatMap((i) => i.dependencies ?? []))];
+const nameOf = (spec) => spec.replace(/(.)@[^@/]+$/, "$1");
+// Everything that lands in the user's app must pass without the development-only licenses.
+const seen = new Set();
+const visit = (name, from = "") => {
+  let base = from;
+  let key;
+  for (;;) {
+    key = `${base ? `${base}/` : ""}node_modules/${name}`;
+    if (packages[key] || !base) break;
+    base = base.includes("/node_modules/") ? base.slice(0, base.lastIndexOf("/node_modules/")) : "";
+  }
+  if (!packages[key] || seen.has(key)) return;
+  seen.add(key);
+  Object.keys(packages[key].dependencies ?? {}).forEach((d) => visit(d, key));
+};
+shipped.forEach((d) => visit(nameOf(d)));
+const unfit = [...seen].filter((k) => !allowed(packages[k].license ?? "unknown", false));
+if (unfit.length) {
+  console.error(`Not allowed in the kit itself: ${unfit.map((k) => `${k} (${packages[k].license})`).join(", ")}`);
+  process.exit(1);
+}
+const licenses = [...new Set([...seen].map((k) => packages[k].license))].sort().join(", ");
+const users = (spec) => registry.items.filter((i) => i.dependencies?.includes(spec)).map((i) => i.name).join(", ");
 const text = `# Third-party packages
 
 Made by \`npm run licenses -- --write\`. Do not edit by hand.
 
 ## Installed with the kit
 
-${shipped.length ? shipped.map((d) => `- ${d}`).join("\n") : "None. The components need only React 19, which your app already has."}
+Installed only with the components that need them. The rest needs only React 19.
+
+| Package | Version | License | Needed by |
+| --- | --- | --- | --- |
+${shipped.sort().map((d) => `| ${nameOf(d)} | ${d.slice(nameOf(d).length + 1)} | ${packages[`node_modules/${nameOf(d)}`].license} | ${users(d)} |`).join("\n")}
+
+With their own dependencies that is ${seen.size} packages, all under these licenses: ${licenses}.
 
 ## Used to develop and test the kit
 
-None of these are copied into your app.
+These stay in this repo, apart from the packages listed above.
 
 ${head}${table({ ...manifest.dependencies, ...manifest.devDependencies })}
 

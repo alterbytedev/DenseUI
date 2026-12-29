@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const DENSITIES = { ultra: { row: 24, font: 12 }, compact: { row: 28, font: 13 }, comfortable: { row: 32, font: 14 } } as const;
-const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind"];
+const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts"];
 type Density = keyof typeof DENSITIES;
 
 const setDensity = (page: Page, d: Density) => page.getByLabel("Density", { exact: true }).selectOption(d);
@@ -34,7 +34,7 @@ for (const [density, want] of Object.entries(DENSITIES) as [Density, (typeof DEN
     test("click targets are at least 24 by 24", async ({ page }) => {
       for (const name of PAGES) {
         await openPage(page, name);
-        const small = await page.locator("button, select, label.ab-check, input:not([type=checkbox])").evaluateAll((els) =>
+        const small = await page.locator("button, select, a, [role=treeitem], .ab-tree-twisty, .ab-pick label, label.ab-check, input:not([type=checkbox])").evaluateAll((els) =>
           els.filter((e) => { const r = e.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).map((e) => e.outerHTML));
         expect(small).toEqual([]);
       }
@@ -96,4 +96,36 @@ test("Tailwind utilities override the kit, and the kit overrides Tailwind's rese
   await expect(button).toHaveCSS("padding-left", "24px");
   await expect(button).toHaveCSS("border-top-width", "1px");
   await expect(button).toHaveCSS("background-color", "rgb(247, 249, 252)");
+});
+
+for (const [density, { row }] of Object.entries(DENSITIES) as [Density, (typeof DENSITIES)[Density]][]) {
+  test(`${density}: grid, tree and popup rows follow the density`, async ({ page }) => {
+    await setDensity(page, density);
+    await openPage(page, "Data grid");
+    expect(await height(page, ".ab-table-grid thead th")).toBeGreaterThanOrEqual(row);
+    expect(await height(page, ".ab-table-grid tbody td")).toBeLessThanOrEqual(row + 1);
+    await page.getByRole("button", { name: /Columns/ }).focus();
+    await page.keyboard.press("Enter");
+    const item = page.getByRole("menuitemcheckbox", { name: "Note" });
+    expect((await item.boundingBox())!.height).toBe(row); // rendered outside the density container
+    // Base UI puts focusable guards around an open menu on purpose, and popups render outside the landmarks.
+    const { violations } = await new AxeBuilder({ page }).exclude("[data-base-ui-focus-guard]").disableRules("region").analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+    await item.click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("columnheader", { name: "Note" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Columns/ })).toBeFocused();
+    await openPage(page, "Tree");
+    expect(await height(page, "[role=treeitem]")).toBe(row);
+  });
+}
+
+test("grid checkboxes move with the arrow keys", async ({ page }) => {
+  await openPage(page, "Data grid");
+  await page.getByLabel("Select host-001").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await expect(page.getByLabel("Select host-002")).toBeChecked();
+  await page.getByRole("region", { name: "Hosts" }).getByRole("button", { name: "Restart" }).click();
+  await expect(page.getByText("Restarted host-002")).toBeVisible();
 });

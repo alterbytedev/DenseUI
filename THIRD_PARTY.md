@@ -4,18 +4,29 @@ Made by `npm run licenses -- --write`. Do not edit by hand.
 
 ## Installed with the kit
 
-None. The components need only React 19, which your app already has.
+Installed only with the components that need them. The rest needs only React 19.
+
+| Package | Version | License | Needed by |
+| --- | --- | --- | --- |
+| @base-ui/react | ^1.10.0 | MIT | data-grid, tabs, toolbar |
+| @tanstack/react-table | ^9.3.8 | MIT | data-grid |
+| react-is | ^19.0.0 | MIT | time-chart |
+| recharts | ^3.11.3 | MIT | time-chart |
+
+With their own dependencies that is 49 packages, all under these licenses: BSD-3-Clause, ISC, MIT, MIT AND ISC AND BSD-3-Clause.
 
 ## Used to develop and test the kit
 
-None of these are copied into your app.
+These stay in this repo, apart from the packages listed above.
 
 | Package | Version | License |
 | --- | --- | --- |
 | @axe-core/playwright | ^4.14.1 | MPL-2.0 |
+| @base-ui/react | ^1.10.0 | MIT |
 | @fontsource-variable/inter | ^6.0.1 | OFL-1.1 |
 | @playwright/test | ^1.66.1 | Apache-2.0 |
 | @tailwindcss/vite | ^4.3.5 | MIT |
+| @tanstack/react-table | ^9.3.8 | MIT |
 | @testing-library/dom | ^10.4.2 | MIT |
 | @testing-library/jest-dom | ^8.0.0 | MIT |
 | @testing-library/react | ^16.3.3 | MIT |
@@ -27,6 +38,8 @@ None of these are copied into your app.
 | jsdom | ^31.3.0 | MIT |
 | react | ^19 | MIT |
 | react-dom | ^19 | MIT |
+| react-is | ^19.3.1 | MIT |
+| recharts | ^3.11.3 | MIT |
 | shadcn | ^4 | MIT |
 | tailwindcss | ^4.3.5 | MIT |
 | typescript | ^5.9 | Apache-2.0 |

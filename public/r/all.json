@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all",
+  "title": "Alterbyte UI, everything",
+  "description": "Every component in the kit.",
+  "registryDependencies": [
+    "@alterbyte/panel",
+    "@alterbyte/object-header",
+    "@alterbyte/breadcrumb",
+    "@alterbyte/status",
+    "@alterbyte/meter",
+    "@alterbyte/sparkline",
+    "@alterbyte/stat-strip",
+    "@alterbyte/data-table",
+    "@alterbyte/data-grid",
+    "@alterbyte/tree",
+    "@alterbyte/tabs",
+    "@alterbyte/toolbar",
+    "@alterbyte/time-chart"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Alterbyte UI toolbar",
+  "description": "Row of commands with one Tab stop. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/toolbar.tsx",
+      "content": "\"use client\";\nimport type { ComponentProps } from \"react\";\nimport { Toolbar as Base } from \"@base-ui/react/toolbar\";\nimport { cx } from \"./cx\";\nimport type { ButtonProps } from \"./button\";\n\ntype Plain<P> = Omit<P, \"className\"> & { className?: string };\n\n/** Row of commands: one Tab stop, arrow keys move inside. Set `landmark` when it sits directly in AppShell. */\nexport function Toolbar({ landmark, className, \"aria-label\": label, ...props }: Plain<ComponentProps<typeof Base.Root>> & { landmark?: boolean; \"aria-label\": string }) {\n  const bar = <Base.Root aria-label={label} className={cx(\"ab-toolbar\", className)} {...props} />;\n  return landmark ? <section aria-label={label}>{bar}</section> : bar;\n}\nexport function ToolbarButton({ variant = \"default\", className, ...props }: Plain<ComponentProps<typeof Base.Button>> & Pick<ButtonProps, \"variant\">) {\n  return <Base.Button data-variant={variant} className={cx(\"ab-btn\", className)} {...props} />;\n}\nexport function ToolbarGroup({ className, ...props }: Plain<ComponentProps<typeof Base.Group>>) {\n  return <Base.Group className={cx(\"ab-toolbar-group\", className)} {...props} />;\n}\nexport function ToolbarSeparator({ className, ...props }: Plain<ComponentProps<typeof Base.Separator>>) {\n  return <Base.Separator className={cx(\"ab-toolbar-line\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/toolbar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

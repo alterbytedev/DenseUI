@@ -51,6 +51,253 @@
         }
       ],
       "docs": "Last step: add this line to your global stylesheet, after @import \"tailwindcss\" (adjust the path to where components/ is):\n\n  @import \"../components/alterbyte/tailwind.css\";\n\nWithout Tailwind, import components/alterbyte/alterbyte.css instead."
+    },
+    {
+      "name": "panel",
+      "type": "registry:block",
+      "title": "Alterbyte UI panel",
+      "description": "Panel, PanelGrid: titled frames on a 12-column grid.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/panel.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "object-header",
+      "type": "registry:block",
+      "title": "Alterbyte UI object header",
+      "description": "Name, status, facts and actions of the thing on screen.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/object-header.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/object-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:block",
+      "title": "Alterbyte UI breadcrumb",
+      "description": "Breadcrumb for links, buttons or router links.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:block",
+      "title": "Alterbyte UI status",
+      "description": "StatusDot and StatusText.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/status.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:block",
+      "title": "Alterbyte UI meter",
+      "description": "Meter and BarValue: bars for table cells.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/meter.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:block",
+      "title": "Alterbyte UI sparkline",
+      "description": "Tiny trend line.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/sparkline.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-strip",
+      "type": "registry:block",
+      "title": "Alterbyte UI stat strip",
+      "description": "One row of key figures.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/sparkline"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/stat-strip.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/stat-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Alterbyte UI data table",
+      "description": "Read-only table with the densest rows.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/data-table.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:block",
+      "title": "Alterbyte UI data grid",
+      "description": "Sort, filter, select, pages, show and hide columns. Built on TanStack Table.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.8",
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/data-table"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/data-grid.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/data-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:block",
+      "title": "Alterbyte UI tree",
+      "description": "Resource tree with keyboard support and filter.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/tree.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:block",
+      "title": "Alterbyte UI tabs",
+      "description": "Tabs, plain or framed like a panel. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/tabs.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:block",
+      "title": "Alterbyte UI toolbar",
+      "description": "Row of commands with one Tab stop. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/toolbar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-chart",
+      "type": "registry:block",
+      "title": "Alterbyte UI time chart",
+      "description": "Time chart: lines or stacked areas, limit line, table view. Built on Recharts.",
+      "dependencies": [
+        "recharts@^3.11.3",
+        "react-is@^19.0.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/panel",
+        "@alterbyte/data-table"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/time-chart.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/time-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "Alterbyte UI, everything",
+      "description": "Every component in the kit.",
+      "registryDependencies": [
+        "@alterbyte/panel",
+        "@alterbyte/object-header",
+        "@alterbyte/breadcrumb",
+        "@alterbyte/status",
+        "@alterbyte/meter",
+        "@alterbyte/sparkline",
+        "@alterbyte/stat-strip",
+        "@alterbyte/data-table",
+        "@alterbyte/data-grid",
+        "@alterbyte/tree",
+        "@alterbyte/tabs",
+        "@alterbyte/toolbar",
+        "@alterbyte/time-chart"
+      ]
     }
   ]
 }

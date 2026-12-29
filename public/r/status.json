@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status",
+  "title": "Alterbyte UI status",
+  "description": "StatusDot and StatusText.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/status.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport type Tone = \"ok\" | \"warning\" | \"critical\" | \"neutral\";\nconst NAMES: Record<Tone, string> = { ok: \"OK\", warning: \"Warning\", critical: \"Critical\", neutral: \"Unknown\" };\nconst MARKS: Record<Tone, string> = { ok: \"✓\", warning: \"!\", critical: \"!\", neutral: \"–\" };\n\n/** Small status mark. The shape changes too, so it does not depend on color. */\nexport function StatusDot({ tone, label = NAMES[tone], className }: { tone: Tone; label?: string; className?: string }) {\n  return <span role=\"img\" aria-label={label} data-tone={tone} className={cx(\"ab-dot\", className)}>{MARKS[tone]}</span>;\n}\n\n/** Status word for a table cell, with a mark in front. */\nexport function StatusText({ tone, className, children }: { tone: Tone; className?: string; children: ReactNode }) {\n  return (\n    <span data-tone={tone} className={cx(\"ab-status\", className)}>\n      {tone === \"neutral\" ? null : <span aria-hidden=\"true\">{tone === \"ok\" ? \"●\" : \"▲\"}</span>}\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/status.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -9,8 +9,9 @@ test("the kit works in a fresh Next.js app", async ({ page }) => {
 
   for (const [density, row] of [["ultra", 24], ["compact", 28], ["comfortable", 32]] as const) {
     await page.getByLabel("Density", { exact: true }).selectOption(density);
-    const heights = await page.locator(".ab-btn, .ab-input, [data-testid=utility]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
-    expect(heights).toEqual(Array(7).fill(row));
+    const heights = await page.locator(".ab-btn:not(.ab-frame-actions *), .ab-input, [data-testid=utility], [role=treeitem]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    expect(heights.length).toBeGreaterThan(10);
+    expect(new Set(heights)).toEqual(new Set([row]));
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   }
@@ -18,6 +19,16 @@ test("the kit works in a fresh Next.js app", async ({ page }) => {
   // Kit styles beat Tailwind's reset, utilities beat the kit.
   await expect(page.getByRole("button", { name: "Start" })).toHaveCSS("background-color", "rgb(29, 95, 176)");
   await expect(page.getByRole("button", { name: "Wide" })).toHaveCSS("padding-left", "24px");
+
+  // Grid, tree, tabs and chart work.
+  await page.getByRole("button", { name: "Host", exact: true }).click();
+  await page.getByLabel("Site", { exact: true }).selectOption("Jakarta");
+  await expect(page.getByText("30 of 60 rows")).toBeVisible();
+  await page.getByRole("treeitem", { name: "Surabaya" }).click();
+  await expect(page.getByRole("region", { name: "Fresh Next.js install" })).toContainText("sby");
+  await expect(page.locator(".recharts-area-area")).toHaveCount(2);
+  await page.getByRole("tab", { name: "Notes" }).click();
+  await expect(page.getByText("Nothing here")).toBeVisible();
 
   // Reload with a saved density that differs from the server's: no hydration error.
   await page.reload();

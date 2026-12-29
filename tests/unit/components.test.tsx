@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AppHeader, AppShell, Main, Sidebar, StatusBar, Toolbar } from "../../registry/alterbyte/app-shell";
+import { AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
 import { Badge } from "../../registry/alterbyte/badge";
 import { Button } from "../../registry/alterbyte/button";
 import { Checkbox, Field, Input, Select } from "../../registry/alterbyte/form";
@@ -77,9 +77,8 @@ describe("Badge", () => {
 
 describe("App shell", () => {
   it("exposes page landmarks", () => {
-    render(<AppShell><AppHeader /><Toolbar aria-label="Actions" /><Sidebar title="Tree" /><Main /><StatusBar /></AppShell>);
+    render(<AppShell><AppHeader /><Sidebar title="Tree" /><Main /><StatusBar /></AppShell>);
     for (const role of ["banner", "complementary", "main", "contentinfo"]) expect(screen.getByRole(role)).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Actions" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tree" })).toBeInTheDocument();
   });
 });

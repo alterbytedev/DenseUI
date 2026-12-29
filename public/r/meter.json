@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "Alterbyte UI meter",
+  "description": "Meter and BarValue: bars for table cells.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/meter.tsx",
+      "content": "import { cx } from \"./cx\";\n\nexport type MeterProps = {\n  /** From 0 to max. */\n  value: number;\n  max?: number;\n  /** Turns amber at or above this share of max, in percent. */\n  warnAt?: number;\n  /** Turns red at or above this share of max, in percent. */\n  criticalAt?: number;\n  /** Text beside the bar. Default: the percentage. */\n  text?: string;\n  className?: string;\n};\n\n/** How full something is. The number is always shown, so the bar itself is hidden from screen readers. */\nexport function Meter({ value, max = 100, warnAt = 80, criticalAt = 92, text, className }: MeterProps) {\n  const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;\n  return (\n    <span data-tone={pct >= criticalAt ? \"critical\" : pct >= warnAt ? \"warning\" : undefined} className={cx(\"ab-meter\", className)}>\n      <span aria-hidden=\"true\" className=\"ab-meter-track\"><i style={{ width: `${pct}%` }} /></span>\n      <span className=\"ab-meter-text\">{text ?? `${pct.toFixed(1)}%`}</span>\n    </span>\n  );\n}\n\n/** Bar for comparing rows, with no track: 100% is the longest row, not a limit. */\nexport function BarValue({ value, max, text, className }: { value: number; max: number; text: string; className?: string }) {\n  return (\n    <span className={cx(\"ab-meter\", className)}>\n      <span aria-hidden=\"true\" className=\"ab-meter-bar\"><i style={{ width: `${max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0}%` }} /></span>\n      <span className=\"ab-meter-text\">{text}</span>\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/meter.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

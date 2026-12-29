@@ -2,8 +2,8 @@
 // over HTTP, then lints, builds and opens it. Needs network access. Deletes the previous test app.
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
 import path from "node:path";
+import { serveRegistry } from "./serve-registry.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const sandbox = path.join(root, ".sandbox");
@@ -31,14 +31,10 @@ edit(path.join(app, "next.config.ts"), "turbopack: {", "turbopack: {\n    root: 
 const shadcn = path.join(root, "node_modules/.bin/shadcn");
 await run(app, shadcn, "init", "--defaults", "--yes");
 
-const server = createServer((req, res) => {
-  if (req.url !== "/r/foundation.json") return void res.writeHead(404).end();
-  res.setHeader("content-type", "application/json");
-  res.end(readFileSync(path.join(root, "public/r/foundation.json")));
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const server = await serveRegistry(0);
 try {
-  await run(app, shadcn, "add", `http://127.0.0.1:${server.address().port}/r/foundation.json`, "--yes");
+  await run(app, shadcn, "registry", "add", `@alterbyte=http://127.0.0.1:${server.address().port}/r/{name}.json`);
+  await run(app, shadcn, "add", "@alterbyte/all", "--yes");
 } finally {
   server.close();
 }

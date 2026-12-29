@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "panel",
+  "title": "Alterbyte UI panel",
+  "description": "Panel, PanelGrid: titled frames on a 12-column grid.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/panel.tsx",
+      "content": "import type { ComponentProps, CSSProperties, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\n/** Twelve-column grid for panels. Set the row heights with style or a class. */\nexport function PanelGrid({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cx(\"ab-panel-grid\", className)} {...props} />;\n}\n\nexport type PanelProps = Omit<ComponentProps<\"section\">, \"title\"> & {\n  title: string;\n  /** Short text after the title: unit, period, count. */\n  note?: ReactNode;\n  /** Controls at the right end of the title bar. */\n  actions?: ReactNode;\n  /** Columns taken in a PanelGrid, 1 to 12. */\n  span?: number;\n};\n\n/** Titled frame for a table, chart or list. The content fills it and scrolls inside. */\nexport function Panel({ title, note, actions, span, className, style, children, ...props }: PanelProps) {\n  const css: CSSProperties | undefined = span ? { gridColumn: `span ${span}`, ...style } : style;\n  return (\n    <section aria-label={title} className={cx(\"ab-frame\", className)} style={css} {...props}>\n      <header className=\"ab-frame-head\">\n        <h2>{title}</h2>\n        {note ? <small>{note}</small> : null}\n        {actions ? <span className=\"ab-frame-actions\">{actions}</span> : null}\n      </header>\n      {children}\n    </section>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/panel.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -26,7 +26,7 @@ Then in your own app:
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest registry add @alterbyte=http://localhost:4321/r/{name}.json
+npx shadcn@latest registry add @alterbyte=http://127.0.0.1:4877/r/{name}.json
 npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
 ```
 

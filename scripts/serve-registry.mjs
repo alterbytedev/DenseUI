@@ -1,5 +1,5 @@
 // Serves public/r on this computer, so apps here can install the kit before it is published.
-// Run: npm run registry   Then in your app: npx shadcn@latest registry add @alterbyte=http://localhost:4321/r/{name}.json
+// Run: npm run registry   Then in your app: npx shadcn@latest registry add @alterbyte=http://127.0.0.1:4877/r/{name}.json
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -20,6 +20,6 @@ export const serveRegistry = (port) => new Promise((resolve, reject) => {
 });
 
 if (process.argv[1] === import.meta.filename) {
-  const server = await serveRegistry(Number(process.env.PORT ?? 4321));
-  console.log(`Registry on http://localhost:${server.address().port}/r/{name}.json   Stop with Ctrl+C`);
+  const server = await serveRegistry(Number(process.env.PORT ?? 4877));
+  console.log(`Registry on http://127.0.0.1:${server.address().port}/r/{name}.json   Stop with Ctrl+C`);
 }

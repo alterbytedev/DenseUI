@@ -7,8 +7,9 @@ export function AppShell({ className, ...props }: ComponentProps<"div">) {
 export function AppHeader({ className, ...props }: ComponentProps<"header">) {
   return <header className={cx("ab-header", className)} {...props} />;
 }
+/** Give it an aria-label: that makes it a landmark screen readers can jump to. */
 export function Toolbar({ className, ...props }: ComponentProps<"div">) {
-  return <div role="group" className={cx("ab-toolbar", className)} {...props} />;
+  return <div role="region" className={cx("ab-toolbar", className)} {...props} />;
 }
 export function AppBody({ className, ...props }: ComponentProps<"div">) {
   return <div className={cx("ab-body", className)} {...props} />;

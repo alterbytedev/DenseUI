@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
-import "../registry/alterbyte/alterbyte.css";
+import "./demo.css";
 import { AppShell, AppHeader, Toolbar, AppBody, Sidebar, Main, StatusBar } from "../registry/alterbyte/app-shell";
 import { Button } from "../registry/alterbyte/button";
 import { Badge } from "../registry/alterbyte/badge";
 import { Input, Select, Checkbox, Field } from "../registry/alterbyte/form";
 import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyte/density";
 
-const PAGES = ["Buttons", "Form fields", "Badges", "Density scope"];
+const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind"];
 
 function Demo() {
   const { density } = useDensity();
@@ -24,6 +24,7 @@ function Demo() {
     <AppShell>
       <AppHeader>
         <b>ALTERBYTE UI</b>
+        <Button variant="ghost" onClick={() => setMsg("Clicked: Help")}>Help</Button>
         <Input aria-label="Search" placeholder="Search..." style={{ maxWidth: 360 }} />
         <Badge tone="critical">3 CRITICAL</Badge>
         <span style={{ marginLeft: "auto" }}><DensitySwitch /></span>
@@ -69,6 +70,14 @@ function Demo() {
           {page === "Density scope" && (["ultra", "compact", "comfortable"] as const).map((d) => (
             <div key={d} data-density={d} className="ab-panel" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
               <b style={{ width: 100 }}>{d}</b><Button>Restart</Button><Input aria-label={`${d} input`} placeholder="Filter..." style={{ width: 160 }} /><Checkbox label="Select" /><Badge tone="ok">RUNNING</Badge>
+            </div>
+          ))}
+          {page === "Tailwind" && (["ultra", "compact", "comfortable"] as const).map((d) => (
+            <div key={d} data-density={d} data-testid={`tw-${d}`} className="flex flex-wrap items-center gap-2 border border-ab-line bg-ab-surface p-ab-pad">
+              <b className="w-24">{d}</b>
+              <div data-testid={`tw-row-${d}`} className="flex h-ab-row items-center bg-ab-subtle px-ab-pad text-ab text-ab-text">h-ab-row px-ab-pad text-ab</div>
+              <Button className="rounded-md px-6">Button with rounded-md px-6</Button>
+              <span className="text-ab-small text-ab-muted">text-ab-small text-ab-muted</span>
             </div>
           ))}
         </Main>

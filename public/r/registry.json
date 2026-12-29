@@ -7,12 +7,17 @@
       "name": "foundation",
       "type": "registry:block",
       "title": "Alterbyte UI foundation",
-      "description": "Density tokens, buttons, form fields, badges, app shell.",
+      "description": "Density tokens, Tailwind v4 theme, buttons, form fields, badges, app shell.",
       "files": [
         {
           "path": "registry/alterbyte/alterbyte.css",
           "type": "registry:file",
           "target": "components/alterbyte/alterbyte.css"
+        },
+        {
+          "path": "registry/alterbyte/tailwind.css",
+          "type": "registry:file",
+          "target": "components/alterbyte/tailwind.css"
         },
         {
           "path": "registry/alterbyte/cx.ts",
@@ -44,7 +49,8 @@
           "type": "registry:file",
           "target": "components/alterbyte/app-shell.tsx"
         }
-      ]
+      ],
+      "docs": "Last step: add this line to your global stylesheet, after @import \"tailwindcss\" (adjust the path to where components/ is):\n\n  @import \"../components/alterbyte/tailwind.css\";\n\nWithout Tailwind, import components/alterbyte/alterbyte.css instead."
     }
   ]
 }

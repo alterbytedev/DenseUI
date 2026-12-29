@@ -8,11 +8,37 @@
     "dev": "vite demo",
     "build:demo": "vite build demo",
     "build:registry": "shadcn build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:install": "node scripts/test-install.mjs",
+    "licenses": "node scripts/check-licenses.mjs",
+    "check:registry": "npm run build:registry && git diff --exit-code -- public/r",
+    "check": "npm run typecheck && npm test && npm run licenses && npm run check:registry && npm run test:e2e"
   },
   "devDependencies": {
-    "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^6",
-    "react": "^19", "react-dom": "^19", "shadcn": "^4", "typescript": "^5.9",
-    "vite": "^8", "vite-plugin-singlefile": "^2"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "jsdom": "^31.3.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "shadcn": "^4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9",
+    "vite": "^8",
+    "vite-plugin-singlefile": "^2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

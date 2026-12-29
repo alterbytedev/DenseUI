@@ -1,0 +1,48 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const read = (file: string) => readFileSync(`registry/alterbyte/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const css = read("alterbyte.css");
+const rules = css.slice(css.indexOf("@layer components {"));
+
+const colors = Object.fromEntries([...css.matchAll(/(--ab-[\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1].slice(5), m[2]]));
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(colors[a]), luminance(colors[b])].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+describe("no hardcoded sizes or colors in component rules", () => {
+  it("takes every height from a token", () => {
+    const heights = [...rules.matchAll(/(?:^|[\s{;])(?:min-|max-)?height:\s*([^;]+);/g)].map((m) => m[1]);
+    expect(heights.length).toBeGreaterThan(3);
+    expect(heights.filter((h) => !h.includes("var(--ab-") && h !== "0" && h !== "100dvh")).toEqual([]);
+  });
+  it("takes every font size and color from a token", () => {
+    expect(rules.match(/font-size:\s*[\d.]+px/g)).toBeNull();
+    expect(rules.match(/#[0-9a-f]{3,8}\b/gi)).toBeNull();
+  });
+});
+
+it("maps only tokens that exist into the Tailwind theme", () => {
+  const used = [...read("tailwind.css").matchAll(/var\((--ab-[\w-]+)\)/g)].map((m) => m[1]);
+  expect(used.length).toBeGreaterThan(20);
+  expect(used.filter((name) => !css.includes(`${name}:`))).toEqual([]);
+});
+
+describe("contrast (WCAG AA)", () => {
+  it.each([
+    ["text", "bg"], ["text", "surface"], ["text", "subtle"], ["text", "control"], ["text", "hover"],
+    ["muted", "bg"], ["muted", "surface"], ["crit", "bg"], ["crit", "surface"],
+    ["on-dark", "head"], ["on-dark", "bar"], ["on-dark", "primary"], ["on-dark", "dark-control"], ["on-dark", "dark-hover"], ["dark-muted", "dark-control"],
+    ["on-dark", "ok"], ["on-dark", "warn"], ["on-dark", "crit"], ["on-dark", "info"], ["on-dark", "neutral"],
+  ])("text %s on %s is at least 4.5", (a, b) => expect(contrast(a, b)).toBeGreaterThanOrEqual(4.5));
+
+  it.each([
+    ["control-line", "surface"], ["control-line", "control"], ["control-line", "bg"], ["dark-line", "head"],
+    ["primary", "bg"], ["primary", "surface"], ["dark-focus", "head"], ["dark-focus", "bar"],
+  ])("border or focus ring %s on %s is at least 3", (a, b) => expect(contrast(a, b)).toBeGreaterThanOrEqual(3));
+});

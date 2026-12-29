@@ -1,0 +1,40 @@
+/* Alterbyte UI for Tailwind CSS v4. Import it in your global stylesheet, after tailwindcss:
+
+     @import "tailwindcss";
+     @import "../components/alterbyte/tailwind.css";
+
+   Gives you utilities that follow the density: h-ab-row, px-ab-pad, gap-ab-gap, w-ab-side, text-ab,
+   and the kit colors: bg-ab-surface, text-ab-muted, border-ab-line...
+   "inline" matters: utilities read the token where they are used, so nested densities work. */
+@import "./alterbyte.css";
+
+@theme inline {
+  --spacing-ab-row: var(--ab-row);
+  --spacing-ab-pad: var(--ab-pad);
+  --spacing-ab-gap: var(--ab-gap);
+  --spacing-ab-side: var(--ab-side);
+  --spacing-ab-icon: var(--ab-icon);
+  --spacing-ab-target: var(--ab-target);
+  --text-ab: var(--ab-font);
+  --text-ab-small: var(--ab-small);
+
+  --color-ab-bg: var(--ab-bg);
+  --color-ab-surface: var(--ab-surface);
+  --color-ab-subtle: var(--ab-subtle);
+  --color-ab-text: var(--ab-text);
+  --color-ab-muted: var(--ab-muted);
+  --color-ab-line: var(--ab-line);
+  --color-ab-control: var(--ab-control);
+  --color-ab-control-line: var(--ab-control-line);
+  --color-ab-hover: var(--ab-hover);
+  --color-ab-primary: var(--ab-primary);
+  --color-ab-focus: var(--ab-focus);
+  --color-ab-head: var(--ab-head);
+  --color-ab-bar: var(--ab-bar);
+  --color-ab-on-dark: var(--ab-on-dark);
+  --color-ab-ok: var(--ab-ok);
+  --color-ab-warn: var(--ab-warn);
+  --color-ab-crit: var(--ab-crit);
+  --color-ab-info: var(--ab-info);
+  --color-ab-neutral: var(--ab-neutral);
+}

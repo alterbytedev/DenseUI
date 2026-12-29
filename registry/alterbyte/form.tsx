@@ -19,17 +19,18 @@ export function Checkbox({ label, className, ...props }: ComponentProps<"input">
   );
 }
 
-type FieldControl = ReactElement<{ id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }>;
+type FieldControl = ReactElement<{ id?: string; "aria-invalid"?: ComponentProps<"input">["aria-invalid"]; "aria-describedby"?: string }>;
 
 /** Label + control + hint or error, wired for screen readers. */
 export function Field({ label, hint, error, children }: { label: ReactNode; hint?: ReactNode; error?: ReactNode; children: FieldControl }) {
   const auto = useId();
   const id = children.props.id ?? auto;
-  const note = error ?? hint;
+  const note = error || hint;
+  const describedBy = [children.props["aria-describedby"], note ? `${id}-note` : null].filter(Boolean).join(" ") || undefined;
   return (
     <div className="ab-field">
       <label className="ab-label" htmlFor={id}>{label}</label>
-      {cloneElement(children, { id, "aria-invalid": error ? true : undefined, "aria-describedby": note ? `${id}-note` : undefined })}
+      {cloneElement(children, { id, "aria-invalid": error ? true : children.props["aria-invalid"], "aria-describedby": describedBy })}
       {note ? <span id={`${id}-note`} className={error ? "ab-error" : "ab-hint"}>{note}</span> : null}
     </div>
   );

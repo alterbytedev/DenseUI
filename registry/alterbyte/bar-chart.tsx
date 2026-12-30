@@ -56,10 +56,11 @@ export function BarChart({ label, categories, series, unit = "", digits = 0, sta
             <CartesianGrid horizontal={!horizontal} vertical={!!horizontal} stroke="var(--ab-grid)" />
             {horizontal
               ? <><XAxis {...values} height={17} /><YAxis {...groups} width={names} interval={0} /></>
-              : <><XAxis {...groups} height={17} /><YAxis {...values} width={Math.max(30, 8 + 7 * axis(max).length)} /></>}
-            <Tooltip isAnimationActive={false} cursor={{ fill: "var(--ab-hover)" }} content={({ active, label: at }) => {
-              const i = categories.indexOf(String(at));
-              return active && i >= 0 ? (
+              : <><XAxis {...groups} height={17} /><YAxis {...values} width={Math.max(30, 8 + 7 * Math.max(axis(max).length, axis(max / 2).length))} /></>}
+            <Tooltip isAnimationActive={false} cursor={{ fill: "var(--ab-hover)" }} content={({ active, payload }) => {
+              // By position: two categories may have the same name.
+              const i = (payload?.[0]?.payload as { i: number } | undefined)?.i;
+              return active && i !== undefined ? (
                 <div className="ab-tip">
                   <div>{categories[i]}</div>
                   {bars.map((s) => <div key={s.key}><i style={{ background: s.color }} /><b>{number(s.values[i], digits)}{unit}</b> {s.name}</div>)}

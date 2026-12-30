@@ -18,6 +18,9 @@ type Shared = {
   className?: string;
 };
 
+// Options may be new objects on every render: the value decides, not the object.
+const same = (a: ComboboxOption, b: ComboboxOption) => a.value === b.value;
+
 function List({ adopt, empty }: { adopt: (el: HTMLElement | null) => void; empty: string }) {
   const { t } = useText();
   return (
@@ -52,7 +55,7 @@ export function Combobox({ label, options, value, defaultValue, onValueChange, p
   return (
     <>
       {marker}
-      <Base.Root items={options} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue) } : { value: find(value) })}
+      <Base.Root items={options} isItemEqualToValue={same} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue) } : { value: find(value) })}
         onValueChange={(next: ComboboxOption | null) => onValueChange?.(next?.value ?? null)}>
         <span className={cx("ab-combobox", className)}>
           <Base.Input id={id} aria-label={label} placeholder={t(placeholder)} className="ab-input" />
@@ -75,13 +78,14 @@ export type MultiComboboxProps = Shared & {
 export function MultiCombobox({ label, options, value, defaultValue, onValueChange, placeholder = "Type to add", empty = "Nothing matches", disabled, id, className }: MultiComboboxProps) {
   const { t } = useText();
   const { marker, adopt } = usePlace();
-  const find = (values: string[]) => options.filter((o) => values.includes(o.value));
+  // In the order they were picked.
+  const find = (values: string[]) => values.flatMap((v) => options.find((o) => o.value === v) ?? []);
   return (
     <>
       {marker}
-      <Base.Root multiple items={options} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue ?? []) } : { value: find(value) })}
+      <Base.Root multiple items={options} isItemEqualToValue={same} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue ?? []) } : { value: find(value) })}
         onValueChange={(next: ComboboxOption[]) => onValueChange?.(next.map((o) => o.value))}>
-        <Base.Chips className={cx("ab-chips", className)}>
+        <Base.Chips className={cx("ab-chips", className)} data-disabled={disabled || undefined}>
           <Base.Value>
             {(chosen: ComboboxOption[]) => (
               <>

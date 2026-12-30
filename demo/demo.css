@@ -20,17 +20,19 @@
 .sample-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .sample-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); align-content: start; gap: var(--ab-pad); padding: var(--ab-pad); }
 .sample-summary { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; overflow: auto; padding: var(--ab-pad); }
-.sample-checks { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.sample-pair { display: flex; flex-direction: column; gap: var(--ab-pad); min-width: 0; } .sample-pair .ab-time { width: 100%; }
+.sample-checks { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
 .sample-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ab-gap); margin-top: auto; }
 .sample-fill { flex: 1 0 240px; grid-template-rows: minmax(0, 1fr); }
 .sample-logs { flex: 1; grid-template-rows: 160px minmax(240px, 1fr); }
 .sample-own > :not(.ab-label, .ab-error) { align-self: flex-start; }
-.sample-own > :is(.ab-number, .ab-chips) { align-self: stretch; }
+.sample-own > :is(.ab-number, .ab-chips, .ab-picker) { align-self: stretch; }
 .sample-incident { flex: 1; grid-template-rows: minmax(0, 1fr); }
-.sample-side { grid-column: span 3; min-height: 0; } .sample-rest { flex: 1; min-height: 140px; } .sample-side { overflow: auto; } .sample-side > * { flex-shrink: 0; } .sample-side .ab-items { border: 0; }
+.sample-side { grid-column: span 3; min-height: 0; } .sample-rest { flex: 1; min-height: 140px; } .sample-side { overflow: auto; } .sample-side > * { flex-shrink: 0; }
+.sample-steps { grid-column: span 4; min-height: 0; } .sample-steps > :last-child { flex: 1 0 150px; }
 .sample-send { flex: none; padding: var(--ab-pad); border-top: 1px solid var(--ab-line); }
 @media (min-width: 640px) and (max-width: 1279px) { .sample-incident { flex: none; grid-template-rows: none; grid-auto-rows: 460px; } .sample-incident > * { grid-column: 1 / -1 !important; } }
-@media (max-width: 639px) { .sample-incident > .ab-frame { height: 420px; } .sample-rest { height: 200px; flex: none; } }
+@media (max-width: 639px) { .sample-steps > :last-child { flex: none; height: 200px; } .sample-incident > .ab-frame { height: 420px; } .sample-rest { height: 200px; flex: none; } }
 .sample-context { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .sample-level { display: inline-flex; align-items: center; gap: 4px; }
 
@@ -55,5 +57,6 @@
 .sales-figure { display: flex; align-items: center; gap: 8px; } .sales-figure b { font-size: 1.8em; font-variant-numeric: tabular-nums; } .sales-figure > :last-child { margin-left: auto; }
 .sales-grid { flex: 1 0 auto; grid-template-rows: minmax(240px, 1fr) auto; }
 .sales-pad { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; overflow: auto; padding: var(--ab-pad); }
+.sales-top { flex: none; padding: var(--ab-pad); }
 .sales-link { display: inline-flex; align-items: center; min-height: var(--ab-target); color: var(--ab-link); font-weight: 650; }
-@media (min-width: 640px) and (max-width: 1199px) { .sales-grid { flex: none; grid-template-rows: none; grid-auto-rows: 280px; } .sales-grid > * { grid-column: span 6 !important; } }
+@media (min-width: 640px) and (max-width: 1199px) { .sales-grid { flex: none; grid-template-rows: none; grid-auto-rows: minmax(280px, auto); } .sales-grid > * { grid-column: span 6 !important; } .sales-grid > :last-child { grid-column: 1 / -1 !important; } }

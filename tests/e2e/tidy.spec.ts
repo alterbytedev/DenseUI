@@ -141,7 +141,7 @@ test("the list adds, opens and removes a server", async ({ page }) => {
 test("the form says what is missing, and the files and logs follow a choice", async ({ page }) => {
   await page.goto("/#form");
   await page.getByRole("button", { name: "Create database" }).click();
-  await expect(page.getByRole("alert")).toHaveText("2 field(s) need attention");
+  await expect(page.getByRole("alert")).toHaveText("2 fields need attention");
   await page.goto("/#dashboard-2/files");
   await page.getByRole("treeitem", { name: "infra" }).click();
   await expect(page.getByRole("button", { name: "runbook.md" })).toBeVisible();
@@ -199,4 +199,41 @@ test("the sidebar menus of the dashboards change the view", async ({ page }) => 
   await expect(page.locator("h1")).toHaveText("Orders");
   await page.getByRole("button", { name: "Hide menu" }).click();
   await expect(page.getByRole("navigation", { name: "Sales" })).toHaveCount(0);
+});
+
+test("settings groups fill the width in two columns on a wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/#settings");
+  const groups = await box(page.locator(".ab-settings-groups"));
+  const second = await box(page.locator(".ab-settings-groups > section").nth(1));
+  expect(Math.abs(second.x + second.width - groups.x - groups.width)).toBeLessThanOrEqual(1);
+});
+
+test("the sales panels leave no empty cell and no list has a double border", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/#dashboard-3");
+  const grid = await box(page.locator(".sales-grid"));
+  const last = await box(page.locator(".sales-grid > :last-child"));
+  expect(Math.abs(last.width - grid.width)).toBeLessThanOrEqual(1);
+  await expect(page.locator(".ab-frame > .ab-items")).toHaveCSS("border-top-width", "0px");
+  // The numbers beside the pie are not cut off.
+  expect(await bottom(page.locator(".ab-pie"))).toBeLessThanOrEqual(await bottom(page.locator(".ab-frame", { has: page.locator(".ab-pie") })));
+});
+
+test("the docs menu shows the page that is open, and the search field does not move", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const at: number[] = [];
+  for (const [id, name] of [["tree", "Tree"], ["questionnaire", "Questionnaire"], ["toggle", "Toggle and button group"]]) {
+    await page.goto(`${DOCS}/#/${id}`);
+    await expect(page.locator(".doc-side").getByRole("treeitem", { name, exact: true })).toBeInViewport({ ratio: 0.9 });
+    at.push((await box(page.locator(".ab-header .ab-search"))).x);
+  }
+  expect(new Set(at).size).toBe(1);
+});
+
+test("right to left, the lines of a tree stay inside it", async ({ page }) => {
+  await page.goto(`${DOCS}/#/tree`);
+  await page.evaluate(() => { document.documentElement.dir = "rtl"; });
+  const outside = await page.locator(".doc-preview .ab-tree-guides > [data-line]").evaluateAll((cells) => cells.filter((c) => parseFloat(getComputedStyle(c, "::before").right) !== 12).length);
+  expect(outside).toBe(0);
 });

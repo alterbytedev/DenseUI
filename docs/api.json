@@ -504,7 +504,14 @@
    "name": "Calendar",
    "kind": "function",
    "doc": "A month grid, built on react-day-picker, so all its props work: `mode` (\"single\", \"range\" or \"multiple\"), `selected`, `onSelect`, `disabled`, `numberOfMonths`, `captionLayout=\"dropdown\"`, `showWeekNumber`, `locale`. Weeks start on Monday. It is drawn in the browser only: \"today\" is not known when a page is built.",
-   "props": [],
+   "props": [
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "doc": "Language of the month and day names, such as \"id-ID\". Default: the LocaleProvider's."
+    }
+   ],
    "more": true
   }
  ],

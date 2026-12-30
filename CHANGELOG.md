@@ -4,6 +4,23 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.12.0] - 2026-12-30
+
+### Added
+
+- Calendar: `language` for month and day names. By default it follows `LocaleProvider`, and the date pickers pass on their `locale`.
+- Tree: the selected row scrolls into view when the selection changes.
+
+### Fixed
+
+- Translations: date shortcuts, calendar buttons, questionnaire errors, trace states, slider and one-time code names now go through `LocaleProvider`. `NumberField` and `Slider` use its number format.
+- Right to left: tree lines, triangles, calendar arrows, page arrows, `Resizable` and `Carousel` point and move the right way.
+- Combobox: the choice is kept when `options` is a new array on every render, and chips stay in the order they were picked.
+- Data grid: `virtual` rows fill the grid after the window or density changes, a refused choice in an edited cell shows its message, text that is no number no longer clears a number cell, and number filters are in number order.
+- Bar chart: numbers beside the axis are no longer cut off. Time chart: they no longer touch the edge.
+- Settings: groups fill the width in two columns on a wide screen, and fields end at the same edge on a phone. `SettingRow` keeps a description its control already has.
+- `ItemList` in a panel has no second border, an `Attachment` in a conversation is as wide as its text, and a disabled `MultiCombobox` looks disabled.
+
 ## [0.11.0] - 2026-12-30
 
 ### Added

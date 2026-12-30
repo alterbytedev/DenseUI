@@ -24,7 +24,7 @@ export function Carousel({ label, children, className }: CarouselProps) {
   return (
     <section aria-roledescription="carousel" aria-label={label} className={cx("ab-carousel", className)}>
       <div ref={track} tabIndex={0} role="group" aria-label={t("{label}, slides", { label })} className="ab-carousel-track"
-        onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+        onScroll={(e) => setAt(Math.round(Math.abs(e.currentTarget.scrollLeft) / e.currentTarget.clientWidth))}>
         {slides.map((slide, i) => <div key={i} role="group" aria-roledescription="slide" aria-label={t("{n} of {total}", { n: i + 1, total: slides.length })}>{slide}</div>)}
       </div>
       <div className="ab-carousel-bar">

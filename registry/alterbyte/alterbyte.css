@@ -256,9 +256,9 @@
   /* One 16px cell per level. Its line at 12px falls under the middle of the parent's twisty. */
   .ab-tree-guides { flex: none; display: flex; align-self: stretch; margin-inline-end: -5px; }
   .ab-tree-guides > span { position: relative; width: 16px; }
-  .ab-tree-guides > [data-line]::before { content: ""; position: absolute; top: 0; bottom: 0; left: 12px; border-inline-start: 1px solid var(--ab-control-line); }
+  .ab-tree-guides > [data-line]::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 12px; border-inline-start: 1px solid var(--ab-control-line); }
   .ab-tree-guides > [data-line="end"]::before { bottom: calc(50% - 1px); }
-  .ab-tree-guides > :is([data-line="branch"], [data-line="end"])::after { content: ""; position: absolute; top: 50%; left: 12px; width: 10px; border-top: 1px solid var(--ab-control-line); }
+  .ab-tree-guides > :is([data-line="branch"], [data-line="end"])::after { content: ""; position: absolute; top: 50%; inset-inline-start: 12px; width: 10px; border-top: 1px solid var(--ab-control-line); }
   .ab-tree-guides[data-leaf] > :is([data-line="branch"], [data-line="end"])::after { width: 22px; }
   .ab-tree-icon { flex: none; width: var(--ab-icon); height: var(--ab-icon); fill: none; stroke: var(--ab-muted); stroke-width: 1.3; stroke-linejoin: round; }
   .ab-tree-icon:not([data-kind="file"]) { stroke: var(--ab-bar-warn); fill: var(--ab-bar-warn-track); }
@@ -364,7 +364,7 @@
   .ab-settings-nav button:hover { background: var(--ab-hover); } .ab-settings-nav button[aria-current] { background: var(--ab-primary); color: var(--ab-on-dark); font-weight: 650; }
   .ab-settings-nav button:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
   .ab-settings-main { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
-  .ab-settings-groups { display: grid; flex: 1; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); grid-auto-rows: minmax(max-content, auto); gap: 4px; min-height: 0; overflow: auto; }
+  .ab-settings-groups { display: grid; flex: 1; grid-template-columns: repeat(auto-fit, minmax(min(max(440px, 50% - 2px), 100%), 1fr)); grid-auto-rows: minmax(max-content, auto); gap: 4px; min-height: 0; overflow: auto; }
   .ab-setting { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px var(--ab-pad); align-items: start; padding: var(--ab-gap) var(--ab-pad); border-bottom: 1px solid var(--ab-hair); }
   .ab-setting:last-child { border-bottom: 0; }
   .ab-setting > div > .ab-input { max-width: 360px; }
@@ -413,6 +413,7 @@
   .ab-combobox { display: inline-flex; min-width: 0; } .ab-combobox > .ab-input { flex: 1; min-width: 0; } .ab-combobox > * + * { margin-inline-start: -1px; }
   .ab-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ab-gap); min-height: var(--ab-row); padding: 1px 3px; border: 1px solid var(--ab-control-line); background: var(--ab-surface); }
   .ab-chips input { flex: 1; min-width: 80px; height: var(--ab-target); border: 0; background: none; color: var(--ab-text); font: inherit; outline: 0; }
+  .ab-chips[data-disabled] { background: var(--ab-subtle); opacity: .5; } .ab-chips[data-disabled] :is(input, button) { cursor: not-allowed; }
   .ab-chips:focus-within { outline: 2px solid var(--ab-focus); outline-offset: 1px; }
   .ab-chip { display: inline-flex; align-items: center; height: var(--ab-target); padding-inline-start: 6px; background: var(--ab-subtle); }
   .ab-chip button { width: var(--ab-target); height: var(--ab-target); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .ab-chip:focus-visible, .ab-chip button:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
@@ -445,7 +446,7 @@
   .ab-fold h3 { margin: 0; font: inherit; } .ab-fold { border: 1px solid var(--ab-frame); background: var(--ab-surface); } .ab-accordion > .ab-fold { border: 0; }
   .ab-fold-head { display: flex; align-items: center; gap: 6px; width: 100%; height: max(var(--ab-target), var(--ab-row)); padding: 0 var(--ab-pad); border: 0; background: var(--ab-title-from); color: var(--ab-text); font: inherit; font-weight: 650; text-align: start; cursor: pointer; }
   .ab-fold-head:hover { background: var(--ab-hover); } .ab-fold-head:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; } .ab-fold-head[data-disabled] { opacity: .5; cursor: not-allowed; }
-  .ab-fold-mark::before { content: "▸" / ""; } [data-panel-open] > .ab-fold-mark::before { content: "▾" / ""; }
+  .ab-fold-mark { display: inline-block; } .ab-fold-mark::before { content: "▸" / ""; } [data-panel-open] > .ab-fold-mark::before { content: "▾" / ""; }
   .ab-fold-body { padding: var(--ab-pad); }
 
   /* Menubar and navigation */
@@ -482,6 +483,7 @@
 
   /* Items and markers */
   .ab-items { margin: 0; padding: 0; list-style: none; border: 1px solid var(--ab-frame); background: var(--ab-surface); font-size: var(--ab-data-font); }
+  .ab-frame > .ab-items { border: 0; }
   .ab-item { display: flex; align-items: center; gap: 8px; min-height: var(--ab-row); padding: var(--ab-gap) var(--ab-pad); } .ab-item + .ab-item { border-top: 1px solid var(--ab-hair); }
   .ab-item-text { display: flex; flex: 1; flex-direction: column; min-width: 0; } .ab-item-text > span { color: var(--ab-muted); }
   .ab-item-text > a { display: inline-flex; align-self: flex-start; align-items: center; min-height: var(--ab-target); color: var(--ab-link); font-weight: 650; }
@@ -528,7 +530,7 @@
   .ab-bubble { padding: var(--ab-gap) var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); overflow-wrap: anywhere; } .ab-bubble p { margin: 0; }
   .ab-bubble[data-tone="own"] { background: var(--ab-selected); } .ab-bubble[data-tone="critical"] { border-color: var(--ab-crit-text); color: var(--ab-crit-text); }
   .ab-scroller { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; }
-  .ab-scroller > div { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; padding: var(--ab-pad); overflow: auto; } .ab-scroller > div > * { flex: none; }
+  .ab-scroller > div { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; padding: var(--ab-pad); overflow: auto; } .ab-scroller > div > * { flex: none; } .ab-scroller > div > .ab-attachment { align-self: flex-start; }
   .ab-scroller > div:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
   .ab-scroller > .ab-btn { position: absolute; right: 12px; bottom: 6px; }
   .ab-attachment { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: max(var(--ab-target), var(--ab-row)); padding-inline-start: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); font-size: var(--ab-data-font); }
@@ -570,8 +572,9 @@
   .ab-sidebar[data-collapsed] { width: calc(var(--ab-row) + 8px); overflow: hidden; } .ab-sidebar[data-collapsed] .ab-sidebar-bar { justify-content: center; }
   /* Right to left: numbers, charts and code keep their own direction; arrows point the other way. */
   [dir="rtl"] :is(.ab-chart, .ab-codeblock, .ab-pie svg, .ab-mono) { direction: ltr; }
-  [dir="rtl"] :is(.ab-pagination, .ab-grid-pages) .ab-btn { transform: scaleX(-1); }
-  [dir="rtl"] .ab-pagination .ab-btn[data-variant="primary"], [dir="rtl"] .ab-pagination .ab-btn[aria-label^="Page"] { transform: none; }
+  /* The browser mirrors « ‹ › » by itself, but not triangles and drawings. */
+  .ab-flip { display: inline-block; } .ab-tree-twisty.ab-flip { display: grid; }
+  [dir="rtl"] :is(.ab-flip, .ab-fold-mark) { transform: scaleX(-1); }
 
   /* Phones: one column. The sidebar goes on top, panels go under each other and the page scrolls. */
   @media (max-width: 640px) {
@@ -604,7 +607,7 @@
   /* Phones zoom into a field whose text is under 16px, and stay zoomed. */
   @media (max-width: 640px) and (pointer: coarse) { .ab-input { font-size: max(16px, var(--ab-font)); } }
   @media (max-width: 640px) {
-    .ab-settings { flex-direction: column; } .ab-settings-nav { flex-direction: row; width: auto; } .ab-setting { grid-template-columns: minmax(0, 1fr); }
+    .ab-settings { flex-direction: column; } .ab-settings-nav { flex-direction: row; width: auto; } .ab-setting { grid-template-columns: minmax(0, 1fr); } .ab-setting > div > .ab-input { max-width: none; }
   }
 }
 

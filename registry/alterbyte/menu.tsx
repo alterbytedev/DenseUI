@@ -70,7 +70,7 @@ export function SubMenu({ label, children }: { label: ReactNode; children: React
   const adopt = useContext(Place);
   return (
     <Base.SubmenuRoot>
-      <Base.SubmenuTrigger className="ab-menu-item"><span className="ab-menu-check" />{label}<span aria-hidden="true" className="ab-menu-end">▸</span></Base.SubmenuTrigger>
+      <Base.SubmenuTrigger className="ab-menu-item"><span className="ab-menu-check" />{label}<span aria-hidden="true" className="ab-menu-end"><span className="ab-flip">▸</span></span></Base.SubmenuTrigger>
       <Base.Portal>
         <Base.Positioner className="ab-positioner" sideOffset={2}>
           <Base.Popup ref={adopt} className="ab-popup">{children}</Base.Popup>

@@ -38,7 +38,7 @@ export function Questionnaire({ label, questions, onSubmit, className }: Questio
   const forward = (all: Answers) => (last ? onSubmit(all) : setAt(at + 1));
   const next = (e: FormEvent) => {
     e.preventDefault();
-    if (!q.optional && !chosen.join("").trim()) return setError(q.choices ? "Pick an answer." : "Write an answer.");
+    if (!q.optional && !chosen.join("").trim()) return setError(t(q.choices ? "Pick an answer." : "Write an answer."));
     forward(answers);
   };
   return (

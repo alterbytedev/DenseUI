@@ -74,7 +74,7 @@ export function SampleList() {
         <Main>
           <DataGrid label="Servers" columns={columns} rows={servers} rowId={(s) => s.name} selectable pageSize={50}
             actions={(rows, clear) => (
-              <ConfirmDialog danger title={`Remove ${rows.length} server(s)?`} description="They are removed from this list." confirmLabel="Remove" trigger={<Button disabled={!rows.length}>Remove</Button>}
+              <ConfirmDialog danger title={`Remove ${rows.length} server${rows.length === 1 ? "" : "s"}?`} description="They are removed from this list." confirmLabel="Remove" trigger={<Button disabled={!rows.length}>Remove</Button>}
                 onConfirm={() => { setServers((all) => all.filter((s) => !rows.includes(s))); clear(); toast({ title: `${rows.length} removed` }); }} />
             )} />
         </Main>
@@ -156,15 +156,17 @@ export function SampleForm() {
                     <Field label="Owner team">{pick("team", ["DBA", "Operations", "Development", "Finance"])}</Field>
                     <Field label="Cost center"><Input {...text("cost")} /></Field>
                     <Field label="Purpose" hint="Shown in the inventory"><Textarea {...text("purpose")} /></Field>
+                    <div className="sample-pair">
                     <Labelled label="Go live"><DatePicker label="Go live" value={v.golive} onValueChange={(golive) => setV({ ...v, golive })} /></Labelled>
                     <Field label="Sunday maintenance starts"><TimeInput value={v.window} onChange={(e) => setV({ ...v, window: e.target.value })} /></Field>
+                    </div>
                   </div>
                 </Panel>
               </div>
               <Panel span={4} title="Summary">
                 <div className="sample-summary">
                   <Facts items={[["Name", v.name || "-"], ["Environment", v.env], ["Version", v.version], ["Storage", v.size === null ? "-" : `${v.size} GB`], ["Nodes", v.nodes], ["Site", v.site], ["Backup", v.backup], ["Standby", v.standby ? "Yes" : "No"], ["Port", v.port], ["TLS", v.tls ? "Yes" : "No"], ["Owner", v.team], ["Go live", v.golive?.toLocaleDateString("en-GB") ?? "-"], ["Window", `Sunday ${v.window}`]]} />
-                  {tried && problems ? <p role="alert" className="ab-error">{problems} field(s) need attention</p> : null}
+                  {tried && problems ? <p role="alert" className="ab-error">{problems === 1 ? "1 field needs" : `${problems} fields need`} attention</p> : null}
                   <div className="sample-buttons"><Button onClick={() => { setV(EMPTY); setTried(false); }}>Reset</Button><Button type="submit" variant="primary">Create database</Button></div>
                 </div>
               </Panel>

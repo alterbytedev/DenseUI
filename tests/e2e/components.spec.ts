@@ -58,7 +58,8 @@ for (const [density, row, font] of DENSITIES) {
     expect(await height(page, ".doc-preview .ab-table-grid tbody td")).toBeLessThanOrEqual(row + 1);
     await page.getByRole("button", { name: /Columns/ }).focus();
     await page.keyboard.press("Enter");
-    const item = page.getByRole("menuitemcheckbox", { name: "Note" });
+    // The same column is listed again under "Pinned to the left".
+    const item = page.getByRole("menuitemcheckbox", { name: "Note" }).first();
     expect((await item.boundingBox())!.height).toBe(row); // rendered outside the density container
     expect(await violations(page, ["region"])).toEqual([]);
     await item.click();

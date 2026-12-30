@@ -1,4 +1,4 @@
-# Alterbyte UI 0.11.0: full reference
+# Alterbyte UI 0.12.0: full reference
 
 ## Rules for AI agents
 
@@ -2364,13 +2364,16 @@ export default function Example() {
 ```ts
 import { type DayPickerProps } from "react-day-picker";
 export type { DateRange } from "react-day-picker";
-export type CalendarProps = DayPickerProps;
+export type CalendarProps = DayPickerProps & {
+    /** Language of the month and day names, such as "id-ID". Default: the LocaleProvider's. */
+    language?: string;
+};
 /**
  * A month grid, built on react-day-picker, so all its props work: `mode` ("single", "range" or "multiple"),
  * `selected`, `onSelect`, `disabled`, `numberOfMonths`, `captionLayout="dropdown"`, `showWeekNumber`, `locale`.
  * Weeks start on Monday. It is drawn in the browser only: "today" is not known when a page is built.
  */
-export declare function Calendar({ className, showOutsideDays, weekStartsOn, labels, components, ...props }: CalendarProps): import("react").JSX.Element;
+export declare function Calendar({ className, showOutsideDays, weekStartsOn, language, labels, formatters, components, ...props }: CalendarProps): import("react").JSX.Element;
 ```
 
 ## date-picker
@@ -2385,7 +2388,7 @@ A day, a range with shortcuts, a day with time, or a time.
 
 - Dates are `Date` objects in the browser's time zone. A range counts both ends.
 
-- Pass `locale="id-ID"` for Indonesian dates on the buttons. The calendar itself takes a react-day-picker locale.
+- Pass `locale="id-ID"` for Indonesian dates on the buttons. The calendar follows it, and so does LocaleProvider.
 
 Keyboard: Enter or Space: Open, and pick a day; Arrow keys: Move between days; Page up, Page down: Previous or next month; Escape: Close.
 

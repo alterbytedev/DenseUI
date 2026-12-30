@@ -23,6 +23,7 @@ import { Questionnaire, type Question } from "../registry/alterbyte/questionnair
 import { Resizable } from "../registry/alterbyte/resizable";
 import { ListSelect } from "../registry/alterbyte/select";
 import { StatusDot, StatusText } from "../registry/alterbyte/status";
+import { TimeChartPanel } from "../registry/alterbyte/time-chart";
 import { toast } from "../registry/alterbyte/toast";
 import { Toggle, ToggleGroup } from "../registry/alterbyte/toggle";
 import { Trace, type TraceStep } from "../registry/alterbyte/trace";
@@ -53,6 +54,7 @@ const TALK = [
   { author: "Siti Rahma", time: "09:22", text: "Reports run slower while only the primary answers. I told the finance team." },
   { author: "Budi Santoso", time: "09:26", text: "40 GB free so far. Starting the database when it passes 80 GB." },
 ];
+const DISK = [93, 95, 97, 98, 99, 100, 100, 99, 97, 95, 92, 89, 86, 83];
 const RELATED = [
   { at: "09:02", text: "db-02 disk 95% full", tone: "warning" },
   { at: "09:10", text: "db-02 not reachable", tone: "critical" },
@@ -78,7 +80,10 @@ function Incident() {
           onConfirm={() => { setClosed(true); toast({ title: "Incident resolved (demo only)", tone: "ok" }); }} />
       </ObjectHeader>
           <PanelGrid className="sample-incident">
-            <Panel span={4} title="Steps" note="4 to go"><div className="ab-scroll" tabIndex={0} role="region" aria-label="Steps, list"><Trace label="Steps" steps={STEPS} /></div></Panel>
+            <div className="sample-stack sample-steps">
+              <Panel title="Steps" note="4 to go"><div className="ab-scroll" tabIndex={0} role="region" aria-label="Steps, list"><Trace label="Steps" steps={STEPS} /></div></Panel>
+              <TimeChartPanel title="Disk used, db-02" note="percent" times={DISK.map((_, i) => `09:${String(i * 2).padStart(2, "0")}`)} series={[{ name: "Used", values: DISK }]} limit={{ name: "Alert", value: 90 }} />
+            </div>
             <Panel span={5} title="Discussion">
               <MessageScroller label="Discussion">
                 <Marker variant="separator">Today</Marker>

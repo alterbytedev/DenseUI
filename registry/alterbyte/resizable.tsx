@@ -22,6 +22,8 @@ export function Resizable({ label, children, direction = "horizontal", defaultSi
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(defaultSize);
   const across = direction === "horizontal";
+  // Right to left, the first pane is the right one.
+  const rtl = () => getComputedStyle(box.current!).direction === "rtl";
   const set = (next: number) => {
     const kept = Math.min(max, Math.max(min, Math.round(next)));
     setSize(kept);
@@ -30,10 +32,12 @@ export function Resizable({ label, children, direction = "horizontal", defaultSi
   const drag = (e: PointerEvent<HTMLDivElement>) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const r = box.current!.getBoundingClientRect();
-    set(across ? ((e.clientX - r.left) / r.width) * 100 : ((e.clientY - r.top) / r.height) * 100);
+    const x = rtl() ? r.right - e.clientX : e.clientX - r.left;
+    set(across ? (x / r.width) * 100 : ((e.clientY - r.top) / r.height) * 100);
   };
   const key = (e: KeyboardEvent) => {
-    const next = { [across ? "ArrowLeft" : "ArrowUp"]: size - 5, [across ? "ArrowRight" : "ArrowDown"]: size + 5, Home: min, End: max }[e.key];
+    const step = across && rtl() ? -5 : 5;
+    const next = { [across ? "ArrowLeft" : "ArrowUp"]: size - step, [across ? "ArrowRight" : "ArrowDown"]: size + step, Home: min, End: max }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     set(next);

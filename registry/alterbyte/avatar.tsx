@@ -12,7 +12,7 @@ export type AvatarProps = {
 };
 
 export function Avatar({ name, src, className }: AvatarProps) {
-  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0]).join("").toUpperCase();
   return (
     <Base.Root role="img" aria-label={name} title={name} className={cx("ab-avatar", className)}>
       {src ? <Base.Image src={src} alt="" /> : null}

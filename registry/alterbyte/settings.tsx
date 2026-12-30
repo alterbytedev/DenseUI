@@ -49,11 +49,12 @@ export function SettingRow({ label, hint, error, children }: { label: string; hi
   const auto = useId();
   const id = children.props.id ?? auto;
   const note = error || hint;
+  const describedBy = [children.props["aria-describedby"], note ? `${id}-note` : null].filter(Boolean).join(" ") || undefined;
   return (
     <div className="ab-setting">
       <label id={`${id}-label`} htmlFor={id}>{label}</label>
       <div>
-        {cloneElement(children, { id, "aria-labelledby": `${id}-label`, "aria-describedby": note ? `${id}-note` : undefined, "aria-invalid": error ? true : undefined })}
+        {cloneElement(children, { id, "aria-labelledby": `${id}-label`, "aria-describedby": describedBy, "aria-invalid": error ? true : children.props["aria-invalid"] })}
         {note ? <span id={`${id}-note`} className={error ? "ab-error" : "ab-hint"}>{note}</span> : null}
       </div>
     </div>

@@ -73,7 +73,7 @@ export function DatePicker(props: DatePickerProps) {
   const [open, setOpen] = useState(false);
   return (
     <Drop {...props} placeholder={placeholder} text={value && format(value, locale)} open={open} onOpenChange={setOpen}>
-      <Calendar mode="single" autoFocus captionLayout="dropdown" startMonth={startMonth} endMonth={endMonth} disabled={disabledDays} defaultMonth={value} selected={value}
+      <Calendar mode="single" language={props.locale} autoFocus captionLayout="dropdown" startMonth={startMonth} endMonth={endMonth} disabled={disabledDays} defaultMonth={value} selected={value}
         onSelect={(day) => { setValue(day); setOpen(false); }} />
     </Drop>
   );
@@ -116,11 +116,11 @@ export function DateRangePicker(props: DateRangePickerProps) {
     <Drop {...props} placeholder={placeholder} text={text} open={open} onOpenChange={(next) => { setOpen(next); if (next) setMonth(leftmost(value?.to ?? value?.from ?? new Date())); }}>
       {presets.length ? (
         <div className="ab-presets" role="group" aria-label={t("Shortcuts")}>
-          {presets.map((p) => <Button key={p.label} variant="ghost" onClick={() => { setValue(p.range()); setOpen(false); }}>{p.label}</Button>)}
+          {presets.map((p) => <Button key={p.label} variant="ghost" onClick={() => { setValue(p.range()); setOpen(false); }}>{t(p.label)}</Button>)}
         </div>
       ) : null}
       <div>
-        <Calendar mode="range" autoFocus numberOfMonths={numberOfMonths} month={month} onMonthChange={setMonth} startMonth={startMonth} endMonth={endMonth} disabled={disabledDays} selected={value}
+        <Calendar mode="range" language={props.locale} autoFocus numberOfMonths={numberOfMonths} month={month} onMonthChange={setMonth} startMonth={startMonth} endMonth={endMonth} disabled={disabledDays} selected={value}
           onSelect={(_range, day) => {
             // A click on a finished range starts a new one, so no click is ever a surprise.
             if (!value?.from || value.to) setValue({ from: day, to: undefined });

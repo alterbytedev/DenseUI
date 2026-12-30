@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx";
 import { Input } from "./form";
 import { useText } from "./locale";
@@ -79,6 +79,16 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
     return out;
   }, [nodes, text, closed, guides]);
 
+  // Bring the selected row into view when the selection changes. Only this box scrolls, never the page.
+  useEffect(() => {
+    const box = root.current;
+    const row = selected === undefined ? null : box?.querySelector(`[data-id="${CSS.escape(selected)}"]`);
+    if (!box || !row) return;
+    const outer = box.getBoundingClientRect();
+    const inner = row.getBoundingClientRect();
+    if (inner.top < outer.top || inner.bottom > outer.bottom) box.scrollTop += inner.top - outer.top - (box.clientHeight - inner.height) / 2;
+  }, [selected]);
+
   const has = (id?: string) => id !== undefined && rows.some((r) => r.node.id === id);
   const tabStop = has(focused) ? focused : has(selected) ? selected : rows[0]?.node.id;
 
@@ -131,7 +141,7 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
                   {trail.map((more, i) => <span key={i} data-line={guides === "indent" ? "through" : i === trail.length - 1 ? (more ? "branch" : "end") : more ? "through" : undefined} />)}
                 </span>
               ) : null}
-              {row.indent ? <span aria-hidden="true" className="ab-tree-twisty" onClick={open === undefined ? undefined : (e) => { e.stopPropagation(); if (!text) toggle(node.id); }}>{open === undefined ? "" : open ? "▾" : "▸"}</span> : null}
+              {row.indent ? <span aria-hidden="true" className="ab-tree-twisty ab-flip" onClick={open === undefined ? undefined : (e) => { e.stopPropagation(); if (!text) toggle(node.id); }}>{open === undefined ? "" : open ? "▾" : "▸"}</span> : null}
               {node.icon ?? (folders ? <Icon kind={node.children ? (open ? "open" : "closed") : "file"} /> : null)}
               <span className="ab-tree-label">{node.label}</span>
               {node.note !== undefined ? <span className="ab-tree-note">{node.note}</span> : null}

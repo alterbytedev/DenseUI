@@ -234,7 +234,7 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
     search.ask({ filters });
   };
   const options = (c: GridColumn<T>) => {
-    if (!server) return [...new Set(rows.map((r) => String(c.value(r) ?? "")))].filter(Boolean).sort();
+    if (!server) return [...new Set(rows.map((r) => String(c.value(r) ?? "")))].filter(Boolean).sort(compare);
     const given = server.filterOptions?.[c.id] ?? [];
     const chosen = server.query.filters[c.id];
     return chosen && !given.includes(chosen) ? [chosen, ...given] : given;
@@ -253,16 +253,26 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
     for (const id of visible.filter((c) => pins[c.id] === "end").map((c) => c.id).reverse()) { next[id] = at; at += sizes[id] ?? 0; }
     if (JSON.stringify(next) !== JSON.stringify(offsets)) setOffsets(next);
   });
+  const fit = () => {
+    const row = tableEl.current?.querySelector<HTMLElement>("tbody tr[data-row]")?.offsetHeight;
+    const height = scroller.current?.clientHeight;
+    setView((v) => ((row && row !== v.row) || (height && height !== v.height) ? { ...v, row: row || v.row, height: height || v.height } : v));
+  };
   // Rows come and go while scrolling: hold the widths, so the columns do not move under the reader.
   const locked = Object.keys(widths).length > 0;
   useLayoutEffect(() => {
     const el = tableEl.current;
     if (!virtual || !el || !shown.length) return;
     if (!locked && el.offsetWidth) setWidths(measure(el));
-    const row = el.querySelector<HTMLElement>("tbody tr[data-row]")?.offsetHeight;
-    const height = scroller.current?.clientHeight;
-    if ((row && row !== view0.row) || (height && height !== view0.height)) setView((v) => ({ ...v, row: row || v.row, height: height || v.height }));
+    fit();
   });
+  // A taller window or another density changes how many rows fit, without a render of this grid.
+  useEffect(() => {
+    if (!virtual || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(() => fit());
+    for (const el of [scroller.current, tableEl.current]) if (el) watch.observe(el);
+    return () => watch.disconnect();
+  }, [virtual]);
   const first = virtual ? Math.max(0, Math.min(Math.floor(view0.top / view0.row), shown.length) - OVERSCAN) : 0;
   const last = virtual ? Math.min(shown.length, first + Math.ceil(view0.height / view0.row) + OVERSCAN * 2) : shown.length;
   const span = visible.length + (selectable ? 1 : 0);
@@ -308,7 +318,7 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
         ))}
         {actions?.(selected.map((r) => r.original), () => table.setRowSelection({}))}
         <span className="ab-grid-end">
-          <span role="status">{selectable ? `${t("{n} selected", { n: selected.length })}, ` : ""}{server?.loading ? t("Loading...") : server || total === rows.length ? t("{n} rows", { n: count(total) }) : t("{n} of {total} rows", { n: total, total: rows.length })}</span>
+          <span role="status">{selectable ? `${t("{n} selected", { n: selected.length })}, ` : ""}{server?.loading ? t("Loading...") : server || total === rows.length ? t("{n} rows", { n: count(total) }) : t("{n} of {total} rows", { n: count(total), total: count(rows.length) })}</span>
           {exportName ? <Button onClick={exportRows} disabled={!shown.length}>{t(server && !selected.length ? "Export page" : "Export CSV")}</Button> : null}
           {columnMenu ? (
             <Menu>

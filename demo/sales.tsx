@@ -9,10 +9,12 @@ import { BarChartPanel } from "../registry/alterbyte/bar-chart";
 import { Button } from "../registry/alterbyte/button";
 import { Card } from "../registry/alterbyte/card";
 import { Carousel } from "../registry/alterbyte/carousel";
+import { DataTable } from "../registry/alterbyte/data-table";
 import { Item, ItemList } from "../registry/alterbyte/item-list";
 import { ObjectHeader } from "../registry/alterbyte/object-header";
 import { Panel, PanelGrid } from "../registry/alterbyte/panel";
 import { PieChart } from "../registry/alterbyte/pie-chart";
+import { BarValue } from "../registry/alterbyte/meter";
 import { HoverCard, Tooltip } from "../registry/alterbyte/popover";
 import { Progress } from "../registry/alterbyte/progress";
 import { Sparkline } from "../registry/alterbyte/sparkline";
@@ -28,7 +30,7 @@ const ORDERS = series(130, 30, 5);
 const RETURNS = series(12, 5, 3);
 const sum = (all: number[]) => all.reduce((a, b) => a + b, 0);
 const CUSTOMERS = [["Sinar Jaya", "Jakarta", 1840], ["Mitra Abadi", "Surabaya", 1420], ["Karya Utama", "Bandung", 1105], ["Nusantara Tekno", "Medan", 980], ["Bumi Lestari", "Jakarta", 720]] as const;
-const PRODUCTS = [["Rack server 2U", "214 sold this month"], ["48-port switch", "180 sold this month"], ["Firewall appliance", "96 sold this month"]] as const;
+const PRODUCTS = [["Rack server 2U", 214], ["48-port switch", 180], ["Firewall appliance", 96], ["Access point", 88], ["NVMe drive 4 TB", 71]] as const;
 
 function Overview() {
   const [days, setDays] = useState("30");
@@ -39,7 +41,7 @@ function Overview() {
     { title: "Revenue, million", all: REVENUE, value: sum(last(REVENUE)) },
     { title: "Orders", all: ORDERS, value: sum(last(ORDERS)) },
     { title: "Average order, thousand", all: REVENUE.map((r, i) => Math.round((r * 1000) / ORDERS[i]!)), value: Math.round((sum(last(REVENUE)) * 1000) / sum(last(ORDERS))) },
-    { title: "Returns", all: RETURNS, value: sum(last(RETURNS)) },
+    { title: "Returns", bad: true, all: RETURNS, value: sum(last(RETURNS)) },
   ];
   return (
     <>
@@ -52,7 +54,7 @@ function Overview() {
           <Card key={c.title} title={c.title}>
             <div className="sales-figure">
               <b>{c.value.toLocaleString("en-US")}</b>
-              <Badge tone={change(c.all) >= 0 ? "ok" : "critical"}>{`${change(c.all) >= 0 ? "+" : ""}${change(c.all)}%`}</Badge>
+              <Badge tone={change(c.all) >= 0 === !c.bad ? "ok" : "critical"}>{`${change(c.all) >= 0 ? "+" : ""}${change(c.all)}%`}</Badge>
               <Sparkline values={last(c.all)} />
             </div>
           </Card>
@@ -66,7 +68,7 @@ function Overview() {
             <Progress label="Revenue" value={82} />
             <Progress label="New customers" value={64} />
             <Progress label="Renewals" value={91} />
-            <PieChart donut label="Revenue by channel" unit="%" items={[{ name: "Online", value: 58 }, { name: "Store", value: 27 }, { name: "Partner", value: 15 }]} />
+            <PieChart donut label="Revenue by channel, million" items={[{ name: "Online", value: 27400 }, { name: "Store", value: 12750 }, { name: "Partner", value: 7085 }]} />
           </div>
         </Panel>
         <Panel span={5} title="Top customers" note="million">
@@ -77,12 +79,13 @@ function Overview() {
             ))}
           </ItemList>
         </Panel>
-        <Panel span={3} title="Best sellers">
-          <div className="sales-pad">
+        <Panel span={3} title="Best sellers" note="this month">
+          <div className="sales-top">
             <Carousel label="Products">
-              {PRODUCTS.map(([name, sold]) => <Card key={name} title={name} footer={<Tooltip text="Opens the orders list"><Button onClick={() => { location.hash = "dashboard-3/orders"; }}>See orders</Button></Tooltip>}>{sold}</Card>)}
+              {PRODUCTS.slice(0, 3).map(([name, sold]) => <Card key={name} title={name} footer={<Tooltip text="Opens the orders list"><Button onClick={() => { location.hash = "dashboard-3/orders"; }}>See orders</Button></Tooltip>}>{`${sold} sold`}</Card>)}
             </Carousel>
           </div>
+          <DataTable label="Units sold" rows={[...PRODUCTS]} rowId={([name]) => name} columns={[{ id: "name", header: "Product", value: ([name]) => name }, { id: "sold", header: "Sold", value: ([, sold]) => sold, width: "50%", cell: ([, sold]) => <BarValue value={sold} max={PRODUCTS[0][1]} text={String(sold)} /> }]} />
         </Panel>
       </PanelGrid>
     </>

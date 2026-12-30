@@ -2,9 +2,10 @@
 import { useMemo, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "./button";
-import { colored, formatAxis as axis, formatNumber as number, niceMax, type Series } from "./chart-parts";
+import { colored, formatAxis, formatNumber, niceMax, type Series } from "./chart-parts";
 import { DataTable } from "./data-table";
 import { Panel, type PanelProps } from "./panel";
+import { useText } from "./locale";
 
 export type { Series };
 
@@ -28,7 +29,10 @@ export type TimeChartProps = {
 
 const TABLE_ROWS = 30;
 
-export function TimeChart({ label, series, times, unit = "", digits = 0, stacked, limit, table, formatTick = (t) => t }: TimeChartProps) {
+export function TimeChart({ label, series, times, unit = "", digits = 0, stacked, limit, table, formatTick = (time) => time }: TimeChartProps) {
+  const { t, locale } = useText();
+  const number = (v: number, d: number) => formatNumber(v, d, locale);
+  const axis = (v: number) => formatAxis(v, locale);
   const last = times.length - 1;
   const lines = colored(series);
   // Fewer time labels in a narrow chart, so they do not run into each other.
@@ -39,7 +43,7 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
     const step = Math.max(1, Math.ceil(times.length / TABLE_ROWS));
     const rows = times.map((_, i) => i).filter((i) => (last - i) % step === 0).reverse();
     return <DataTable label={label} rows={rows} rowId={String} columns={[
-      { id: "time", header: "Time", value: (i) => times[i] },
+      { id: "time", header: t("Time"), value: (i) => times[i] },
       ...lines.map((s) => ({ id: s.key, header: s.name, align: "end" as const, value: (i: number) => number(s.values[i], digits) })),
     ]} />;
   }
@@ -56,7 +60,7 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
       </ul>
       <div className="ab-plot">
         <ResponsiveContainer width="100%" height="100%" onResize={setWidth}>
-          <ComposedChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: 0 }} title={`${label}. Use the left and right arrow keys to read values.`} accessibilityLayer>
+          <ComposedChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: 0 }} title={`${label}. ${t("Use the left and right arrow keys to read values.")}`} accessibilityLayer>
             <CartesianGrid vertical={false} stroke="var(--ab-grid)" />
             <XAxis dataKey="i" type="number" domain={[0, Math.max(1, last)]} ticks={ticks} interval={0} height={17} tickLine={false} axisLine={{ stroke: "var(--ab-frame)" }}
               tick={({ x, y, payload }: { x: number | string; y: number | string; payload: { value: number } }) => <text x={x} y={Number(y) + 6} textAnchor={payload.value === 0 ? "start" : payload.value === last ? "end" : "middle"}>{formatTick(times[payload.value] ?? "")}</text>} />
@@ -80,9 +84,10 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
 
 /** TimeChart in a Panel, with a button that shows the same numbers as a table. */
 export function TimeChartPanel({ title, note, span, className, actions, ...chart }: Pick<PanelProps, "title" | "note" | "span" | "className" | "actions"> & Omit<TimeChartProps, "label" | "table">) {
+  const { t } = useText();
   const [table, setTable] = useState(false);
   return (
-    <Panel title={title} note={note} span={span} className={className} actions={<>{actions}<Button variant="ghost" aria-pressed={table} aria-label={`${title}: show as table`} onClick={() => setTable(!table)}>{table ? "Chart" : "Table"}</Button></>}>
+    <Panel title={title} note={note} span={span} className={className} actions={<>{actions}<Button variant="ghost" aria-pressed={table} aria-label={t("{title}: show as table", { title })} onClick={() => setTable(!table)}>{t(table ? "Chart" : "Table")}</Button></>}>
       <TimeChart label={title} table={table} {...chart} />
     </Panel>
   );

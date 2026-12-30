@@ -2,6 +2,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx";
 import { Input } from "./form";
+import { useText } from "./locale";
 
 export type TreeNode = {
   id: string;
@@ -54,6 +55,7 @@ const prune = (nodes: TreeNode[], text: string): TreeNode[] =>
 
 /** Resource tree. Keys: arrows, Home, End, Enter or Space, and typing the first letters. */
 export function Tree({ label, nodes, selected, onSelect, defaultExpanded, searchable, searchPlaceholder = "Filter...", guides, folders, className }: TreeProps) {
+  const { t } = useText();
   // Store what the user closed, so nodes that arrive later start open, like the rest.
   const [closed, setClosed] = useState<Set<string>>(() => new Set(defaultExpanded ? parentsOf(nodes).filter((id) => !defaultExpanded.includes(id)) : []));
   const [filter, setFilter] = useState("");
@@ -96,12 +98,15 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
     const row = rows[at];
     if (!row || e.ctrlKey || e.metaKey || e.altKey) return;
     const typing = Date.now() - typed.current.at < 600;
+    // Right to left, the arrow that points into a group is the left one.
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const key = rtl && e.key === "ArrowLeft" ? "ArrowRight" : rtl && e.key === "ArrowRight" ? "ArrowLeft" : e.key;
     if (e.key === "ArrowDown") focus(rows[at + 1]);
     else if (e.key === "ArrowUp") focus(rows[at - 1]);
     else if (e.key === "Home") focus(rows[0]);
     else if (e.key === "End") focus(rows[rows.length - 1]);
-    else if (e.key === "ArrowRight") { if (row.open === false) toggle(row.node.id); else if (row.open) focus(rows[at + 1]); }
-    else if (e.key === "ArrowLeft") { if (row.open && !text) toggle(row.node.id); else focus(rows.find((r) => r.node.id === row.parent)); }
+    else if (key === "ArrowRight") { if (row.open === false) toggle(row.node.id); else if (row.open) focus(rows[at + 1]); }
+    else if (key === "ArrowLeft") { if (row.open && !text) toggle(row.node.id); else focus(rows.find((r) => r.node.id === row.parent)); }
     else if (e.key === "Enter" || (e.key === " " && !typing)) activate(row);
     else if (e.key.length === 1) {
       typed.current = { text: (typing ? typed.current.text : "") + e.key.toLowerCase(), at: Date.now() };
@@ -113,13 +118,13 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
 
   return (
     <div className={cx("ab-tree", className)}>
-      {searchable ? <Input type="search" aria-label={`Filter ${label}`} placeholder={searchPlaceholder} value={filter} onChange={(e) => setFilter(e.target.value)} /> : null}
+      {searchable ? <Input type="search" aria-label={t("Filter {label}", { label })} placeholder={t(searchPlaceholder)} value={filter} onChange={(e) => setFilter(e.target.value)} /> : null}
       <div ref={root} role="tree" aria-label={label} className="ab-tree-rows" onKeyDown={onKeyDown}>
         {rows.map((row) => {
           const { node, level, open, trail } = row;
           return (
             <div key={node.id} role="treeitem" data-id={node.id} tabIndex={node.id === tabStop ? 0 : -1} aria-level={level} aria-setsize={row.count} aria-posinset={row.index} aria-expanded={open}
-              aria-selected={node.selectable === false ? undefined : node.id === selected} data-group={node.selectable === false || undefined} className="ab-tree-row" style={{ paddingLeft: guides ? 0 : (level - 1) * 12 + (row.indent ? 0 : 8) }}
+              aria-selected={node.selectable === false ? undefined : node.id === selected} data-group={node.selectable === false || undefined} className="ab-tree-row" style={{ paddingInlineStart: guides ? 0 : (level - 1) * 12 + (row.indent ? 0 : 8) }}
               onFocus={() => setFocused(node.id)} onClick={() => activate(row)}>
               {guides && level > 1 ? (
                 <span aria-hidden="true" className="ab-tree-guides" data-guides={guides} data-leaf={open === undefined || undefined}>
@@ -134,7 +139,7 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
           );
         })}
       </div>
-      {rows.length === 0 ? <p role="status" className="ab-empty">Nothing matches</p> : null}
+      {rows.length === 0 ? <p role="status" className="ab-empty">{t("Nothing matches")}</p> : null}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-# Alterbyte UI 0.10.0: full reference
+# Alterbyte UI 0.11.0: full reference
 
 ## Rules for AI agents
 
@@ -204,6 +204,62 @@ export default function Example() {
           <StatusText tone="critical">2 alerts</StatusText>
         </div>
       ))}
+    </div>
+  );
+}
+```
+
+### Language and direction
+
+Your own words and number format, and right-to-left pages.
+
+- The keys are the kit's English texts, such as "Close" or "{n} selected". A text you leave out stays English.
+
+- Right to left: set `dir="rtl"` on the page, and wrap it in the DirectionProvider of Base UI so its arrow keys follow. Numbers, charts and code stay left to right.
+
+Example:
+
+```tsx
+"use client";
+
+import { DataGrid } from "@/components/alterbyte/data-grid";
+import { LocaleProvider } from "@/components/alterbyte/locale";
+
+// Outside the component, so the words are not a new object on every render.
+const indonesian = {
+  "Filter {label}": "Saring {label}", "Filter rows...": "Saring baris...", "Columns": "Kolom", "{n} rows": "{n} baris", "{label}, table": "{label}, tabel",
+};
+
+export default function Example() {
+  return (
+    <LocaleProvider locale="id-ID" messages={indonesian}>
+      <div className="flex h-48 flex-col">
+        <DataGrid label="Hosts" rowId={(h) => h.id} rows={[{ id: "db-01", size: 12500 }, { id: "db-02", size: 9800 }]}
+          columns={[{ id: "id", header: "Host", value: (h) => h.id }, { id: "size", header: "Ukuran", align: "end", value: (h) => h.size, cell: (h) => h.size.toLocaleString("id-ID") }]} />
+      </div>
+    </LocaleProvider>
+  );
+}
+```
+
+### Collapsible sidebar
+
+A sidebar that folds to a thin rail and remembers it.
+
+Example:
+
+```tsx
+"use client";
+
+import { CollapsibleSidebar } from "@/components/alterbyte/sidebar";
+import { Tree } from "@/components/alterbyte/tree";
+
+export default function Example() {
+  return (
+    <div className="flex h-60">
+      <CollapsibleSidebar title="Sites" storageKey="docs-sidebar">
+        <Tree label="Sites" nodes={[{ id: "jkt", label: "Jakarta" }, { id: "sby", label: "Surabaya" }]} />
+      </CollapsibleSidebar>
     </div>
   );
 }
@@ -470,6 +526,40 @@ export declare function Sidebar({ title, children, className, ...props }: Compon
 }): import("react").JSX.Element;
 export declare function Main({ className, ...props }: ComponentProps<"main">): import("react").JSX.Element;
 export declare function StatusBar({ className, ...props }: ComponentProps<"footer">): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/locale
+
+```ts
+import { type ReactNode } from "react";
+/** The kit's English text to your own, such as `{ "Close": "Tutup" }`. Keep {names} in braces as they are. */
+export type Messages = Record<string, string>;
+/** Sets the number and date format and translates the kit's own words. Without it: English, en-US numbers, en-GB dates. */
+export declare function LocaleProvider({ locale, messages, children }: {
+    /** Number and date format, such as "id-ID". */
+    locale?: string;
+    /** English text of the kit to yours. Keep the object outside the component. */
+    messages?: Messages;
+    children: ReactNode;
+}): import("react").JSX.Element;
+/** The kit's translator: `t("{n} rows", { n: 5 })`. A text with no translation stays as written. */
+export declare function useText(): {
+    locale: string | undefined;
+    t: (text: string, values?: Record<string, string | number>) => string;
+};
+```
+
+### Types: @/components/alterbyte/sidebar
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export type CollapsibleSidebarProps = Omit<ComponentProps<"aside">, "title"> & {
+    title?: ReactNode;
+    /** Where the choice is remembered. Give each sidebar its own. */
+    storageKey?: string;
+};
+/** A Sidebar that folds to a thin rail and remembers it. */
+export declare function CollapsibleSidebar({ title, storageKey, className, children, ...props }: CollapsibleSidebarProps): import("react").JSX.Element;
 ```
 
 ## panel
@@ -895,33 +985,39 @@ Install: `npx shadcn@latest add @alterbyte/data-grid`
 
 Sort, filter, select, paginate and hide columns.
 
-Keyboard: Tab: Move through filters, column headers and row checkboxes; Enter or Space: Sort by the focused column; Space: Select the focused row; Arrow up, down: Move between row checkboxes; Shift + click: Select a range.
+- `resizable`, `pinnable` and a column's `pin` control the columns. `exportName` adds the CSV button. `edit` with `onEdit` makes a column editable.
+
+- `virtual` needs a grid with a fixed height and rows of one height.
+
+Keyboard: Tab: Move through filters, column headers and row checkboxes; Enter or Space: Sort by the focused column; Space: Select the focused row; Arrow up, down: Move between row checkboxes; Shift + click: Select a range; Arrow left, right on a column edge: Change the width; Enter, Escape in a cell: Save or cancel an edit.
 
 Example:
 
 ```tsx
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/alterbyte/button";
 import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
 import { StatusText } from "@/components/alterbyte/status";
 
 type Host = { id: string; site: string; cpu: number };
-const hosts: Host[] = Array.from({ length: 40 }, (_, i) => ({ id: `host-${i + 1}`, site: ["Jakarta", "Surabaya"][i % 2], cpu: (i * 37) % 100 }));
+const START: Host[] = Array.from({ length: 1000 }, (_, i) => ({ id: `host-${i + 1}`, site: ["Jakarta", "Surabaya"][i % 2], cpu: (i * 37) % 100 }));
 
-// Outside the component, so the grid does not redo its work on every render.
-const columns: GridColumn<Host>[] = [
-  { id: "id", header: "Host", value: (h) => h.id, hideable: false },
-  { id: "site", header: "Site", value: (h) => h.site, filter: true },
+export default function Example() {
+  const [hosts, setHosts] = useState(START);
+  // Kept with useState, so the grid does not redo its work on every render.
+  const [columns] = useState<GridColumn<Host>[]>(() => [
+  { id: "id", header: "Host", value: (h) => h.id, hideable: false, pin: "start" },
+  { id: "site", header: "Site", value: (h) => h.site, filter: true, edit: ["Jakarta", "Surabaya"], onEdit: (row, site) => setHosts((all) => all.map((h) => (h.id === row.id ? { ...h, site } : h))) },
   { id: "cpu", header: "CPU %", value: (h) => h.cpu, align: "end" },
   { id: "state", header: "State", value: (h) => (h.cpu > 80 ? "Busy" : "Normal"), cell: (h) => <StatusText tone={h.cpu > 80 ? "warning" : "ok"}>{h.cpu > 80 ? "Busy" : "Normal"}</StatusText> },
   { id: "note", header: "Note", value: (h) => `Server in ${h.site}`, hidden: true },
-];
+  ]);
 
-export default function Example() {
   return (
     <div className="flex h-80 flex-col">
-      <DataGrid label="Hosts" columns={columns} rows={hosts} rowId={(h) => h.id} selectable pageSize={25}
+      <DataGrid label="Hosts" columns={columns} rows={hosts} rowId={(h) => h.id} selectable virtual resizable pinnable exportName="hosts"
         actions={(rows, clear) => <Button disabled={!rows.length} onClick={clear}>Restart</Button>} />
     </div>
   );
@@ -986,6 +1082,7 @@ export default function Example() {
 ```ts
 import { type ReactNode } from "react";
 import { type Column } from "./data-table";
+import { type CellEditor } from "./grid-edit";
 export type GridColumn<T> = Column<T> & {
     /** Adds a list above the grid to show only rows with one value. */
     filter?: boolean;
@@ -995,6 +1092,12 @@ export type GridColumn<T> = Column<T> & {
     hidden?: boolean;
     /** False keeps it out of the Columns menu, so it is always visible. */
     hideable?: boolean;
+    /** Stays in place when the grid scrolls sideways: "start" moves it to the front, "end" to the back. */
+    pin?: "start" | "end";
+    /** How the cell is edited. Needs onEdit. */
+    edit?: CellEditor;
+    /** Saves a new value, then pass the changed rows back. Return (or resolve to) a message to refuse it. */
+    onEdit?: (row: T, value: string) => string | void | Promise<string | void>;
 };
 /** What a server-side grid asks for. */
 export type GridQuery = {
@@ -1049,8 +1152,42 @@ export type DataGridProps<T> = {
     server?: GridServer;
     empty?: ReactNode;
     className?: string;
+    /** Column edges can be dragged, or moved with the arrow keys. Double-click resets. */
+    resizable?: boolean;
+    /** Lets people pin columns to the left from the Columns menu. */
+    pinnable?: boolean;
+    /** Draws only the rows in view, for thousands of rows without pages. The grid needs a fixed height. */
+    virtual?: boolean;
+    /** Adds an Export CSV button and names the file. It takes the ticked rows, or else every row that passes the filters. */
+    exportName?: string;
 };
-export declare function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, searchable, searchPlaceholder, columnMenu, pageSize, pageSizes, defaultSort, server, empty, className }: DataGridProps<T>): import("react").JSX.Element;
+export declare function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, searchable, searchPlaceholder, columnMenu, pageSize, pageSizes, defaultSort, server, empty, className, resizable, pinnable, virtual, exportName }: DataGridProps<T>): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/csv
+
+```ts
+export declare const toCsv: (rows: (string | number | null | undefined)[][]) => string;
+/** Saves a CSV file from the browser. The mark at the start makes Excel read it as UTF-8. */
+export declare function downloadCsv(name: string, csv: string): void;
+```
+
+### Types: @/components/alterbyte/grid-edit
+
+```ts
+import { type ReactNode } from "react";
+/** How a cell is edited: a text box, a number box, or a list of choices. */
+export type CellEditor = "text" | "number" | string[];
+/** A grid cell that turns into a field on click. Enter or leaving saves, Escape cancels. */
+export declare function EditCell({ label, editor, value, onSave, children }: {
+    /** Name of the field, for screen readers. */
+    label: string;
+    editor: CellEditor;
+    value: string;
+    /** Return (or resolve to) a message to refuse the value and keep the field open. */
+    onSave: (value: string) => string | void | Promise<string | void>;
+    children: ReactNode;
+}): import("react").JSX.Element;
 ```
 
 ## tree
@@ -1775,8 +1912,8 @@ export type Series = {
     color?: string;
 };
 export declare const niceMax: (v: number) => number;
-export declare const formatNumber: (v: number, digits: number) => string;
-export declare const formatAxis: (v: number) => string;
+export declare const formatNumber: (v: number, digits: number, locale?: string) => string;
+export declare const formatAxis: (v: number, locale?: string) => string;
 /** Up to 8 series, each with its key and color. */
 export declare const colored: <T extends {
     color?: string;
@@ -1883,9 +2020,11 @@ export type ShareBarProps = {
     }[];
     unit?: string;
     digits?: number;
+    /** Number format, such as "id-ID". */
+    locale?: string;
 };
 /** One bar split into parts, with every part's number written below. Use it where a pie would go. */
-export declare function ShareBar({ label, items, unit, digits }: ShareBarProps): import("react").JSX.Element;
+export declare function ShareBar({ label, items, unit, digits, locale }: ShareBarProps): import("react").JSX.Element;
 ```
 
 ## switch
@@ -3493,6 +3632,56 @@ export type QuestionnaireProps = {
 };
 /** Questions one at a time, with progress, back and skip. A free text answer is an array with one string. */
 export declare function Questionnaire({ label, questions, onSubmit, className }: QuestionnaireProps): import("react").JSX.Element;
+```
+
+## pie-chart
+
+PieChart: pie or donut with every part's number.
+
+Install: `npx shadcn@latest add @alterbyte/pie-chart`
+
+### Pie chart
+
+Pie or donut of up to 8 parts, with the numbers beside it.
+
+Example:
+
+```tsx
+import { PieChart } from "@/components/alterbyte/pie-chart";
+
+const disk = [{ name: "Data", value: 25.1 }, { name: "Indexes", value: 9.4 }, { name: "Archive", value: 11.7 }, { name: "Free", value: 14.6 }];
+
+export default function Example() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <PieChart label="Disk used by type" unit=" TB" digits={1} items={disk} />
+      <PieChart label="Disk used by type, as a ring" unit=" TB" digits={1} items={disk} donut />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/pie-chart
+
+```ts
+import type { ReactNode } from "react";
+export type PieChartProps = {
+    label: string;
+    /** Parts of one whole, up to 8. Values are zero or more. */
+    items: {
+        name: string;
+        value: number;
+        color?: string;
+    }[];
+    unit?: string;
+    digits?: number;
+    /** A ring with room in the middle. */
+    donut?: boolean;
+    /** Text in the middle of a donut. Default: the total. */
+    center?: ReactNode;
+};
+/** A pie or donut with every part's number beside it, so nothing depends on color or angle alone. */
+export declare function PieChart({ label, items, unit, digits, donut, center }: PieChartProps): import("react").JSX.Element;
 ```
 
 ## Reference screen

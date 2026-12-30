@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useRef, type ReactNode } from "react";
 import { pointerFocus } from "./cx";
 import { useSaved } from "./saved";
+import { useText } from "./locale";
 
 export type Density = "ultra" | "compact" | "comfortable";
 export const DENSITIES: Density[] = ["ultra", "compact", "comfortable"];
@@ -16,7 +17,7 @@ export const densityOf = (el: Element) => el.closest("[data-density]")?.getAttri
 export function usePlace() {
   const at = useRef<HTMLSpanElement>(null);
   const adopt = useCallback((popup: HTMLElement | null) => {
-    for (const name of ["data-density", "data-theme"]) {
+    for (const name of ["data-density", "data-theme", "dir"]) {
       const value = at.current?.closest(`[${name}]`)?.getAttribute(name);
       if (popup && value) popup.setAttribute(name, value);
     }
@@ -42,14 +43,15 @@ export function useDensity() {
 }
 
 export function DensitySwitch() {
+  const { t } = useText();
   const { density, setDensity } = useDensity();
   return (
     <label className="ab-pref">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 3h12M2 6.3h12M2 9.6h12M2 13h12" /></svg>
-      <select {...pointerFocus} aria-label="Density" title="Density" value={density} onChange={(e) => setDensity(e.target.value as Density)}>
-        <option value="ultra">Ultra</option>
-        <option value="compact">Compact</option>
-        <option value="comfortable">Comfortable</option>
+      <select {...pointerFocus} aria-label={t("Density")} title={t("Density")} value={density} onChange={(e) => setDensity(e.target.value as Density)}>
+        <option value="ultra">{t("Ultra")}</option>
+        <option value="compact">{t("Compact")}</option>
+        <option value="comfortable">{t("Comfortable")}</option>
       </select>
     </label>
   );

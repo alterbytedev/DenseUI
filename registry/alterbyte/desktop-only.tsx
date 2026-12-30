@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { cx } from "./cx";
+import { useText } from "./locale";
 
 export type DesktopOnlyProps = {
   /** The screen that needs the room. It is not rendered at all on a narrower window. */
@@ -21,6 +22,7 @@ export type DesktopOnlyProps = {
  * sideways brings the screen back. The server renders the screen; a narrow browser swaps it after loading.
  */
 export function DesktopOnly({ children, minWidth = 1024, title = "Desktop only", message = "This page is only available on desktop (wide screen). It is not supported on mobile devices.", header, action, className }: DesktopOnlyProps) {
+  const { t } = useText();
   const query = `(min-width: ${minWidth}px)`;
   const subscribe = useCallback((notify: () => void) => {
     const list = window.matchMedia(query);
@@ -35,10 +37,10 @@ export function DesktopOnly({ children, minWidth = 1024, title = "Desktop only",
       {header ? <header className="ab-header">{header}</header> : null}
       <main className="ab-narrow">
         <div role="alert">
-          <h1>{title}</h1>
-          <p>{message}</p>
+          <h1>{t(title)}</h1>
+          <p>{typeof message === "string" ? t(message) : message}</p>
         </div>
-        <p className="ab-hint">It needs a window at least {minWidth} px wide.</p>
+        <p className="ab-hint">{t("It needs a window at least {width} px wide.", { width: minWidth })}</p>
         {action}
       </main>
     </div>

@@ -1200,6 +1200,30 @@
      "type": "string",
      "required": false,
      "doc": "Extra CSS classes."
+    },
+    {
+     "name": "resizable",
+     "type": "boolean",
+     "required": false,
+     "doc": "Column edges can be dragged, or moved with the arrow keys. Double-click resets."
+    },
+    {
+     "name": "pinnable",
+     "type": "boolean",
+     "required": false,
+     "doc": "Lets people pin columns to the left from the Columns menu."
+    },
+    {
+     "name": "virtual",
+     "type": "boolean",
+     "required": false,
+     "doc": "Draws only the rows in view, for thousands of rows without pages. The grid needs a fixed height."
+    },
+    {
+     "name": "exportName",
+     "type": "string",
+     "required": false,
+     "doc": "Adds an Export CSV button and names the file. It takes the ticked rows, or else every row that passes the filters."
     }
    ],
    "more": false
@@ -1285,6 +1309,24 @@
      "type": "boolean",
      "required": false,
      "doc": "False keeps it out of the Columns menu, so it is always visible."
+    },
+    {
+     "name": "pin",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "doc": "Stays in place when the grid scrolls sideways: \"start\" moves it to the front, \"end\" to the back."
+    },
+    {
+     "name": "edit",
+     "type": "CellEditor",
+     "required": false,
+     "doc": "How the cell is edited. Needs onEdit."
+    },
+    {
+     "name": "onEdit",
+     "type": "(row: T, value: string) => string | void | Promise<string | void>",
+     "required": false,
+     "doc": "Saves a new value, then pass the changed rows back. Return (or resolve to) a message to refuse it."
     }
    ],
    "more": false
@@ -2404,6 +2446,48 @@
    "more": true
   }
  ],
+ "locale": [
+  {
+   "name": "LocaleProvider",
+   "kind": "function",
+   "doc": "Sets the number and date format and translates the kit's own words. Without it: English, en-US numbers, en-GB dates.",
+   "props": [
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "doc": "Number and date format, such as \"id-ID\"."
+    },
+    {
+     "name": "messages",
+     "type": "Messages",
+     "required": false,
+     "doc": "English text of the kit to yours. Keep the object outside the component."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "useText",
+   "kind": "function",
+   "doc": "The kit's translator: `t(\"{n} rows\", { n: 5 })`. A text with no translation stays as written.",
+   "props": [],
+   "more": false
+  },
+  {
+   "name": "Messages",
+   "kind": "type",
+   "doc": "The kit's English text to your own, such as `{ \"Close\": \"Tutup\" }`. Keep {names} in braces as they are.",
+   "props": [],
+   "more": false
+  }
+ ],
  "login-screen": [
   {
    "name": "LoginScreen",
@@ -2957,6 +3041,54 @@
     }
    ],
    "more": true
+  }
+ ],
+ "pie-chart": [
+  {
+   "name": "PieChart",
+   "kind": "function",
+   "doc": "A pie or donut with every part's number beside it, so nothing depends on color or angle alone.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "items",
+     "type": "{ name: string; value: number; color?: string }[]",
+     "required": true,
+     "doc": "Parts of one whole, up to 8. Values are zero or more."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "default": "\"\"",
+     "doc": "Written after each value."
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false,
+     "default": "0",
+     "doc": "Decimals shown in values."
+    },
+    {
+     "name": "donut",
+     "type": "boolean",
+     "required": false,
+     "doc": "A ring with room in the middle."
+    },
+    {
+     "name": "center",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Text in the middle of a donut. Default: the total."
+    }
+   ],
+   "more": false
   }
  ],
  "popover": [
@@ -3520,9 +3652,38 @@
      "required": false,
      "default": "0",
      "doc": "Decimals shown in values."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "doc": "Number format, such as \"id-ID\"."
     }
    ],
    "more": false
+  }
+ ],
+ "sidebar": [
+  {
+   "name": "CollapsibleSidebar",
+   "kind": "function",
+   "doc": "A Sidebar that folds to a thin rail and remembers it.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Heading text."
+    },
+    {
+     "name": "storageKey",
+     "type": "string",
+     "required": false,
+     "default": "\"ab-sidebar\"",
+     "doc": "Where the choice is remembered. Give each sidebar its own."
+    }
+   ],
+   "more": true
   }
  ],
  "slider": [
@@ -3967,7 +4128,7 @@
      "name": "formatTick",
      "type": "(time: string) => string",
      "required": false,
-     "default": "(t) => t",
+     "default": "(time) => time",
      "doc": "Shortens a time for the axis. Default: as given."
     }
    ],

@@ -58,6 +58,16 @@
           "path": "registry/alterbyte/app-shell.tsx",
           "type": "registry:file",
           "target": "components/alterbyte/app-shell.tsx"
+        },
+        {
+          "path": "registry/alterbyte/locale.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/locale.tsx"
+        },
+        {
+          "path": "registry/alterbyte/sidebar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/sidebar.tsx"
         }
       ],
       "docs": "Last step: add this line to your global stylesheet, after @import \"tailwindcss\" (adjust the path to where components/ is):\n\n  @import \"../components/alterbyte/tailwind.css\";\n\nWithout Tailwind, import components/alterbyte/alterbyte.css instead."
@@ -210,6 +220,16 @@
           "path": "registry/alterbyte/data-grid.tsx",
           "type": "registry:file",
           "target": "components/alterbyte/data-grid.tsx"
+        },
+        {
+          "path": "registry/alterbyte/csv.ts",
+          "type": "registry:file",
+          "target": "components/alterbyte/csv.ts"
+        },
+        {
+          "path": "registry/alterbyte/grid-edit.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/grid-edit.tsx"
         }
       ]
     },
@@ -994,6 +1014,23 @@
       ]
     },
     {
+      "name": "pie-chart",
+      "type": "registry:block",
+      "title": "Alterbyte UI pie chart",
+      "description": "PieChart: pie or donut with every part's number.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/pie-chart.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/pie-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:block",
       "title": "Alterbyte UI, everything",
@@ -1050,7 +1087,8 @@
         "@alterbyte/resizable",
         "@alterbyte/carousel",
         "@alterbyte/chat",
-        "@alterbyte/questionnaire"
+        "@alterbyte/questionnaire",
+        "@alterbyte/pie-chart"
       ]
     }
   ]

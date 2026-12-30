@@ -55,7 +55,8 @@
     "@alterbyte/resizable",
     "@alterbyte/carousel",
     "@alterbyte/chat",
-    "@alterbyte/questionnaire"
+    "@alterbyte/questionnaire",
+    "@alterbyte/pie-chart"
   ],
   "type": "registry:block"
 }

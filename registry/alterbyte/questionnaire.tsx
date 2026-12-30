@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState, type FormEvent } from "react";
 import { cx } from "./cx";
+import { useText } from "./locale";
 
 export type Question = {
   name: string;
@@ -25,6 +26,7 @@ export type QuestionnaireProps = {
 
 /** Questions one at a time, with progress, back and skip. A free text answer is an array with one string. */
 export function Questionnaire({ label, questions, onSubmit, className }: QuestionnaireProps) {
+  const { t } = useText();
   const id = useId();
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -41,7 +43,7 @@ export function Questionnaire({ label, questions, onSubmit, className }: Questio
   };
   return (
     <form aria-label={label} className={cx("ab-frame ab-ask", className)} onSubmit={next} noValidate>
-      <div className="ab-frame-head"><h2>{label}</h2><small aria-live="polite">Question {at + 1} of {questions.length}</small></div>
+      <div className="ab-frame-head"><h2>{label}</h2><small aria-live="polite">{t("Question {n} of {total}", { n: at + 1, total: questions.length })}</small></div>
       <fieldset key={q.name} aria-describedby={error ? `${id}-error` : undefined}>
         <legend>{q.prompt}</legend>
         {q.description ? <p className="ab-hint">{q.description}</p> : null}
@@ -55,9 +57,9 @@ export function Questionnaire({ label, questions, onSubmit, className }: Questio
         <p id={`${id}-error`} role="alert" className="ab-error">{error}</p>
       </fieldset>
       <div className="ab-overlay-foot">
-        <button type="button" className="ab-btn" disabled={at === 0} onClick={() => { setAt(at - 1); setError(""); }}>Back</button>
-        {q.optional ? <button type="button" className="ab-btn" data-variant="ghost" onClick={() => { const rest = { ...answers }; delete rest[q.name]; setAnswers(rest); setError(""); forward(rest); }}>Skip</button> : null}
-        <button type="submit" className="ab-btn" data-variant="primary">{last ? "Send" : "Next"}</button>
+        <button type="button" className="ab-btn" disabled={at === 0} onClick={() => { setAt(at - 1); setError(""); }}>{t("Back")}</button>
+        {q.optional ? <button type="button" className="ab-btn" data-variant="ghost" onClick={() => { const rest = { ...answers }; delete rest[q.name]; setAnswers(rest); setError(""); forward(rest); }}>{t("Skip")}</button> : null}
+        <button type="submit" className="ab-btn" data-variant="primary">{t(last ? "Send" : "Next")}</button>
       </div>
     </form>
   );

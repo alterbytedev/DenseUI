@@ -63,7 +63,7 @@ export function Orders() {
         <DateRangePicker label="Period" placeholder="All days" value={period} onValueChange={(next) => { setPeriod(next); setQuery((q) => ({ ...q, page: 1 })); }} />
         <Checkbox label="Fail the next request" checked={fail} onChange={(e) => { failNext.current = e.target.checked; setFail(e.target.checked); }} />
       </ObjectHeader>
-          <DataGrid label="Orders" columns={ORDER_COLUMNS} rows={result.rows} rowId={(o) => o.id} selectable
+          <DataGrid resizable pinnable exportName="orders" label="Orders" columns={ORDER_COLUMNS} rows={result.rows} rowId={(o) => o.id} selectable
             actions={(rows) => <Button disabled={!rows.length} onClick={() => toast({ title: `${rows.length} invoice(s) queued (demo only)` })}>Send invoice</Button>}
             server={{ total: result.total, query, onQueryChange: setQuery, loading: result.key !== key, error: result.failed && result.key === key ? "The server did not answer." : undefined,
               onRetry: () => setAttempt(attempt + 1), filterOptions: { site: [...SITES].sort(), state: [...ORDER_STATES] } }} />

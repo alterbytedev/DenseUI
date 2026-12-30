@@ -4,6 +4,7 @@ import { AppBrand } from "./app-shell";
 import { Button } from "./button";
 import { cx } from "./cx";
 import { Checkbox, Field, Input } from "./form";
+import { useText } from "./locale";
 
 export type Credentials = { username: string; password: string; remember: boolean };
 
@@ -24,6 +25,7 @@ export type LoginScreenProps = {
 
 /** A sign-in screen. It checks that both fields are filled and nothing else: authentication is yours. */
 export function LoginScreen({ product, title = "Sign in", description, onSubmit, header, children, footer, className }: LoginScreenProps) {
+  const { t } = useText();
   const [missing, setMissing] = useState<{ username?: string; password?: string }>({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,7 +35,7 @@ export function LoginScreen({ product, title = "Sign in", description, onSubmit,
     const form = event.currentTarget;
     const data = new FormData(form);
     const credentials = { username: String(data.get("username")).trim(), password: String(data.get("password")), remember: data.has("remember") };
-    const next = { username: credentials.username ? undefined : "Enter your user name", password: credentials.password ? undefined : "Enter your password" };
+    const next = { username: credentials.username ? undefined : t("Enter your user name"), password: credentials.password ? undefined : t("Enter your password") };
     setMissing(next);
     setError("");
     const first = next.username ? "username" : next.password ? "password" : "";
@@ -42,7 +44,7 @@ export function LoginScreen({ product, title = "Sign in", description, onSubmit,
     try {
       setError((await onSubmit(credentials)) || "");
     } catch {
-      setError("Sign-in failed. Try again.");
+      setError(t("Sign-in failed. Try again."));
     } finally {
       setBusy(false);
     }
@@ -53,14 +55,14 @@ export function LoginScreen({ product, title = "Sign in", description, onSubmit,
       <header className="ab-header">{typeof product === "string" ? <AppBrand name={product} /> : product}<span className="ab-header-end">{header}</span></header>
       <main className="ab-login">
         <form className="ab-frame ab-login-box" method="post" onSubmit={submit} noValidate aria-labelledby="ab-login-title">
-          <div className="ab-frame-head"><h1 id="ab-login-title">{title}</h1></div>
+          <div className="ab-frame-head"><h1 id="ab-login-title">{t(title)}</h1></div>
           <div className="ab-login-body">
             {description ? <p>{description}</p> : null}
             <p role="alert" className="ab-alert">{error}</p>
-            <Field label="User name" error={missing.username}><Input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} /></Field>
-            <Field label="Password" error={missing.password}><Input name="password" type="password" autoComplete="current-password" /></Field>
-            <Checkbox name="remember" label="Keep me signed in" />
-            <Button type="submit" variant="primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
+            <Field label={t("User name")} error={missing.username}><Input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} /></Field>
+            <Field label={t("Password")} error={missing.password}><Input name="password" type="password" autoComplete="current-password" /></Field>
+            <Checkbox name="remember" label={t("Keep me signed in")} />
+            <Button type="submit" variant="primary" disabled={busy}>{t(busy ? "Signing in…" : "Sign in")}</Button>
             {children}
           </div>
         </form>

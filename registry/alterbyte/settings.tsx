@@ -1,6 +1,7 @@
 "use client";
 import { cloneElement, useId, type ReactElement, type ReactNode } from "react";
 import { cx } from "./cx";
+import { useText } from "./locale";
 
 export type SettingsSection = { id: string; label: string };
 
@@ -17,9 +18,10 @@ export type SettingsLayoutProps = {
 
 /** Sections on the left, their settings on the right. Place it in an AppBody: it holds the page's <main>. */
 export function SettingsLayout({ sections, current, onSelect, children, footer, className }: SettingsLayoutProps) {
+  const { t } = useText();
   return (
     <div className={cx("ab-settings", className)}>
-      <nav className="ab-settings-nav" aria-label="Settings sections">
+      <nav className="ab-settings-nav" aria-label={t("Settings sections")}>
         {sections.map((s) => <button key={s.id} type="button" aria-current={s.id === current ? "page" : undefined} onClick={() => onSelect(s.id)}>{s.label}</button>)}
       </nav>
       <main className="ab-settings-main">

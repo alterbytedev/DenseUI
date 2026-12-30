@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { cx } from "./cx";
+import { useText } from "./locale";
 
 export type CodeBlockProps = {
   code: string;
@@ -23,6 +24,7 @@ export type CodeBlockProps = {
 /** Code, terminal output, logs or a diff, with a copy button. */
 export function CodeBlock({ code, title, lineNumbers, startLine = 1, highlight, diff, wrap, renderLine, className }: CodeBlockProps) {
   const [state, setState] = useState("Copy");
+  const { t } = useText();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(code);
@@ -36,7 +38,7 @@ export function CodeBlock({ code, title, lineNumbers, startLine = 1, highlight, 
     <figure className={cx("ab-frame ab-codeblock", className)} data-wrap={wrap || undefined}>
       <figcaption className="ab-frame-head">
         <b>{title}</b>
-        <div className="ab-frame-actions"><button type="button" className="ab-btn" onClick={copy} aria-label={`${state} ${title}`}>{state}</button></div>
+        <div className="ab-frame-actions"><button type="button" className="ab-btn" onClick={copy} aria-label={`${t(state)} ${title}`}>{t(state)}</button></div>
       </figcaption>
       <pre tabIndex={0} role="region" aria-label={title}>
         <code>

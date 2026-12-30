@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.11.0] - 2026-12-30
+
+### Added
+
+- Data grid: `resizable` and `pinnable` columns, `virtual` rows, `exportName` for a CSV file, and cells that are edited in place with `edit` and `onEdit`.
+- `PieChart`, pie or donut.
+- `CollapsibleSidebar`.
+- `LocaleProvider`: your own words and number and date format.
+- Right-to-left pages: the styles use logical sides, and the tree's arrow keys follow.
+
 ## [0.10.0] - 2026-12-30
 
 ### Added

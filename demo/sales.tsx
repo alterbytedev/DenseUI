@@ -12,9 +12,9 @@ import { Carousel } from "../registry/alterbyte/carousel";
 import { Item, ItemList } from "../registry/alterbyte/item-list";
 import { ObjectHeader } from "../registry/alterbyte/object-header";
 import { Panel, PanelGrid } from "../registry/alterbyte/panel";
+import { PieChart } from "../registry/alterbyte/pie-chart";
 import { HoverCard, Tooltip } from "../registry/alterbyte/popover";
 import { Progress } from "../registry/alterbyte/progress";
-import { ShareBar } from "../registry/alterbyte/share-bar";
 import { Sparkline } from "../registry/alterbyte/sparkline";
 import { TimeChartPanel } from "../registry/alterbyte/time-chart";
 import { Toggle, ToggleGroup } from "../registry/alterbyte/toggle";
@@ -66,7 +66,7 @@ function Overview() {
             <Progress label="Revenue" value={82} />
             <Progress label="New customers" value={64} />
             <Progress label="Renewals" value={91} />
-            <ShareBar label="Revenue by channel" unit="%" items={[{ name: "Online", value: 58 }, { name: "Store", value: 27 }, { name: "Partner", value: 15 }]} />
+            <PieChart donut label="Revenue by channel" unit="%" items={[{ name: "Online", value: 58 }, { name: "Store", value: 27 }, { name: "Partner", value: 15 }]} />
           </div>
         </Panel>
         <Panel span={5} title="Top customers" note="million">

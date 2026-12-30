@@ -7,7 +7,7 @@ import { meaning } from "../docs/meanings.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dir = path.join(root, "registry/alterbyte");
-const files = readdirSync(dir).filter((f) => /\.tsx?$/.test(f) && !["cx.ts", "saved.ts"].includes(f)).sort();
+const files = readdirSync(dir).filter((f) => /\.tsx?$/.test(f) && !["cx.ts", "saved.ts", "csv.ts", "grid-edit.tsx"].includes(f)).sort();
 const INTERNAL = new Set(["densityOf", "usePlace", "niceMax", "formatNumber", "formatAxis", "colored", "cellClass", "cellTitle"]);
 
 const config = ts.parseJsonConfigFileContent(ts.readConfigFile(path.join(root, "tsconfig.json"), ts.sys.readFile).config, ts.sys, root);

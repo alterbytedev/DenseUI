@@ -2,6 +2,7 @@
 import { Toast as Base } from "@base-ui/react/toast";
 import { usePlace } from "./density";
 import { StatusDot, type Tone } from "./status";
+import { useText } from "./locale";
 
 const manager = Base.createToastManager();
 
@@ -30,6 +31,7 @@ export function toast({ title, description, tone, timeout, action }: ToastOption
 toast.close = (id: string) => manager.close(id);
 
 function List() {
+  const { t } = useText();
   return Base.useToastManager().toasts.map((item) => (
     <Base.Root key={item.id} toast={item} className="ab-toast" data-tone={item.type}>
       <Base.Content className="ab-toast-content">
@@ -39,7 +41,7 @@ function List() {
           <Base.Description />
         </div>
         <Base.Action className="ab-btn" />
-        <Base.Close className="ab-btn" data-variant="ghost" aria-label="Dismiss">×</Base.Close>
+        <Base.Close className="ab-btn" data-variant="ghost" aria-label={t("Dismiss")}>×</Base.Close>
       </Base.Content>
     </Base.Root>
   ));

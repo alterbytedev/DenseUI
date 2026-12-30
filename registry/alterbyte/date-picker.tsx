@@ -5,6 +5,7 @@ import { Button } from "./button";
 import { Calendar, type CalendarProps, type DateRange } from "./calendar";
 import { cx } from "./cx";
 import { usePlace } from "./density";
+import { useText } from "./locale";
 
 export type { DateRange };
 
@@ -65,7 +66,9 @@ export type DatePickerProps = Shared & {
 
 /** One day. */
 export function DatePicker(props: DatePickerProps) {
-  const { locale = "en-GB", placeholder = "Pick a date", disabledDays, startMonth, endMonth } = props;
+  const kit = useText();
+  const { t } = kit;
+  const { locale = kit.locale ?? "en-GB", placeholder = t("Pick a date"), disabledDays, startMonth, endMonth } = props;
   const [value, setValue] = useOwn(props.value, "value" in props, props.defaultValue, props.onValueChange);
   const [open, setOpen] = useState(false);
   return (
@@ -100,7 +103,9 @@ export type DateRangePickerProps = Shared & {
 
 /** A first and last day, both counted. The first click starts, the second ends. */
 export function DateRangePicker(props: DateRangePickerProps) {
-  const { locale = "en-GB", placeholder = "Pick dates", disabledDays, startMonth, endMonth, presets = DATE_PRESETS, numberOfMonths = 2 } = props;
+  const kit = useText();
+  const { t } = kit;
+  const { locale = kit.locale ?? "en-GB", placeholder = t("Pick dates"), disabledDays, startMonth, endMonth, presets = DATE_PRESETS, numberOfMonths = 2 } = props;
   const [value, setValue] = useOwn(props.value, "value" in props, props.defaultValue, props.onValueChange);
   const [open, setOpen] = useState(false);
   const [month, setMonth] = useState<Date>();
@@ -110,7 +115,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
   return (
     <Drop {...props} placeholder={placeholder} text={text} open={open} onOpenChange={(next) => { setOpen(next); if (next) setMonth(leftmost(value?.to ?? value?.from ?? new Date())); }}>
       {presets.length ? (
-        <div className="ab-presets" role="group" aria-label="Shortcuts">
+        <div className="ab-presets" role="group" aria-label={t("Shortcuts")}>
           {presets.map((p) => <Button key={p.label} variant="ghost" onClick={() => { setValue(p.range()); setOpen(false); }}>{p.label}</Button>)}
         </div>
       ) : null}
@@ -122,8 +127,8 @@ export function DateRangePicker(props: DateRangePickerProps) {
             else setValue(day < value.from ? { from: day, to: value.from } : { from: value.from, to: day });
           }} />
         <div className="ab-picker-foot">
-          <Button variant="ghost" onClick={() => setValue(undefined)}>Clear</Button>
-          <Button variant="primary" disabled={Boolean(value?.from && !value.to)} onClick={() => setOpen(false)}>Done</Button>
+          <Button variant="ghost" onClick={() => setValue(undefined)}>{t("Clear")}</Button>
+          <Button variant="primary" disabled={Boolean(value?.from && !value.to)} onClick={() => setOpen(false)}>{t("Done")}</Button>
         </div>
       </div>
     </Drop>
@@ -139,6 +144,8 @@ export type DateTimePickerProps = DatePickerProps;
 
 /** A day and a time of day in one Date, in the browser's time zone. */
 export function DateTimePicker(props: DateTimePickerProps) {
+  const kit = useText();
+  const { t } = kit;
   const { label, disabled, className } = props;
   const [value, setValue] = useOwn(props.value, "value" in props, props.defaultValue, props.onValueChange);
   const two = (n: number) => String(n).padStart(2, "0");
@@ -146,7 +153,7 @@ export function DateTimePicker(props: DateTimePickerProps) {
   return (
     <div className={cx("ab-datetime", className)}>
       <DatePicker {...props} className={undefined} value={value} onValueChange={(day) => setValue(day && at(day, value?.getHours() ?? 0, value?.getMinutes() ?? 0))} />
-      <TimeInput aria-label={`${label}, time`} disabled={disabled || !value} value={value ? `${two(value.getHours())}:${two(value.getMinutes())}` : ""}
+      <TimeInput aria-label={t("{label}, time", { label })} disabled={disabled || !value} value={value ? `${two(value.getHours())}:${two(value.getMinutes())}` : ""}
         onChange={(e) => { const [h, m] = e.target.value.split(":").map(Number); if (value && h !== undefined && m !== undefined) setValue(at(value, h, m)); }} />
     </div>
   );

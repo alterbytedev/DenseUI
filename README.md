@@ -2,9 +2,9 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Version 0.9.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
+Version 0.11.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
 
-- Docs and live demo: `npm run build:docs`, then `npx vite preview docs` (or put `docs/dist/` on any web server)
+- Docs and live demo: <https://denseui.alterbytelabs.com> (to build it yourself: `npm run build:docs`, then `npx vite preview docs`)
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
 
 Tested in Chromium only. Not yet tested: Firefox, Safari, real phones, screen readers, React 18.
@@ -25,17 +25,13 @@ Set it with `<html data-density="ultra">`, on any container, or with `<DensityPr
 
 ## Use it in Next.js
 
-The kit is not published yet, so serve it from a clone of this repo:
-
-```bash
-npm install && npm run registry      # leave this running
-```
+The registry is served by the docs site. To work from a clone instead, run `npm install && npm run registry` and use `http://127.0.0.1:4877/r/{name}.json`.
 
 Then in your own app:
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest registry add @alterbyte=http://127.0.0.1:4877/r/{name}.json
+npx shadcn@latest registry add @alterbyte=https://denseui.alterbytelabs.com/r/{name}.json
 npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
 ```
 
@@ -74,8 +70,8 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 
 | Install | Gives you |
 | --- | --- |
-| `foundation` | Button, ButtonGroup, Input, Textarea, Select, Checkbox, RadioGroup, Label, InputGroup, FileInput, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar |
-| `data-grid` | DataGrid: sort, filter, select (Shift for a range), pages, show and hide columns |
+| `foundation` | Button, ButtonGroup, Input, Textarea, Select, Checkbox, RadioGroup, Label, InputGroup, FileInput, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, AppBrand, AppBody, Sidebar, CollapsibleSidebar, Main, StatusBar, LocaleProvider |
+| `data-grid` | DataGrid: sort, filter, select (Shift for a range), pages or virtual rows, server mode, resize, pin and hide columns, edit cells, CSV export |
 | `data-table` | DataTable: read-only, with the densest rows |
 | `tree` | Tree: levels, filter, full keyboard support |
 | `tabs` | Tabs, TabList, Tab, TabPanel |
@@ -94,6 +90,7 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `progress` | Progress, with a value or without one |
 | `empty-state` | EmptyState: why a place is empty and what to do |
 | `bar-chart` | BarChart, BarChartPanel: grouped, stacked or horizontal bars, table view |
+| `pie-chart` | PieChart: pie or donut with every number written |
 | `share-bar` | ShareBar: parts of a whole with their numbers |
 | `switch` | Switch |
 | `login-screen` | LoginScreen: the screen only, authentication is yours |
@@ -159,7 +156,11 @@ export function Console({ hosts, times, cpu }: { hosts: Host[]; times: string[];
 
 `demo/console/` is a full screen built only from these parts.
 
-DataGrid works on rows already in the browser. Server-side paging and virtual scrolling are not in it yet; set `pageSize` for more than a few hundred rows.
+DataGrid works on rows in the browser by default. For large data, pass `server` and let your API sort, filter and page.
+
+## Language and direction
+
+`<LocaleProvider locale="id-ID" messages={{ "Close": "Tutup" }}>` translates the kit's own words and formats numbers and dates. For right-to-left pages set `dir="rtl"`, and wrap the app in the `DirectionProvider` of Base UI.
 
 ## Themes
 

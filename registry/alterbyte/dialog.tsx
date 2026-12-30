@@ -5,6 +5,7 @@ import { Dialog as Base } from "@base-ui/react/dialog";
 import { Button } from "./button";
 import { cx } from "./cx";
 import { usePlace } from "./density";
+import { useText } from "./locale";
 
 export type DialogProps = {
   open?: boolean;
@@ -24,6 +25,7 @@ export type DialogProps = {
 };
 
 export function Dialog({ open, defaultOpen, onOpenChange, trigger, title, description, children, footer, size = "medium", initialFocus, className }: DialogProps) {
+  const { t } = useText();
   const { marker, adopt } = usePlace();
   return (
     <>
@@ -35,7 +37,7 @@ export function Dialog({ open, defaultOpen, onOpenChange, trigger, title, descri
           <Base.Popup ref={adopt} initialFocus={initialFocus} data-size={size} className={cx("ab-overlay ab-dialog", className)}>
             <div className="ab-overlay-head">
               <Base.Title>{title}</Base.Title>
-              <Base.Close className="ab-btn" data-variant="ghost" aria-label="Close">×</Base.Close>
+              <Base.Close className="ab-btn" data-variant="ghost" aria-label={t("Close")}>×</Base.Close>
             </div>
             <div className="ab-overlay-body">
               {description ? <Base.Description>{description}</Base.Description> : null}
@@ -63,6 +65,7 @@ export type ConfirmDialogProps = Pick<DialogProps, "open" | "onOpenChange" | "tr
 
 /** Asks before doing something. Clicking outside does not close it. */
 export function ConfirmDialog({ open: controlled, onOpenChange, trigger, title, description, confirmLabel, cancelLabel = "Cancel", danger, onConfirm }: ConfirmDialogProps) {
+  const { t } = useText();
   const { marker, adopt } = usePlace();
   const [own, setOwn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -93,8 +96,8 @@ export function ConfirmDialog({ open: controlled, onOpenChange, trigger, title, 
             <div className="ab-overlay-head"><AlertDialog.Title>{title}</AlertDialog.Title></div>
             {description ? <div className="ab-overlay-body"><AlertDialog.Description>{description}</AlertDialog.Description></div> : null}
             <div className="ab-overlay-foot">
-              <AlertDialog.Close className="ab-btn" disabled={busy}>{cancelLabel}</AlertDialog.Close>
-              <Button variant={danger ? "danger" : "primary"} disabled={busy} onClick={confirm}>{busy ? "Working..." : confirmLabel}</Button>
+              <AlertDialog.Close className="ab-btn" disabled={busy}>{t(cancelLabel)}</AlertDialog.Close>
+              <Button variant={danger ? "danger" : "primary"} disabled={busy} onClick={confirm}>{busy ? t("Working...") : confirmLabel}</Button>
             </div>
           </AlertDialog.Popup>
         </AlertDialog.Portal>

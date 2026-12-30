@@ -5,6 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Button, type ButtonProps } from "./button";
 import { cx } from "./cx";
 import { usePlace } from "./density";
+import { useText } from "./locale";
 
 export type Command = {
   id: string;
@@ -35,10 +36,11 @@ const matches = (command: Command, query: string) => {
 
 /** A trigger that looks like a search field. On a phone only the magnifier shows. */
 export function SearchButton({ children = "Search...", className, ...props }: ButtonProps) {
+  const { t } = useText();
   return (
     <Button className={cx("ab-search", className)} {...props}>
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
-      <span>{children}</span>
+      <span>{typeof children === "string" ? t(children) : children}</span>
       <kbd>Ctrl K</kbd>
     </Button>
   );
@@ -46,6 +48,7 @@ export function SearchButton({ children = "Search...", className, ...props }: Bu
 
 /** Search box for everything the app can do. Arrows move, Enter runs, Escape closes. */
 export function CommandPalette({ groups, open: controlled, onOpenChange, trigger, hotkey = true, placeholder = "Type a command or a name...", label = "Command palette" }: CommandPaletteProps) {
+  const { t } = useText();
   const { marker, adopt } = usePlace();
   const [own, setOwn] = useState(false);
   const open = controlled ?? own;
@@ -73,10 +76,10 @@ export function CommandPalette({ groups, open: controlled, onOpenChange, trigger
         {trigger ? <Dialog.Trigger render={trigger} /> : null}
         <Dialog.Portal>
           <Dialog.Backdrop className="ab-backdrop" />
-          <Dialog.Popup ref={adopt} className="ab-overlay ab-palette" aria-label={label}>
+          <Dialog.Popup ref={adopt} className="ab-overlay ab-palette" aria-label={t(label)}>
             <Autocomplete.Root inline open items={groups} autoHighlight="always" keepHighlight itemToStringValue={(c: Command) => c.label} filter={matches}>
-              <Autocomplete.Input className="ab-input" aria-label={label} placeholder={placeholder} />
-              <Autocomplete.Empty className="ab-palette-empty">Nothing matches</Autocomplete.Empty>
+              <Autocomplete.Input className="ab-input" aria-label={t(label)} placeholder={t(placeholder)} />
+              <Autocomplete.Empty className="ab-palette-empty">{t("Nothing matches")}</Autocomplete.Empty>
               <Autocomplete.List className="ab-palette-list">
                 {(group: CommandGroup) => (
                   <Autocomplete.Group key={group.label} items={group.items}>

@@ -1,6 +1,7 @@
 // Dashboard-2, an operations desk: a sidebar menu with the incident, the logs and the files. All data is made up.
 import { useState, type ReactNode } from "react";
-import { AppBody, Main, Sidebar } from "../registry/alterbyte/app-shell";
+import { AppBody, Main } from "../registry/alterbyte/app-shell";
+import { CollapsibleSidebar } from "../registry/alterbyte/sidebar";
 import { Avatar } from "../registry/alterbyte/avatar";
 import { Badge } from "../registry/alterbyte/badge";
 import { BarChartPanel } from "../registry/alterbyte/bar-chart";
@@ -227,7 +228,7 @@ export function Dashboard2() {
   return (
     <Screen title="Operations desk" sample="desk">
       <AppBody>
-        <Sidebar aria-label="Menu"><Tree label="Menu" nodes={MENU} selected={view} onSelect={(id) => { location.hash = `dashboard-2/${id}`; }} /></Sidebar>
+        <CollapsibleSidebar aria-label="Menu" storageKey="ab-sample-desk-menu"><Tree label="Menu" nodes={MENU} selected={view} onSelect={(id) => { location.hash = `dashboard-2/${id}`; }} /></CollapsibleSidebar>
         <Main><View key={view} /></Main>
       </AppBody>
     </Screen>

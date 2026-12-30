@@ -2,6 +2,7 @@
 import { Combobox as Base } from "@base-ui/react/combobox";
 import { cx } from "./cx";
 import { usePlace } from "./density";
+import { useText } from "./locale";
 
 export type ComboboxOption = { value: string; label: string };
 
@@ -18,11 +19,12 @@ type Shared = {
 };
 
 function List({ adopt, empty }: { adopt: (el: HTMLElement | null) => void; empty: string }) {
+  const { t } = useText();
   return (
     <Base.Portal>
       <Base.Positioner sideOffset={2} className="ab-positioner">
         <Base.Popup ref={adopt} className="ab-popup ab-listbox">
-          <Base.Empty className="ab-listbox-empty">{empty}</Base.Empty>
+          <Base.Empty className="ab-listbox-empty">{t(empty)}</Base.Empty>
           <Base.List>
             {(o: ComboboxOption) => (
               <Base.Item key={o.value} value={o} className="ab-menu-item">
@@ -44,6 +46,7 @@ export type ComboboxProps = Shared & {
 
 /** Type to find one option in a long list. */
 export function Combobox({ label, options, value, defaultValue, onValueChange, placeholder = "Type to search", empty = "Nothing matches", disabled, id, className }: ComboboxProps) {
+  const { t } = useText();
   const { marker, adopt } = usePlace();
   const find = (v: string | null | undefined) => options.find((o) => o.value === v) ?? null;
   return (
@@ -52,9 +55,9 @@ export function Combobox({ label, options, value, defaultValue, onValueChange, p
       <Base.Root items={options} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue) } : { value: find(value) })}
         onValueChange={(next: ComboboxOption | null) => onValueChange?.(next?.value ?? null)}>
         <span className={cx("ab-combobox", className)}>
-          <Base.Input id={id} aria-label={label} placeholder={placeholder} className="ab-input" />
-          <Base.Clear className="ab-btn" aria-label={`Clear ${label}`}>×</Base.Clear>
-          <Base.Trigger className="ab-btn" aria-label={`Show ${label}`}>▾</Base.Trigger>
+          <Base.Input id={id} aria-label={label} placeholder={t(placeholder)} className="ab-input" />
+          <Base.Clear className="ab-btn" aria-label={t("Clear {label}", { label })}>×</Base.Clear>
+          <Base.Trigger className="ab-btn" aria-label={t("Show {label}", { label })}>▾</Base.Trigger>
         </span>
         <List adopt={adopt} empty={empty} />
       </Base.Root>
@@ -70,6 +73,7 @@ export type MultiComboboxProps = Shared & {
 
 /** Pick several options; each one becomes a chip that can be removed. */
 export function MultiCombobox({ label, options, value, defaultValue, onValueChange, placeholder = "Type to add", empty = "Nothing matches", disabled, id, className }: MultiComboboxProps) {
+  const { t } = useText();
   const { marker, adopt } = usePlace();
   const find = (values: string[]) => options.filter((o) => values.includes(o.value));
   return (
@@ -83,10 +87,10 @@ export function MultiCombobox({ label, options, value, defaultValue, onValueChan
               <>
                 {chosen.map((o) => (
                   <Base.Chip key={o.value} className="ab-chip" aria-label={o.label}>
-                    {o.label}<Base.ChipRemove aria-label={`Remove ${o.label}`}>×</Base.ChipRemove>
+                    {o.label}<Base.ChipRemove aria-label={t("Remove {name}", { name: o.label })}>×</Base.ChipRemove>
                   </Base.Chip>
                 ))}
-                <Base.Input id={id} aria-label={label} placeholder={chosen.length ? "" : placeholder} />
+                <Base.Input id={id} aria-label={label} placeholder={chosen.length ? "" : t(placeholder)} />
               </>
             )}
           </Base.Value>

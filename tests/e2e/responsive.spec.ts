@@ -51,6 +51,15 @@ test("on a phone the sidebar goes on top and panels go under each other", async 
 
 test.describe("touch", () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+  test("header controls stay on the screen", async ({ page }) => {
+    for (const hash of ["#login", "#settings", ""]) {
+      await page.goto(`/${hash}`);
+      await expect(page.locator(".ab-header select").first()).toBeVisible();
+      const outside = await page.locator(".ab-header :is(button, select)").evaluateAll((els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > window.innerWidth; }).map((e) => e.outerHTML.slice(0, 80)));
+      expect(outside, hash).toEqual([]);
+    }
+  });
+
   test("fields do not make the phone zoom in", async ({ page }) => {
     await page.goto("/#settings");
     for (const field of await page.locator(".ab-settings .ab-input").all()) await expect(field).toHaveCSS("font-size", "16px");

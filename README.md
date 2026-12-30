@@ -9,6 +9,10 @@ Version 0.5.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
 
 Tested in Chromium only. Not yet tested: Firefox, Safari, real phones, screen readers, React 18.
 
+## For AI agents
+
+[llms.txt](llms.txt) is the short index; [llms-full.txt](llms-full.txt) has the rules, every type and an example for each part. Both are generated: `npm run build:llms`.
+
 ## Densities
 
 | Name | Control height | Text |

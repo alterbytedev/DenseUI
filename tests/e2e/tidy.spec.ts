@@ -25,7 +25,7 @@ test("settings groups end where the section list ends", async ({ page }) => {
   }
 });
 
-for (const path of ["/#settings", "/#login", `${DOCS}/#/introduction`]) {
+for (const path of ["/#settings", "/#login", `${DOCS}/#/introduction`, `${DOCS}/#/ai`]) {
   test.describe("phone header", () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     test(`is two rows, and the fields fill the second: ${path}`, async ({ page }) => {

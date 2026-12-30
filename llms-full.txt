@@ -1,0 +1,2447 @@
+# Alterbyte UI 0.8.0: full reference
+
+## Rules for AI agents
+
+1. Use only the exports, props and values declared in the "Types" blocks below. If something is not declared there, it does not exist: do not invent it.
+2. Install the parts with the shadcn CLI. Do not retype or rewrite their source.
+3. Import from `@/components/alterbyte/<file>`. There is no barrel file and no npm package.
+4. Style with the kit's tokens (`h-ab-row`, `gap-ab-gap`, `text-ab`, `bg-ab-surface`, ...). Do not hardcode heights, font sizes or colors.
+5. Build dense screens: fill the window with AppShell and PanelGrid, keep panel edges aligned, leave no half-empty area.
+6. Components with state or events need `"use client"` in Next.js.
+7. Finish by running the app's type check (`npx tsc --noEmit`) and fix every error.
+
+## Install
+
+React 19, TypeScript, Tailwind CSS v4.
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest registry add @alterbyte=https://denseui.alterbytelabs.com/r/{name}.json
+npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
+```
+
+Then add to the global stylesheet (`app/globals.css`):
+
+```css
+@import "tailwindcss";
+@import "../components/alterbyte/tailwind.css";
+```
+
+Density: `data-density="ultra"` (default, 24 px), `"compact"` (28 px) or `"comfortable"` (32 px).
+Theme: `data-theme="light"` (default), `"dark"` or `"system"`.
+
+## Tailwind tokens
+
+```css
+@theme inline {
+  --spacing-ab-row: var(--ab-row);
+  --spacing-ab-pad: var(--ab-pad);
+  --spacing-ab-gap: var(--ab-gap);
+  --spacing-ab-data-row: var(--ab-data-row);
+  --spacing-ab-side: var(--ab-side);
+  --spacing-ab-icon: var(--ab-icon);
+  --spacing-ab-target: var(--ab-target);
+  --text-ab: var(--ab-font);
+  --text-ab-data: var(--ab-data-font);
+  --text-ab-small: var(--ab-small);
+
+  --color-ab-bg: var(--ab-bg);
+  --color-ab-surface: var(--ab-surface);
+  --color-ab-subtle: var(--ab-subtle);
+  --color-ab-text: var(--ab-text);
+  --color-ab-muted: var(--ab-muted);
+  --color-ab-line: var(--ab-line);
+  --color-ab-control: var(--ab-control);
+  --color-ab-control-line: var(--ab-control-line);
+  --color-ab-hover: var(--ab-hover);
+  --color-ab-primary: var(--ab-primary);
+  --color-ab-focus: var(--ab-focus);
+  --color-ab-head: var(--ab-head);
+  --color-ab-bar: var(--ab-bar);
+  --color-ab-on-dark: var(--ab-on-dark);
+  --color-ab-ok: var(--ab-ok);
+  --color-ab-warn: var(--ab-warn);
+  --color-ab-crit: var(--ab-crit);
+  --color-ab-info: var(--ab-info);
+  --color-ab-neutral: var(--ab-neutral);
+  --color-ab-link: var(--ab-link);
+  --color-ab-ok-text: var(--ab-ok-text);
+  --color-ab-warn-text: var(--ab-warn-text);
+  --color-ab-crit-text: var(--ab-crit-text);
+  --color-ab-series-1: var(--ab-series-1);
+  --color-ab-series-2: var(--ab-series-2);
+  --color-ab-series-3: var(--ab-series-3);
+  --color-ab-series-4: var(--ab-series-4);
+  --color-ab-series-5: var(--ab-series-5);
+  --color-ab-series-6: var(--ab-series-6);
+  --color-ab-series-7: var(--ab-series-7);
+  --color-ab-series-8: var(--ab-series-8);
+}
+```
+
+## foundation
+
+Density tokens, light and dark themes, Tailwind v4 theme, buttons, form fields, badges, app shell.
+
+Install: `npx shadcn@latest add @alterbyte/foundation`
+
+### Button
+
+Commands. Four variants, one height per density.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <Button>Default</Button>
+      <Button variant="primary">Primary</Button>
+      <Button variant="danger">Delete</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button disabled>Disabled</Button>
+    </div>
+  );
+}
+```
+
+### Form fields
+
+Input, Select, Checkbox, and Field to tie a label, hint and error to a control.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Checkbox, Field, Input, Select } from "@/components/alterbyte/form";
+
+export default function Example() {
+  const [host, setHost] = useState("host 01");
+  return (
+    <div className="grid max-w-sm gap-ab-pad">
+      <Field label="Hostname" hint="Example: host-01.corp" error={host.includes(" ") ? "A hostname has no spaces" : undefined}>
+        <Input value={host} onChange={(e) => setHost(e.target.value)} />
+      </Field>
+      <Field label="Environment">
+        <Select><option>Production</option><option>Staging</option></Select>
+      </Field>
+      <Checkbox label="Monitor this host" defaultChecked />
+    </div>
+  );
+}
+```
+
+### Badge
+
+Short state label. Put the state in words: color alone is not enough.
+
+Example:
+
+```tsx
+import { Badge } from "@/components/alterbyte/badge";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <Badge tone="ok">RUNNING</Badge>
+      <Badge tone="warning">DEGRADED</Badge>
+      <Badge tone="critical">CRITICAL</Badge>
+      <Badge tone="info">STANDBY</Badge>
+      <Badge>UNKNOWN</Badge>
+    </div>
+  );
+}
+```
+
+### Density
+
+Ultra 24 px (default), compact 28 px and comfortable 32 px. Set data-density on any element, or use DensityProvider and DensitySwitch. The choice is remembered.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+import { Input } from "@/components/alterbyte/form";
+
+export default function Example() {
+  return (
+    <div className="grid gap-ab-gap">
+      {(["ultra", "compact", "comfortable"] as const).map((density) => (
+        <div key={density} data-density={density} className="flex items-center gap-ab-gap">
+          <b className="w-24">{density}</b>
+          <Button>Restart</Button>
+          <Input aria-label={`Filter, ${density}`} placeholder="Filter..." className="max-w-40" />
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+### Theme
+
+Light (default), dark, or following the operating system. Set data-theme on any element, or use ThemeProvider and ThemeSwitch.
+
+Example:
+
+```tsx
+import { Badge } from "@/components/alterbyte/badge";
+import { Button } from "@/components/alterbyte/button";
+import { StatusText } from "@/components/alterbyte/status";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-pad">
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={theme} data-theme={theme} className="flex items-center gap-ab-gap border border-ab-line bg-ab-surface p-ab-pad">
+          <b>{theme}</b>
+          <Button variant="primary">Start</Button>
+          <Badge tone="ok">UP</Badge>
+          <StatusText tone="critical">2 alerts</StatusText>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+### App shell
+
+Header, sidebar, main area and status bar filling the window.
+
+Example:
+
+```tsx
+import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
+
+export default function Example() {
+  return (
+    <AppShell>
+      <AppHeader><b>My console</b></AppHeader>
+      <AppBody>
+        <Sidebar title="Resources" aria-label="Resources">...</Sidebar>
+        <Main>...</Main>
+      </AppBody>
+      <StatusBar><span role="status">Ready</span></StatusBar>
+    </AppShell>
+  );
+}
+```
+
+### Types: @/components/alterbyte/cx
+
+```ts
+export declare const cx: (...names: Array<string | false | null | undefined>) => string;
+```
+
+### Types: @/components/alterbyte/button
+
+```ts
+import type { ComponentProps } from "react";
+export type ButtonProps = ComponentProps<"button"> & {
+    variant?: "default" | "primary" | "danger" | "ghost";
+};
+export declare function Button({ variant, type, className, ...props }: ButtonProps): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/form
+
+```ts
+import { type ComponentProps, type ReactElement, type ReactNode } from "react";
+export declare function Input({ className, ...props }: ComponentProps<"input">): import("react").JSX.Element;
+export declare function Select({ className, ...props }: ComponentProps<"select">): import("react").JSX.Element;
+export declare function Checkbox({ label, className, ...props }: ComponentProps<"input"> & {
+    label?: ReactNode;
+}): import("react").JSX.Element;
+type FieldControl = ReactElement<{
+    id?: string;
+    "aria-invalid"?: ComponentProps<"input">["aria-invalid"];
+    "aria-describedby"?: string;
+}>;
+/** Label + control + hint or error, wired for screen readers. */
+export declare function Field({ label, hint, error, children }: {
+    label: ReactNode;
+    hint?: ReactNode;
+    error?: ReactNode;
+    children: FieldControl;
+}): import("react").JSX.Element;
+export {};
+```
+
+### Types: @/components/alterbyte/badge
+
+```ts
+import type { ComponentProps } from "react";
+export type BadgeProps = ComponentProps<"span"> & {
+    tone?: "neutral" | "ok" | "warning" | "critical" | "info";
+};
+export declare function Badge({ tone, className, ...props }: BadgeProps): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/saved
+
+```ts
+/** The server renders `fallback`; the saved choice applies once the page is in the browser. */
+export declare function useSaved<T extends string>(key: string, allowed: readonly T[], fallback: T): readonly [T, (next: T) => void];
+```
+
+### Types: @/components/alterbyte/theme
+
+```ts
+import { type ReactNode } from "react";
+/** "system" follows the operating system, through CSS, so it is right on the first paint. */
+export type Theme = "light" | "dark" | "system";
+export declare const THEMES: Theme[];
+export declare function ThemeProvider({ children, defaultTheme, storageKey }: {
+    children: ReactNode;
+    defaultTheme?: Theme;
+    storageKey?: string;
+}): import("react").JSX.Element;
+export declare function useTheme(): {
+    theme: Theme;
+    setTheme: (t: Theme) => void;
+};
+export declare function ThemeSwitch(): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/density
+
+```ts
+import { type ReactNode } from "react";
+export type Density = "ultra" | "compact" | "comfortable";
+export declare const DENSITIES: Density[];
+/** Density where an element sits. Popups render outside that place, so they need to be told. */
+export declare const densityOf: (el: Element) => string | undefined;
+/**
+ * For popups: put `marker` where the popup belongs and `adopt` as the popup's ref, so it takes that
+ * density and theme. Destructure the result: `place.marker` trips the react-hooks/refs lint rule.
+ */
+export declare function usePlace(): {
+    marker: import("react").JSX.Element;
+    adopt: (popup: HTMLElement | null) => void;
+};
+export declare function DensityProvider({ children, defaultDensity, storageKey }: {
+    children: ReactNode;
+    defaultDensity?: Density;
+    storageKey?: string;
+}): import("react").JSX.Element;
+export declare function useDensity(): {
+    density: Density;
+    setDensity: (d: Density) => void;
+};
+export declare function DensitySwitch(): import("react").JSX.Element;
+```
+
+### Types: @/components/alterbyte/app-shell
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export declare function AppShell({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+export declare function AppHeader({ className, ...props }: ComponentProps<"header">): import("react").JSX.Element;
+export declare function AppBody({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+export declare function Sidebar({ title, children, className, ...props }: ComponentProps<"aside"> & {
+    title?: ReactNode;
+}): import("react").JSX.Element;
+export declare function Main({ className, ...props }: ComponentProps<"main">): import("react").JSX.Element;
+export declare function StatusBar({ className, ...props }: ComponentProps<"footer">): import("react").JSX.Element;
+```
+
+## panel
+
+Panel, PanelGrid: titled frames on a 12-column grid.
+
+Install: `npx shadcn@latest add @alterbyte/panel`
+
+### Panel
+
+Titled frame on a 12-column grid. Content scrolls inside it.
+
+Example:
+
+```tsx
+import { Panel, PanelGrid } from "@/components/alterbyte/panel";
+
+export default function Example() {
+  return (
+    <PanelGrid className="h-32">
+      <Panel span={8} title="Top SQL" note="last hour"><p className="p-ab-pad">A table, chart or list fills the panel.</p></Panel>
+      <Panel span={4} title="Hosts" note="8 nodes"><p className="p-ab-pad">Long content scrolls inside.</p></Panel>
+    </PanelGrid>
+  );
+}
+```
+
+### Types: @/components/alterbyte/panel
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+/** Twelve-column grid for panels. Set the row heights with style or a class. */
+export declare function PanelGrid({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+export type PanelProps = Omit<ComponentProps<"section">, "title"> & {
+    title: string;
+    /** Short text after the title: unit, period, count. */
+    note?: ReactNode;
+    /** Controls at the right end of the title bar. */
+    actions?: ReactNode;
+    /** Columns taken in a PanelGrid, 1 to 12. */
+    span?: number;
+};
+/** Titled frame for a table, chart or list. The content fills it and scrolls inside. */
+export declare function Panel({ title, note, actions, span, className, style, children, ...props }: PanelProps): import("react").JSX.Element;
+```
+
+## object-header
+
+Name, status, facts and actions of the thing on screen.
+
+Install: `npx shadcn@latest add @alterbyte/object-header`
+
+### Object header
+
+What is on screen: name, status, facts and actions.
+
+Example:
+
+```tsx
+import { Badge } from "@/components/alterbyte/badge";
+import { Button } from "@/components/alterbyte/button";
+import { ObjectHeader } from "@/components/alterbyte/object-header";
+
+export default function Example() {
+  return (
+    <ObjectHeader title="ERP-PROD-01" status={<Badge tone="ok">UP</Badge>} facts={[{ label: "Role", value: "Primary" }, { label: "Nodes", value: "8 of 8 up" }]}>
+      <Button>Refresh</Button>
+    </ObjectHeader>
+  );
+}
+```
+
+### Types: @/components/alterbyte/object-header
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export type Fact = {
+    label: string;
+    value: ReactNode;
+};
+/** Name of the thing on screen, its status, a line of facts, and actions as children. */
+export declare function ObjectHeader({ title, status, facts, className, children, ...props }: Omit<ComponentProps<"section">, "title"> & {
+    title: string;
+    status?: ReactNode;
+    facts?: Fact[];
+}): import("react").JSX.Element;
+```
+
+## breadcrumb
+
+Breadcrumb for links, buttons or router links.
+
+Install: `npx shadcn@latest add @alterbyte/breadcrumb`
+
+### Breadcrumb
+
+Where this screen sits.
+
+Example:
+
+```tsx
+"use client";
+
+import { Breadcrumb, BreadcrumbItem } from "@/components/alterbyte/breadcrumb";
+
+export default function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbItem href="#/breadcrumb">Sites</BreadcrumbItem>
+      <BreadcrumbItem onClick={() => {}}>Jakarta</BreadcrumbItem>
+      <BreadcrumbItem>Cluster A</BreadcrumbItem>
+    </Breadcrumb>
+  );
+}
+```
+
+### Types: @/components/alterbyte/breadcrumb
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+/** Wrap the steps: `<Breadcrumb><BreadcrumbItem href="/">Home</BreadcrumbItem>...</Breadcrumb>` */
+export declare function Breadcrumb({ className, children, "aria-label": label, ...props }: ComponentProps<"nav">): import("react").JSX.Element;
+/** With `href` it is a link, with `onClick` a button, with neither the current page. For a router link, pass it as `render`. */
+export declare function BreadcrumbItem({ href, onClick, render, children }: {
+    href?: string;
+    onClick?: () => void;
+    render?: ReactNode;
+    children?: ReactNode;
+}): import("react").JSX.Element;
+```
+
+## status
+
+StatusDot and StatusText.
+
+Install: `npx shadcn@latest add @alterbyte/status`
+
+### Status
+
+Status dot and status word. The shape changes with the tone, so it does not depend on color.
+
+Example:
+
+```tsx
+import { StatusDot, StatusText } from "@/components/alterbyte/status";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <StatusDot tone="ok" /><StatusDot tone="warning" /><StatusDot tone="critical" />
+      <StatusText tone="ok">Running</StatusText>
+      <StatusText tone="warning">Lagging</StatusText>
+      <StatusText tone="critical">Down</StatusText>
+      <StatusText tone="neutral">Idle</StatusText>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/status
+
+```ts
+import type { ReactNode } from "react";
+export type Tone = "ok" | "warning" | "critical" | "neutral";
+/** Small status mark. The shape changes too, so it does not depend on color. */
+export declare function StatusDot({ tone, label, className }: {
+    tone: Tone;
+    label?: string;
+    className?: string;
+}): import("react").JSX.Element;
+/** Status word for a table cell, with a mark in front. */
+export declare function StatusText({ tone, className, children }: {
+    tone: Tone;
+    className?: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+```
+
+## meter
+
+Meter and BarValue: bars for table cells.
+
+Install: `npx shadcn@latest add @alterbyte/meter`
+
+### Meter
+
+How full something is (Meter), or how rows compare (BarValue). The number is always written.
+
+Example:
+
+```tsx
+import { BarValue, Meter } from "@/components/alterbyte/meter";
+
+export default function Example() {
+  return (
+    <div className="grid max-w-xs gap-ab-gap">
+      <Meter value={42} />
+      <Meter value={85} />
+      <Meter value={97} />
+      <BarValue value={14.1} max={14.1} text="14.1%" />
+      <BarValue value={6.8} max={14.1} text="6.8%" />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/meter
+
+```ts
+export type MeterProps = {
+    /** From 0 to max. */
+    value: number;
+    max?: number;
+    /** Turns amber at or above this share of max, in percent. */
+    warnAt?: number;
+    /** Turns red at or above this share of max, in percent. */
+    criticalAt?: number;
+    /** Text beside the bar. Default: the percentage. */
+    text?: string;
+    className?: string;
+};
+/** How full something is. The number is always shown, so the bar itself is hidden from screen readers. */
+export declare function Meter({ value, max, warnAt, criticalAt, text, className }: MeterProps): import("react").JSX.Element;
+/** Bar for comparing rows, with no track: 100% is the longest row, not a limit. */
+export declare function BarValue({ value, max, text, className }: {
+    value: number;
+    max: number;
+    text: string;
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## sparkline
+
+Tiny trend line.
+
+Install: `npx shadcn@latest add @alterbyte/sparkline`
+
+### Sparkline
+
+Tiny trend line beside a number.
+
+Example:
+
+```tsx
+import { Sparkline } from "@/components/alterbyte/sparkline";
+
+export default function Example() {
+  return (
+    <div className="flex items-center gap-ab-gap">
+      <b>42 ms</b>
+      <Sparkline values={[30, 34, 31, 45, 38, 52, 47, 42]} width={80} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/sparkline
+
+```ts
+/** Tiny trend line. Decoration beside a number: always show the value as text too. */
+export declare function Sparkline({ values, width, height, className }: {
+    values: number[];
+    width?: number;
+    height?: number;
+    className?: string;
+}): import("react").JSX.Element | null;
+```
+
+## stat-strip
+
+One row of key figures.
+
+Install: `npx shadcn@latest add @alterbyte/stat-strip`
+
+### Stat strip
+
+Key figures of the thing on screen, in four looks.
+
+Example:
+
+```tsx
+import { Stat, StatGroup, StatStrip } from "@/components/alterbyte/stat-strip";
+
+const VARIANTS = [
+  ["tables", "A. Tables"],
+  ["grid", "B. Grid"],
+  ["lines", "C. Lines"],
+  ["problems", "D. Problems first"],
+] as const;
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      {VARIANTS.map(([variant, name]) => (
+        <figure key={variant} className="m-0 min-w-0">
+          <figcaption className="pb-1 font-semibold">{name} <code>variant="{variant}"</code></figcaption>
+          <div className="border border-[var(--ab-frame)]">
+            <StatStrip variant={variant} aria-label={name}>
+              <StatGroup title="Load">
+                <Stat label="CPU" value={81} unit="%" />
+                <Stat label="Active sessions" value={20} unit="/ 32 cores" />
+                <Stat label="Response p95" value="7.6" unit="ms" />
+              </StatGroup>
+              <StatGroup title="Sessions">
+                <Stat label="Connected" value={118} unit="/ 1,200" />
+                <Stat label="Blocked" value={3} tone="critical" action={<a href="#/stat-strip">Lock waits</a>} />
+                <Stat label="Cache hit" value="99.2" unit="%" />
+              </StatGroup>
+              <StatGroup title="Space and standby">
+                <Stat label="GL_INDEX full" value="97.4" unit="%" tone="critical" action={<a href="#/stat-strip">Tablespaces</a>} />
+                <Stat label="Standby lag" value={42} unit="s" tone="warning" action={<a href="#/stat-strip">Data Guard</a>} />
+                <Stat label="Last backup" value="4.7" unit="h ago" />
+              </StatGroup>
+            </StatStrip>
+          </div>
+        </figure>
+      ))}
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/stat-strip
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+/** Key figures, in one of four looks. Put <StatGroup> inside. */
+export declare function StatStrip({ variant, className, children, "aria-label": label, ...props }: ComponentProps<"section"> & {
+    /** "tables": one titled table per group. "grid": one column per figure. "lines": one line of text per group. "problems": figures with a tone first, as a list, then the rest. */
+    variant?: "tables" | "grid" | "lines" | "problems";
+}): import("react").JSX.Element;
+/** One titled table of figures. Put <Stat> inside. */
+export declare function StatGroup({ title, className, children }: {
+    title: string;
+    className?: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+/** One row. `tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out. */
+export declare function Stat({ label, value, unit, trend, tone, action, className }: {
+    label: string;
+    value: ReactNode;
+    unit?: ReactNode;
+    trend?: number[];
+    tone?: "warning" | "critical";
+    /** A link or button to deal with it. Only the "problems" variant shows it. */
+    action?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## data-table
+
+Read-only table with the densest rows.
+
+Install: `npx shadcn@latest add @alterbyte/data-table`
+
+### Data table
+
+Read-only table with the densest rows: 18, 21 or 25 px.
+
+Example:
+
+```tsx
+import { DataTable, type Column } from "@/components/alterbyte/data-table";
+import { Meter } from "@/components/alterbyte/meter";
+
+type Host = { id: string; site: string; cpu: number };
+const hosts: Host[] = Array.from({ length: 40 }, (_, i) => ({ id: `host-${i + 1}`, site: ["Jakarta", "Surabaya"][i % 2], cpu: (i * 37) % 100 }));
+
+const columns: Column<Host>[] = [
+  { id: "id", header: "Host", value: (h) => h.id },
+  { id: "site", header: "Site", value: (h) => h.site },
+  { id: "cpu", header: "CPU", value: (h) => h.cpu, cell: (h) => <Meter value={h.cpu} /> },
+];
+
+export default function Example() {
+  return <DataTable label="Hosts" columns={columns} rows={hosts.slice(0, 6)} rowId={(h) => h.id} />;
+}
+```
+
+### Types: @/components/alterbyte/data-table
+
+```ts
+import type { ReactNode } from "react";
+export type Column<T> = {
+    id: string;
+    header: string;
+    /** Plain value: shown as is, and used by DataGrid to sort and filter. */
+    value: (row: T) => string | number | null | undefined;
+    /** Custom content. Default: the value. */
+    cell?: (row: T) => ReactNode;
+    /** "end" for numbers. */
+    align?: "start" | "end";
+    /** Monospace, for ids and code. */
+    mono?: boolean;
+    /** Any CSS width. */
+    width?: number | string;
+    /** Shares the free width and cuts long text with "...". The full value shows on hover. */
+    truncate?: boolean;
+    className?: string;
+};
+export declare const cellClass: <T>(c: Column<T>) => string;
+export declare const cellTitle: <T>(c: Column<T>, row: T) => string | undefined;
+/** Read-only table with the densest rows. For sorting, filters and selection use DataGrid. */
+export declare function DataTable<T>({ label, columns, rows, rowId, empty, className }: {
+    label: string;
+    columns: Column<T>[];
+    rows: T[];
+    rowId: (row: T) => string;
+    empty?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## data-grid
+
+Sort, filter, select, pages, show and hide columns. Built on TanStack Table.
+
+Install: `npx shadcn@latest add @alterbyte/data-grid`
+
+### Data grid
+
+Sort, filter, select, paginate and hide columns.
+
+Keyboard: Tab: Move through filters, column headers and row checkboxes; Enter or Space: Sort by the focused column; Space: Select the focused row; Arrow up, down: Move between row checkboxes; Shift + click: Select a range.
+
+Example:
+
+```tsx
+"use client";
+
+import { Button } from "@/components/alterbyte/button";
+import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
+import { StatusText } from "@/components/alterbyte/status";
+
+type Host = { id: string; site: string; cpu: number };
+const hosts: Host[] = Array.from({ length: 40 }, (_, i) => ({ id: `host-${i + 1}`, site: ["Jakarta", "Surabaya"][i % 2], cpu: (i * 37) % 100 }));
+
+// Outside the component, so the grid does not redo its work on every render.
+const columns: GridColumn<Host>[] = [
+  { id: "id", header: "Host", value: (h) => h.id, hideable: false },
+  { id: "site", header: "Site", value: (h) => h.site, filter: true },
+  { id: "cpu", header: "CPU %", value: (h) => h.cpu, align: "end" },
+  { id: "state", header: "State", value: (h) => (h.cpu > 80 ? "Busy" : "Normal"), cell: (h) => <StatusText tone={h.cpu > 80 ? "warning" : "ok"}>{h.cpu > 80 ? "Busy" : "Normal"}</StatusText> },
+  { id: "note", header: "Note", value: (h) => `Server in ${h.site}`, hidden: true },
+];
+
+export default function Example() {
+  return (
+    <div className="flex h-80 flex-col">
+      <DataGrid label="Hosts" columns={columns} rows={hosts} rowId={(h) => h.id} selectable pageSize={25}
+        actions={(rows, clear) => <Button disabled={!rows.length} onClick={clear}>Restart</Button>} />
+    </div>
+  );
+}
+```
+
+### Server grid
+
+The same grid for large data: your server sorts, filters and pages.
+
+- Pass `server` and give `rows` one page. The grid only asks: fetching is yours.
+
+- Typing in the search box asks once, 300 ms after the last key.
+
+- The selection is dropped when the query changes, so an action never hits rows that are out of sight.
+
+- Give `filterOptions` for columns with `filter`.
+
+Example:
+
+```tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import { DataGrid, type GridColumn, type GridQuery } from "@/components/alterbyte/data-grid";
+
+type Host = { id: string; site: string };
+const SITES = ["Jakarta", "Surabaya"];
+const columns: GridColumn<Host>[] = [
+  { id: "id", header: "Host", value: (h) => h.id },
+  { id: "site", header: "Site", value: (h) => h.site, filter: true },
+];
+
+// Stands in for your API: it answers one page, a little later.
+const HOSTS: Host[] = Array.from({ length: 1000 }, (_, i) => ({ id: `host-${String(i + 1).padStart(4, "0")}`, site: SITES[i % 2] }));
+function answer({ page, pageSize, sort, search, filters }: GridQuery) {
+  const found = HOSTS.filter((h) => h.id.includes(search) && (!filters.site || h.site === filters.site));
+  if (sort) found.sort((a, b) => a[sort.id as keyof Host].localeCompare(b[sort.id as keyof Host]) * (sort.desc ? -1 : 1));
+  return { rows: found.slice((page - 1) * pageSize, page * pageSize), total: found.length };
+}
+
+export default function Example() {
+  const [query, setQuery] = useState<GridQuery>({ page: 1, pageSize: 25, search: "", filters: {} });
+  const key = JSON.stringify(query);
+  const [result, setResult] = useState({ key: "", rows: [] as Host[], total: 0 });
+  useEffect(() => {
+    // Clearing the timer drops the answer to a query that is no longer wanted.
+    const timer = setTimeout(() => setResult({ key: JSON.stringify(query), ...answer(query) }), 400);
+    return () => clearTimeout(timer);
+  }, [query]);
+  return (
+    <div className="flex h-80 flex-col">
+      <DataGrid label="Hosts" columns={columns} rows={result.rows} rowId={(h) => h.id}
+        server={{ total: result.total, query, onQueryChange: setQuery, loading: result.key !== key, filterOptions: { site: SITES } }} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/data-grid
+
+```ts
+import { type ReactNode } from "react";
+import { type Column } from "./data-table";
+export type GridColumn<T> = Column<T> & {
+    /** Adds a list above the grid to show only rows with one value. */
+    filter?: boolean;
+    /** Default: true. */
+    sortable?: boolean;
+    /** Starts hidden. Users can show it from the Columns menu. */
+    hidden?: boolean;
+    /** False keeps it out of the Columns menu, so it is always visible. */
+    hideable?: boolean;
+};
+/** What a server-side grid asks for. */
+export type GridQuery = {
+    /** Starts at 1. */
+    page: number;
+    pageSize: number;
+    sort?: {
+        id: string;
+        desc: boolean;
+    };
+    search: string;
+    /** Column id to the chosen value. Columns with no choice are left out. */
+    filters: Record<string, string>;
+};
+export type GridServer = {
+    /** Rows that match the query, on all pages. */
+    total: number;
+    query: GridQuery;
+    /** Fetch the rows for this query, then pass them back with it. */
+    onQueryChange: (query: GridQuery) => void;
+    /** Dims the rows while new ones are on the way. */
+    loading?: boolean;
+    /** Why the last fetch failed. The rows from before stay. */
+    error?: ReactNode;
+    /** Adds a Retry button beside the error. */
+    onRetry?: () => void;
+    /** Choices for columns with `filter`: the grid only has one page to read them from. */
+    filterOptions?: Record<string, string[]>;
+};
+export type DataGridProps<T> = {
+    label: string;
+    /** Keep this array outside the component or in useMemo. */
+    columns: GridColumn<T>[];
+    rows: T[];
+    /** A stable id from your data, not the row index: selection depends on it. */
+    rowId: (row: T) => string;
+    /** Row checkboxes. Shift-click selects a range. */
+    selectable?: boolean;
+    /** Buttons for the selected rows. Rows hidden by a filter, or on another server page, are never included. */
+    actions?: (selected: T[], clear: () => void) => ReactNode;
+    searchable?: boolean;
+    searchPlaceholder?: string;
+    columnMenu?: boolean;
+    /** Rows per page. Leave out to show all rows. Set it for more than a few hundred rows. */
+    pageSize?: number;
+    pageSizes?: number[];
+    defaultSort?: {
+        id: string;
+        desc?: boolean;
+    };
+    /** Sorting, filtering and pages are done by you: `rows` is one page. `pageSize` and `defaultSort` then come from `server.query`. */
+    server?: GridServer;
+    empty?: ReactNode;
+    className?: string;
+};
+export declare function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, searchable, searchPlaceholder, columnMenu, pageSize, pageSizes, defaultSort, server, empty, className }: DataGridProps<T>): import("react").JSX.Element;
+```
+
+## tree
+
+Resource tree with keyboard support and filter.
+
+Install: `npx shadcn@latest add @alterbyte/tree`
+
+### Tree
+
+Folders and resources in any number of levels, with guide lines and a filter.
+
+Keyboard: Arrow up, down: Previous or next row; Arrow right, left: Open or close a group, or move in and out; Home, End: First or last row; Enter or Space: Select; Letters: Jump to the next row starting with them.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { StatusDot } from "@/components/alterbyte/status";
+import { Tree, type TreeNode } from "@/components/alterbyte/tree";
+
+/** A folder or group. An id is its path, so equal names in two places stay apart. */
+const dir = (id: string, ...children: TreeNode[]): TreeNode => ({ id, label: id.split("/").pop()!, children });
+const file = (id: string, note?: ReactNode): TreeNode => ({ id, label: id.split("/").pop()!, note });
+
+const servers: TreeNode[] = [
+  { id: "jkt", label: "Jakarta", note: 2, children: [{ id: "a1", label: "alpha-01", icon: <StatusDot tone="ok" /> }, { id: "a2", label: "alpha-02", icon: <StatusDot tone="warning" /> }] },
+  { id: "sby", label: "Surabaya", note: 1, children: [{ id: "c1", label: "charlie-01", icon: <StatusDot tone="ok" /> }] },
+  { id: "bdg", label: "Bandung", note: 2, children: [{ id: "d1", label: "delta-01", icon: <StatusDot tone="ok" /> }, { id: "d2", label: "delta-02", icon: <StatusDot tone="critical" /> }] },
+  { id: "mdn", label: "Medan", note: 1, children: [{ id: "e1", label: "echo-01", icon: <StatusDot tone="ok" /> }] },
+];
+
+const project: TreeNode[] = [
+  dir("src",
+    dir("src/app",
+      dir("src/app/dashboard",
+        dir("src/app/dashboard/hosts", file("src/app/dashboard/hosts/page.tsx"), file("src/app/dashboard/hosts/actions.ts")),
+        file("src/app/dashboard/layout.tsx")),
+      file("src/app/page.tsx")),
+    dir("src/components",
+      dir("src/components/ui", file("src/components/ui/button.tsx"), file("src/components/ui/tree.tsx"))),
+    dir("src/lib", file("src/lib/db.ts"), file("src/lib/auth.ts"))),
+  dir("tests", file("tests/auth.test.ts")),
+  file("package.json"),
+];
+
+const disk: TreeNode[] = [
+  dir("u01",
+    dir("u01/app",
+      dir("u01/app/oracle",
+        dir("u01/app/oracle/admin",
+          dir("u01/app/oracle/admin/ERP",
+            dir("u01/app/oracle/admin/ERP/adump"),
+            dir("u01/app/oracle/admin/ERP/pfile", file("u01/app/oracle/admin/ERP/pfile/init.ora", "2 KB")))),
+        dir("u01/app/oracle/oradata",
+          dir("u01/app/oracle/oradata/ERP", file("u01/app/oracle/oradata/ERP/system01.dbf", "900 MB"), file("u01/app/oracle/oradata/ERP/users01.dbf", "5 GB"))),
+        dir("u01/app/oracle/diag", file("u01/app/oracle/diag/alert_ERP.log", "48 MB")))),
+    file("u01/README.txt", "1 KB")),
+  dir("backup", dir("backup/rman", file("backup/rman/full_sun.bkp", "12 GB"), file("backup/rman/arch_mon.bkp", "800 MB"))),
+];
+
+const objects: TreeNode[] = [
+  { id: "erp", label: "ERP-PROD", icon: <StatusDot tone="ok" />, children: [
+    dir("erp/Schemas",
+      { ...dir("erp/Schemas/FINANCE",
+        { ...dir("erp/Schemas/FINANCE/Tables",
+          dir("erp/Schemas/FINANCE/Tables/INVOICE",
+            dir("erp/Schemas/FINANCE/Tables/INVOICE/Columns", file("erp/ID", "NUMBER"), file("erp/AMOUNT", "NUMBER"), file("erp/DUE_DATE", "DATE")),
+            dir("erp/Schemas/FINANCE/Tables/INVOICE/Indexes", file("erp/INVOICE_PK"), file("erp/INVOICE_DUE_IX"))),
+          file("erp/PAYMENT")), note: 2 },
+        dir("erp/Schemas/FINANCE/Views", file("erp/OPEN_INVOICES"))), note: "2.4 GB" },
+      dir("erp/Schemas/HR", dir("erp/Schemas/HR/Tables", file("erp/EMPLOYEE")))),
+    dir("erp/Users", file("erp/APP_OWNER"), file("erp/REPORTING")),
+  ] },
+  { id: "crm", label: "CRM-PROD", icon: <StatusDot tone="warning" />, children: [dir("crm/Schemas")] },
+];
+
+function Sample({ title, nodes, start, ...props }: { title: string; nodes: TreeNode[]; start: string; guides?: "indent" | "connectors"; folders?: boolean; searchable?: boolean }) {
+  const [selected, setSelected] = useState(start);
+  return (
+    <figure className="m-0 flex h-96 min-w-0 flex-col border border-[var(--ab-frame)] bg-[var(--ab-surface)]">
+      <figcaption className="border-b border-[var(--ab-frame)] px-2 py-1 font-semibold">{title}</figcaption>
+      <Tree label={title} nodes={nodes} selected={selected} onSelect={setSelected} {...props} />
+    </figure>
+  );
+}
+
+export default function Example() {
+  return (
+    <div className="grid gap-2 sm:grid-cols-2">
+      <Sample title="Servers" nodes={servers} start="a1" searchable />
+      <Sample title="Indent guides" nodes={project} start="src/app/dashboard/hosts/page.tsx" guides="indent" folders searchable />
+      <Sample title="Folders and connectors" nodes={disk} start="u01/app/oracle/admin/ERP/pfile/init.ora" guides="connectors" folders searchable />
+      <Sample title="Database objects" nodes={objects} start="erp/AMOUNT" guides="connectors" folders searchable />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/tree
+
+```ts
+import { type ReactNode } from "react";
+export type TreeNode = {
+    id: string;
+    label: string;
+    /** Before the label, for example a StatusDot. */
+    icon?: ReactNode;
+    /** At the right end, for example a count. */
+    note?: ReactNode;
+    children?: TreeNode[];
+    /** False for a plain group: a click opens and closes it. Default: true. */
+    selectable?: boolean;
+};
+export type TreeProps = {
+    label: string;
+    nodes: TreeNode[];
+    selected?: string;
+    onSelect?: (id: string) => void;
+    /** Ids open at the start. Default: all. */
+    defaultExpanded?: string[];
+    /** Shows a filter box above the tree. */
+    searchable?: boolean;
+    searchPlaceholder?: string;
+    /** Lines that show what belongs to what: one per level (indent), or joined to each row (connectors). Default: none. */
+    guides?: "indent" | "connectors";
+    /** Draws a folder for a node with children (also an empty list), open or closed, and a file for the rest. A node's own icon wins. */
+    folders?: boolean;
+    className?: string;
+};
+/** Resource tree. Keys: arrows, Home, End, Enter or Space, and typing the first letters. */
+export declare function Tree({ label, nodes, selected, onSelect, defaultExpanded, searchable, searchPlaceholder, guides, folders, className }: TreeProps): import("react").JSX.Element;
+```
+
+## tabs
+
+Tabs, plain or framed like a panel. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/tabs`
+
+### Tabs
+
+Switch between views in one place.
+
+Keyboard: Tab: Into the tab list, then into the panel; Arrow left, right: Switch tabs.
+
+Example:
+
+```tsx
+"use client";
+
+import { Tab, TabList, TabPanel, Tabs } from "@/components/alterbyte/tabs";
+
+export default function Example() {
+  return (
+    <Tabs framed defaultValue="sessions">
+      <TabList aria-label="Details"><Tab value="sessions">Sessions</Tab><Tab value="locks">Lock waits</Tab><Tab value="off" disabled>Disabled</Tab></TabList>
+      <TabPanel value="sessions"><p className="p-ab-pad">118 sessions</p></TabPanel>
+      <TabPanel value="locks"><p className="p-ab-pad">4 lock waits</p></TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### Types: @/components/alterbyte/tabs
+
+```ts
+import type { ComponentProps } from "react";
+import { Tabs as Base } from "@base-ui/react/tabs";
+type Plain<P> = Omit<P, "className"> & {
+    className?: string;
+};
+/** `framed` gives it the border and title bar of a Panel. */
+export declare function Tabs({ framed, className, ...props }: Plain<ComponentProps<typeof Base.Root>> & {
+    framed?: boolean;
+}): import("react").JSX.Element;
+/** Needs an aria-label. Arrow keys switch tabs. */
+export declare function TabList({ className, activateOnFocus, ...props }: Plain<ComponentProps<typeof Base.List>>): import("react").JSX.Element;
+export declare function Tab({ className, ...props }: Plain<ComponentProps<typeof Base.Tab>>): import("react").JSX.Element;
+export declare function TabPanel({ className, ...props }: Plain<ComponentProps<typeof Base.Panel>>): import("react").JSX.Element;
+export {};
+```
+
+## toolbar
+
+Row of commands with one Tab stop. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/toolbar`
+
+### Toolbar
+
+A row of commands that is a single Tab stop.
+
+Keyboard: Tab: Into and out of the toolbar; Arrow left, right: Move between commands.
+
+Example:
+
+```tsx
+"use client";
+
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/components/alterbyte/toolbar";
+
+export default function Example() {
+  return (
+    <Toolbar aria-label="Cluster commands">
+      <ToolbarGroup>
+        <ToolbarButton variant="primary">Start</ToolbarButton>
+        <ToolbarButton>Stop</ToolbarButton>
+        <ToolbarButton disabled>Restart</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarButton variant="ghost">Export</ToolbarButton>
+    </Toolbar>
+  );
+}
+```
+
+### Types: @/components/alterbyte/toolbar
+
+```ts
+import type { ComponentProps } from "react";
+import { Toolbar as Base } from "@base-ui/react/toolbar";
+import type { ButtonProps } from "./button";
+type Plain<P> = Omit<P, "className"> & {
+    className?: string;
+};
+/** Row of commands: one Tab stop, arrow keys move inside. Set `landmark` when it sits directly in AppShell. */
+export declare function Toolbar({ landmark, className, "aria-label": label, ...props }: Plain<ComponentProps<typeof Base.Root>> & {
+    landmark?: boolean;
+    "aria-label": string;
+}): import("react").JSX.Element;
+export declare function ToolbarButton({ variant, className, ...props }: Plain<ComponentProps<typeof Base.Button>> & Pick<ButtonProps, "variant">): import("react").JSX.Element;
+export declare function ToolbarGroup({ className, ...props }: Plain<ComponentProps<typeof Base.Group>>): import("react").JSX.Element;
+export declare function ToolbarSeparator({ className, ...props }: Plain<ComponentProps<typeof Base.Separator>>): import("react").JSX.Element;
+export {};
+```
+
+## time-chart
+
+Time chart: lines or stacked areas, limit line, table view. Built on Recharts.
+
+Install: `npx shadcn@latest add @alterbyte/time-chart`
+
+### Time chart
+
+Lines or stacked areas over time, with a limit line and a table view.
+
+- Up to 8 series. Group the rest as Other.
+
+Keyboard: Tab: Focus the chart; Arrow left, right: Read values.
+
+Example:
+
+```tsx
+"use client";
+
+import { PanelGrid } from "@/components/alterbyte/panel";
+import { TimeChartPanel } from "@/components/alterbyte/time-chart";
+
+const times = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
+const series = [
+  { name: "In", values: times.map((_, i) => Math.round(400 + 200 * Math.sin(i / 3))) },
+  { name: "Out", values: times.map((_, i) => Math.round(180 + 90 * Math.sin(i / 4))) },
+];
+
+export default function Example() {
+  return (
+    <PanelGrid className="grid-rows-[240px_240px]">
+      <TimeChartPanel span={12} title="Traffic" note="Mbit/s" unit=" Mbit/s" times={times} series={series} limit={{ value: 700, name: "Line rate" }} />
+      <TimeChartPanel span={12} title="Traffic, total" note="Mbit/s" unit=" Mbit/s" times={times} series={series} stacked />
+    </PanelGrid>
+  );
+}
+```
+
+### Types: @/components/alterbyte/time-chart
+
+```ts
+import { type Series } from "./chart-parts";
+import { type PanelProps } from "./panel";
+export type { Series };
+export type TimeChartProps = {
+    label: string;
+    /** Up to 8. More than that is unreadable: group the rest as "Other". */
+    series: Series[];
+    /** Labels along the bottom, oldest first. */
+    times: string[];
+    unit?: string;
+    digits?: number;
+    /** Areas on top of each other, for parts of a whole. Default: lines. */
+    stacked?: boolean;
+    /** Dashed line for a limit or target. */
+    limit?: {
+        value: number;
+        name: string;
+    };
+    /** Shows the numbers as a table instead. */
+    table?: boolean;
+    /** Shortens a time for the axis. Default: as given. */
+    formatTick?: (time: string) => string;
+};
+export declare function TimeChart({ label, series, times, unit, digits, stacked, limit, table, formatTick }: TimeChartProps): import("react").JSX.Element;
+/** TimeChart in a Panel, with a button that shows the same numbers as a table. */
+export declare function TimeChartPanel({ title, note, span, className, actions, ...chart }: Pick<PanelProps, "title" | "note" | "span" | "className" | "actions"> & Omit<TimeChartProps, "label" | "table">): import("react").JSX.Element;
+```
+
+## menu
+
+Dropdown menu with groups, check and radio items and submenus. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/menu`
+
+### Menu
+
+Commands behind a button, with checkbox items, radio items and submenus.
+
+Keyboard: Enter, Space or Arrow down: Open; Arrow up, down: Move; Arrow right, left: Open or close a submenu; Escape: Close.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuTrigger, SubMenu } from "@/components/alterbyte/menu";
+
+export default function Example() {
+  const [auto, setAuto] = useState(true);
+  return (
+    <Menu>
+      <MenuTrigger>Actions</MenuTrigger>
+      <MenuContent>
+        <MenuItem shortcut="F5">Refresh</MenuItem>
+        <MenuCheckboxItem checked={auto} onCheckedChange={setAuto}>Update automatically</MenuCheckboxItem>
+        <SubMenu label="Export"><MenuItem>CSV</MenuItem><MenuItem>JSON</MenuItem></SubMenu>
+        <MenuSeparator />
+        <MenuItem danger>Shut down</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+```
+
+### Types: @/components/alterbyte/menu
+
+```ts
+import { type ComponentProps, type ReactNode } from "react";
+import { Menu as Base } from "@base-ui/react/menu";
+type Plain<P> = Omit<P, "className"> & {
+    className?: string;
+};
+export declare function Menu({ modal, ...props }: ComponentProps<typeof Base.Root>): import("react").JSX.Element;
+/** A button by default. In a Toolbar use `<MenuTrigger render={<ToolbarButton />}>`. */
+export declare function MenuTrigger({ className, render, children, ...props }: Plain<ComponentProps<typeof Base.Trigger>>): import("react").JSX.Element;
+export declare function MenuContent({ className, align, side, children }: {
+    className?: string;
+    align?: "start" | "center" | "end";
+    side?: "top" | "bottom" | "left" | "right";
+    children: ReactNode;
+}): import("react").JSX.Element;
+export declare function MenuItem({ className, shortcut, danger, children, ...props }: Plain<ComponentProps<typeof Base.Item>> & {
+    shortcut?: string;
+    danger?: boolean;
+}): import("react").JSX.Element;
+export declare function MenuCheckboxItem({ className, children, ...props }: Plain<ComponentProps<typeof Base.CheckboxItem>>): import("react").JSX.Element;
+export declare const MenuRadioGroup: <Value = any>(props: Base.RadioGroup.Props<Value>) => React.JSX.Element;
+export declare function MenuRadioItem({ className, children, ...props }: Plain<ComponentProps<typeof Base.RadioItem>>): import("react").JSX.Element;
+export declare function MenuGroup({ label, children }: {
+    label: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export declare function MenuSeparator(): import("react").JSX.Element;
+export declare function SubMenu({ label, children }: {
+    label: ReactNode;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export {};
+```
+
+## dialog
+
+Dialog and ConfirmDialog. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/dialog`
+
+### Dialog
+
+A task or a question on top of the page.
+
+- ConfirmDialog does not close on a click outside. It stays open while onConfirm runs, and if it fails.
+
+Keyboard: Escape: Close; Tab: Stays inside the dialog.
+
+Example:
+
+```tsx
+"use client";
+
+import { Button } from "@/components/alterbyte/button";
+import { ConfirmDialog, Dialog, DialogClose } from "@/components/alterbyte/dialog";
+import { Field, Input } from "@/components/alterbyte/form";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <Dialog title="Rename host" trigger={<Button>Rename</Button>}
+        footer={<><DialogClose render={<Button>Cancel</Button>} /><DialogClose render={<Button variant="primary">Save</Button>} /></>}>
+        <Field label="Hostname"><Input defaultValue="host-01" /></Field>
+      </Dialog>
+      <ConfirmDialog danger title="Shut down host-01?" description="Sessions on it are ended." confirmLabel="Shut down"
+        trigger={<Button>Shut down</Button>} onConfirm={() => new Promise((done) => setTimeout(done, 600))} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/dialog
+
+```ts
+import { type ReactElement, type ReactNode, type RefObject } from "react";
+export type DialogProps = {
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    /** Element that opens the dialog, usually a Button. Leave out when you control `open`. */
+    trigger?: ReactElement;
+    title: string;
+    description?: ReactNode;
+    children?: ReactNode;
+    /** Buttons at the bottom. Wrap a Button in DialogClose to make it close the dialog. */
+    footer?: ReactNode;
+    size?: "small" | "medium" | "large";
+    /** What gets focus on opening. Default: the first field or button. */
+    initialFocus?: RefObject<HTMLElement | null>;
+    className?: string;
+};
+export declare function Dialog({ open, defaultOpen, onOpenChange, trigger, title, description, children, footer, size, initialFocus, className }: DialogProps): import("react").JSX.Element;
+/** Closes the surrounding Dialog: `<DialogClose render={<Button>Cancel</Button>} />` */
+export declare const DialogClose: import("react").ForwardRefExoticComponent<Omit<import("@base-ui/react").AlertDialogCloseProps, "ref"> & import("react").RefAttributes<HTMLButtonElement>>;
+export type ConfirmDialogProps = Pick<DialogProps, "open" | "onOpenChange" | "trigger" | "title" | "description"> & {
+    confirmLabel: string;
+    cancelLabel?: string;
+    /** Red confirm button, for actions that cannot be undone. */
+    danger?: boolean;
+    /** Return a promise to keep the dialog open until it settles. If it rejects, the dialog stays open. */
+    onConfirm: () => unknown;
+};
+/** Asks before doing something. Clicking outside does not close it. */
+export declare function ConfirmDialog({ open: controlled, onOpenChange, trigger, title, description, confirmLabel, cancelLabel, danger, onConfirm }: ConfirmDialogProps): import("react").JSX.Element;
+```
+
+## drawer
+
+Side panel for details. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/drawer`
+
+### Drawer
+
+Details of one item from the side.
+
+Keyboard: Escape: Close.
+
+Example:
+
+```tsx
+"use client";
+
+import { Button } from "@/components/alterbyte/button";
+import { Drawer, DrawerClose } from "@/components/alterbyte/drawer";
+
+export default function Example() {
+  return (
+    <Drawer title="Session 354" description="ERP_APP on app-04" trigger={<Button>Show details</Button>}
+      footer={<DrawerClose render={<Button>Close details</Button>} />}>
+      <p>Anything about one item goes here.</p>
+    </Drawer>
+  );
+}
+```
+
+### Types: @/components/alterbyte/drawer
+
+```ts
+import type { ReactNode } from "react";
+import { Drawer as Base } from "@base-ui/react/drawer";
+import type { DialogProps } from "./dialog";
+export type DrawerProps = Omit<DialogProps, "size" | "footer"> & {
+    footer?: ReactNode;
+    side?: "right" | "left";
+};
+/** Panel from the side, for details of one item. Closes with Escape, a click outside or a swipe. */
+export declare function Drawer({ open, defaultOpen, onOpenChange, trigger, title, description, children, footer, side, initialFocus, className }: DrawerProps): import("react").JSX.Element;
+export declare const DrawerClose: Base.Close;
+```
+
+## toast
+
+Short messages, callable from anywhere. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/toast`
+
+### Toast
+
+Short message that does not stop the work.
+
+- Critical messages stay until closed.
+
+Keyboard: F6: Move focus to the messages.
+
+Example:
+
+```tsx
+"use client";
+
+import { Button } from "@/components/alterbyte/button";
+import { Toaster, toast } from "@/components/alterbyte/toast";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <Button onClick={() => toast({ title: "Backup finished", tone: "ok" })}>Success</Button>
+      <Button onClick={() => toast({ title: "Session ended", action: { label: "Undo", onClick: () => {} } })}>With a button</Button>
+      <Button onClick={() => toast({ title: "Disk is full", description: "Stays until closed", tone: "critical" })}>Critical</Button>
+      {/* Put one Toaster in your app, once. */}
+      <Toaster />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/toast
+
+```ts
+import { type Tone } from "./status";
+export type ToastOptions = {
+    title: string;
+    description?: string;
+    tone?: Exclude<Tone, "neutral">;
+    /** Milliseconds before it goes away. 0 keeps it until closed. Default: 5000, critical ones stay. */
+    timeout?: number;
+    /** One button, for example Undo. The toast closes after it. */
+    action?: {
+        label: string;
+        onClick: () => void;
+    };
+};
+/** Call from anywhere in the app. Needs one <Toaster /> on the page. */
+export declare function toast({ title, description, tone, timeout, action }: ToastOptions): string;
+export declare namespace toast {
+    var close: (id: string) => void;
+}
+/** Messages in the bottom right corner. F6 moves the keyboard focus to them. */
+export declare function Toaster({ limit }: {
+    limit?: number;
+}): import("react").JSX.Element;
+```
+
+## command-palette
+
+Ctrl+K search over commands. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/command-palette`
+
+### Command palette
+
+Search and run anything the app can do.
+
+Keyboard: Ctrl K or Cmd K: Open; Arrow up, down: Move; Enter: Run; Escape: Close.
+
+Example:
+
+```tsx
+"use client";
+
+import { Button } from "@/components/alterbyte/button";
+import { CommandPalette } from "@/components/alterbyte/command-palette";
+import { useState } from "react";
+
+export default function Example() {
+  const [last, setLast] = useState("nothing yet");
+  return (
+    <div className="flex flex-wrap items-center gap-ab-pad">
+      {/* hotkey is off here only because this site already uses Ctrl+K. */}
+      <CommandPalette hotkey={false} trigger={<Button>Open the palette</Button>}
+        groups={[{ label: "Actions", items: [{ id: "refresh", label: "Refresh now", run: () => setLast("Refresh") }, { id: "backup", label: "Start backup", keywords: "rman", run: () => setLast("Backup") }] }]} />
+      <span>Ran: {last}</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/command-palette
+
+```ts
+import { type ReactElement } from "react";
+export type Command = {
+    id: string;
+    label: string;
+    /** Extra words that also find it. */
+    keywords?: string;
+    /** Short text at the right, such as a type or a key. */
+    hint?: string;
+    run: () => void;
+};
+export type CommandGroup = {
+    label: string;
+    items: Command[];
+};
+export type CommandPaletteProps = {
+    groups: CommandGroup[];
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    trigger?: ReactElement;
+    /** Ctrl+K or Cmd+K opens it. */
+    hotkey?: boolean;
+    placeholder?: string;
+    label?: string;
+};
+/** Search box for everything the app can do. Arrows move, Enter runs, Escape closes. */
+export declare function CommandPalette({ groups, open: controlled, onOpenChange, trigger, hotkey, placeholder, label }: CommandPaletteProps): import("react").JSX.Element;
+```
+
+## progress
+
+Progress bar, also for tasks of unknown length. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/progress`
+
+### Progress
+
+How far a task is, also when that is not known.
+
+Example:
+
+```tsx
+"use client";
+
+import { Progress } from "@/components/alterbyte/progress";
+
+export default function Example() {
+  return (
+    <div className="grid max-w-sm gap-ab-pad">
+      <Progress label="Backup" value={64} />
+      <Progress label="Restore" value={3} max={8} text="3 of 8 files" />
+      <Progress label="Checking" value={null} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/progress
+
+```ts
+/** How far a task is. `value={null}` when that is not known. */
+export declare function Progress({ label, value, max, text, className }: {
+    label: string;
+    value: number | null;
+    max?: number;
+    text?: string;
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## empty-state
+
+Message for a place with nothing to show.
+
+Install: `npx shadcn@latest add @alterbyte/empty-state`
+
+### Empty state
+
+Why a place is empty and what to do next.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+import { EmptyState } from "@/components/alterbyte/empty-state";
+
+export default function Example() {
+  return (
+    <EmptyState title="No alerts" action={<Button>Add a rule</Button>}>
+      Add a rule to be told when something needs attention.
+    </EmptyState>
+  );
+}
+```
+
+### Types: @/components/alterbyte/empty-state
+
+```ts
+import type { ReactNode } from "react";
+/** For a place with nothing to show: say why, and what to do next. */
+export declare function EmptyState({ title, children, action, className }: {
+    title: string;
+    children?: ReactNode;
+    action?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## chart-parts
+
+Number formats and series colors shared by the charts.
+
+Install: `npx shadcn@latest add @alterbyte/chart-parts`
+
+### Types: @/components/alterbyte/chart-parts
+
+```ts
+export type Series = {
+    name: string;
+    /** One value per time or category. */
+    values: number[];
+    /** Default: the next --ab-series color. Set it to keep a series on its color when others are hidden. */
+    color?: string;
+};
+export declare const niceMax: (v: number) => number;
+export declare const formatNumber: (v: number, digits: number) => string;
+export declare const formatAxis: (v: number) => string;
+/** Up to 8 series, each with its key and color. */
+export declare const colored: <T extends {
+    color?: string;
+}>(series: T[]) => (T & {
+    key: string;
+    color: string;
+})[];
+```
+
+## bar-chart
+
+BarChart, BarChartPanel: grouped, stacked or horizontal bars, with a table view.
+
+Install: `npx shadcn@latest add @alterbyte/bar-chart`
+
+### Bar chart
+
+Grouped, stacked or horizontal bars, with a table view.
+
+- Values are zero or more. Up to 8 series.
+
+Keyboard: Tab: Focus the chart; Arrow left, right: Read values.
+
+Example:
+
+```tsx
+"use client";
+
+import { BarChartPanel } from "@/components/alterbyte/bar-chart";
+import { PanelGrid } from "@/components/alterbyte/panel";
+
+export default function Example() {
+  return (
+    <PanelGrid className="grid-rows-[240px]">
+      <BarChartPanel span={6} title="Requests by site" note="thousands" categories={["Jakarta", "Surabaya", "Batam"]}
+        series={[{ name: "Read", values: [420, 310, 90] }, { name: "Write", values: [160, 120, 40] }]} />
+      <BarChartPanel span={6} title="Largest tables" note="GB" horizontal categories={["journal_lines", "audit_trail", "inv_onhand"]}
+        series={[{ name: "Size", values: [812, 640, 388] }]} />
+    </PanelGrid>
+  );
+}
+```
+
+### Types: @/components/alterbyte/bar-chart
+
+```ts
+import { type Series } from "./chart-parts";
+import { type PanelProps } from "./panel";
+export type BarChartProps = {
+    label: string;
+    /** What each group of bars stands for. */
+    categories: string[];
+    /** Up to 8. Values are zero or more. */
+    series: Series[];
+    unit?: string;
+    digits?: number;
+    /** Segments of one bar, for parts of a whole. Default: bars side by side. */
+    stacked?: boolean;
+    /** Bars that run to the right, for long category names. One series gets its values written. */
+    horizontal?: boolean;
+    /** Shows the numbers as a table instead. */
+    table?: boolean;
+};
+export declare function BarChart({ label, categories, series, unit, digits, stacked, horizontal, table }: BarChartProps): import("react").JSX.Element;
+/** BarChart in a Panel, with a button that shows the same numbers as a table. */
+export declare function BarChartPanel({ title, note, span, className, actions, ...chart }: Pick<PanelProps, "title" | "note" | "span" | "className" | "actions"> & Omit<BarChartProps, "label" | "table">): import("react").JSX.Element;
+```
+
+## share-bar
+
+Parts of a whole as one bar with its numbers.
+
+Install: `npx shadcn@latest add @alterbyte/share-bar`
+
+### Share bar
+
+Parts of one whole with their numbers. Use it where a pie would go.
+
+Example:
+
+```tsx
+import { ShareBar } from "@/components/alterbyte/share-bar";
+
+export default function Example() {
+  return (
+    <div className="max-w-sm">
+      <ShareBar label="Disk used by type" unit=" TB" digits={1}
+        items={[{ name: "Data", value: 25.1 }, { name: "Indexes", value: 9.4 }, { name: "Archive", value: 11.7 }, { name: "Free", value: 14.6, color: "var(--ab-line)" }]} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/share-bar
+
+```ts
+export type ShareBarProps = {
+    label: string;
+    /** Parts of one whole, up to 8. */
+    items: {
+        name: string;
+        value: number;
+        color?: string;
+    }[];
+    unit?: string;
+    digits?: number;
+};
+/** One bar split into parts, with every part's number written below. Use it where a pie would go. */
+export declare function ShareBar({ label, items, unit, digits }: ShareBarProps): import("react").JSX.Element;
+```
+
+## switch
+
+On/off control.
+
+Install: `npx shadcn@latest add @alterbyte/switch`
+
+### Switch
+
+On or off.
+
+Keyboard: Space or Enter: Toggle.
+
+Example:
+
+```tsx
+"use client";
+
+import { Switch } from "@/components/alterbyte/switch";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-4">
+      <Switch label="Send alerts" defaultChecked />
+      <Switch label="Quiet at night" />
+      <Switch label="Disabled" disabled />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/switch
+
+```ts
+import type { ReactNode } from "react";
+import { Switch as Base } from "@base-ui/react/switch";
+export type SwitchProps = Omit<Base.Root.Props, "className" | "children"> & {
+    label?: ReactNode;
+    className?: string;
+};
+/** On or off, applied at once or with the page's Save button. For a choice in a list, use Checkbox. */
+export declare function Switch({ label, className, ...props }: SwitchProps): import("react").JSX.Element;
+```
+
+## login-screen
+
+LoginScreen: a sign-in form. Authentication is yours.
+
+Install: `npx shadcn@latest add @alterbyte/login-screen`
+
+### Sign-in screen
+
+A sign-in form that fills the window. It checks that both fields are filled: authentication is yours.
+
+Example:
+
+```tsx
+"use client";
+
+import { LoginScreen } from "@/components/alterbyte/login-screen";
+
+export default function Example() {
+  return (
+    <LoginScreen
+      product="My console"
+      onSubmit={async (credentials) => {
+        const response = await fetch("/api/sign-in", { method: "POST", body: JSON.stringify(credentials) });
+        if (!response.ok) return "Wrong user name or password";
+        location.assign("/");
+      }}
+    />
+  );
+}
+```
+
+### Types: @/components/alterbyte/login-screen
+
+```ts
+import { type ReactNode } from "react";
+export type Credentials = {
+    username: string;
+    password: string;
+    remember: boolean;
+};
+export type LoginScreenProps = {
+    /** Shown in the dark bar. */
+    product: ReactNode;
+    title?: string;
+    description?: ReactNode;
+    /** Your sign-in. Return (or resolve to) a message to show it, for example "Wrong password". */
+    onSubmit: (credentials: Credentials) => string | void | Promise<string | void>;
+    /** Right side of the dark bar, for example a theme switch. */
+    header?: ReactNode;
+    /** Under the form: single sign-on button, help link. */
+    children?: ReactNode;
+    footer?: ReactNode;
+    className?: string;
+};
+/** A sign-in screen. It checks that both fields are filled and nothing else: authentication is yours. */
+export declare function LoginScreen({ product, title, description, onSubmit, header, children, footer, className }: LoginScreenProps): import("react").JSX.Element;
+```
+
+## settings
+
+SettingsLayout, SettingsGroup, SettingRow.
+
+Install: `npx shadcn@latest add @alterbyte/settings`
+
+### Settings
+
+Sections on the left, rows of settings on the right, a save bar at the bottom. Saving is yours.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { SettingRow, SettingsGroup, SettingsLayout } from "@/components/alterbyte/settings";
+import { Switch } from "@/components/alterbyte/switch";
+
+export default function Example() {
+  const [section, setSection] = useState("general");
+  return (
+    <SettingsLayout sections={[{ id: "general", label: "General" }, { id: "alerts", label: "Alerts" }]} current={section} onSelect={setSection}>
+      <SettingsGroup title="Updates">
+        <SettingRow label="Update automatically" hint="Every 15 seconds"><Switch defaultChecked /></SettingRow>
+      </SettingsGroup>
+    </SettingsLayout>
+  );
+}
+```
+
+### Types: @/components/alterbyte/settings
+
+```ts
+import { type ReactElement, type ReactNode } from "react";
+export type SettingsSection = {
+    id: string;
+    label: string;
+};
+export type SettingsLayoutProps = {
+    sections: SettingsSection[];
+    current: string;
+    onSelect: (id: string) => void;
+    /** SettingsGroup elements. They fill the width in one or two columns. */
+    children: ReactNode;
+    /** The save bar: status on the left, buttons on the right. */
+    footer?: ReactNode;
+    className?: string;
+};
+/** Sections on the left, their settings on the right. Place it in an AppBody: it holds the page's <main>. */
+export declare function SettingsLayout({ sections, current, onSelect, children, footer, className }: SettingsLayoutProps): import("react").JSX.Element;
+export declare function SettingsGroup({ title, children }: {
+    title: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+type Control = ReactElement<{
+    id?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+    "aria-invalid"?: boolean;
+}>;
+/** One setting: name on the left, control on the right. */
+export declare function SettingRow({ label, hint, error, children }: {
+    label: string;
+    hint?: ReactNode;
+    error?: ReactNode;
+    children: Control;
+}): import("react").JSX.Element;
+export {};
+```
+
+## desktop-only
+
+DesktopOnly: a message on screens too narrow for a dense page.
+
+Install: `npx shadcn@latest add @alterbyte/desktop-only`
+
+### Desktop only
+
+For a screen too dense for a phone: shows a message instead.
+
+- To see it, open the full screen and make the window narrower than 1024 px.
+
+- Below 640 px the app shell and panel grid already stack into one column. Use DesktopOnly only where that is not enough.
+
+Example:
+
+```tsx
+"use client";
+
+import { DesktopOnly } from "@/components/alterbyte/desktop-only";
+
+export default function Example() {
+  return (
+    <DesktopOnly minWidth={1024} action={<a href="/help">Read the help instead</a>}>
+      <div>Your dense screen</div>
+    </DesktopOnly>
+  );
+}
+```
+
+### Types: @/components/alterbyte/desktop-only
+
+```ts
+import { type ReactNode } from "react";
+export type DesktopOnlyProps = {
+    /** The screen that needs the room. It is not rendered at all on a narrower window. */
+    children: ReactNode;
+    /** In CSS pixels. 1024 lets a tablet held sideways in. */
+    minWidth?: number;
+    title?: string;
+    message?: ReactNode;
+    /** Dark bar above the message, for example your app name and menu. */
+    header?: ReactNode;
+    /** Under the message, for example a link to a page that does work on a phone. */
+    action?: ReactNode;
+    className?: string;
+};
+/**
+ * For screens too dense for a phone: shows a message instead. It follows the window, so turning a tablet
+ * sideways brings the screen back. The server renders the screen; a narrow browser swaps it after loading.
+ */
+export declare function DesktopOnly({ children, minWidth, title, message, header, action, className }: DesktopOnlyProps): string | number | bigint | boolean | import("react").JSX.Element | Iterable<ReactNode> | Promise<string | number | bigint | boolean | import("react").ReactPortal | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined;
+```
+
+## Reference screen
+
+A full console built only from the kit. Match this density and layout. Three files.
+
+`console.tsx`:
+
+```tsx
+import { useEffect, useMemo, useState } from "react";
+import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
+import { Badge } from "@/components/alterbyte/badge";
+import { Button } from "@/components/alterbyte/button";
+import { CommandPalette, type CommandGroup } from "@/components/alterbyte/command-palette";
+import { ConfirmDialog } from "@/components/alterbyte/dialog";
+import { Drawer } from "@/components/alterbyte/drawer";
+import { EmptyState } from "@/components/alterbyte/empty-state";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/alterbyte/menu";
+import { Progress } from "@/components/alterbyte/progress";
+import { Toaster, toast } from "@/components/alterbyte/toast";
+import { ThemeSwitch } from "@/components/alterbyte/theme";
+import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
+import { DataTable, type Column } from "@/components/alterbyte/data-table";
+import { DensitySwitch } from "@/components/alterbyte/density";
+import { Select } from "@/components/alterbyte/form";
+import { BarValue, Meter } from "@/components/alterbyte/meter";
+import { ObjectHeader } from "@/components/alterbyte/object-header";
+import { Panel, PanelGrid } from "@/components/alterbyte/panel";
+import { Sparkline } from "@/components/alterbyte/sparkline";
+import { Stat, StatGroup, StatStrip } from "@/components/alterbyte/stat-strip";
+import { StatusDot, StatusText } from "@/components/alterbyte/status";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/alterbyte/tabs";
+import { TimeChartPanel } from "@/components/alterbyte/time-chart";
+import { Tree, type TreeNode } from "@/components/alterbyte/tree";
+import { CORES, PARAMETERS, SAMPLE_SECONDS, TREE, load, toneOf, type Data } from "./data";
+import "./console.css";
+
+type Row<K extends keyof Data> = Data[K] extends (infer R)[] ? R : never;
+const int = (v: number) => Math.round(v).toLocaleString("en-US");
+const short = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e4 ? `${(v / 1e3).toFixed(0)}K` : int(v));
+
+const NODES: TreeNode[] = TREE.map((g) => ({
+  id: g.group, label: g.group, note: g.items.length, selectable: false,
+  children: g.items.map((i) => ({ id: i.name, label: i.name, icon: <StatusDot tone={i.tone} /> })),
+}));
+
+const SESSIONS: GridColumn<Row<"sessions">>[] = [
+  { id: "sid", header: "SID", value: (s) => s.sid, align: "end", hideable: false },
+  { id: "serial", header: "Serial", value: (s) => s.serial, align: "end" },
+  { id: "user", header: "User", value: (s) => s.user },
+  { id: "status", header: "Status", value: (s) => s.status, filter: true, cell: (s) => <StatusText tone={s.status === "BLOCKED" ? "critical" : s.status === "ACTIVE" ? "ok" : "neutral"}>{s.status}</StatusText> },
+  { id: "program", header: "Program", value: (s) => s.program },
+  { id: "machine", header: "Machine", value: (s) => s.machine },
+  { id: "module", header: "Module", value: (s) => s.module },
+  { id: "sql", header: "SQL ID", value: (s) => s.sql, mono: true },
+  { id: "wait", header: "Wait event", value: (s) => s.wait },
+  { id: "cls", header: "Class", value: (s) => s.cls, filter: true },
+  { id: "secs", header: "Secs", value: (s) => s.secs, cell: (s) => int(s.secs), align: "end" },
+  { id: "cpu", header: "CPU %", value: (s) => s.cpu, cell: (s) => s.cpu.toFixed(1), align: "end" },
+  { id: "reads", header: "Log. reads", value: (s) => s.reads, cell: (s) => short(s.reads), align: "end" },
+  { id: "phys", header: "Phys. reads", value: (s) => s.phys, cell: (s) => short(s.phys), align: "end" },
+  { id: "mem", header: "Mem MB", value: (s) => s.mem, cell: (s) => s.mem.toFixed(1), align: "end" },
+];
+const WAITS: Column<Row<"waits">>[] = [
+  { id: "event", header: "Event", value: (w) => w.event, truncate: true },
+  { id: "time", header: "Time s", value: (w) => int(w.time), align: "end" },
+  { id: "pct", header: "%", value: (w) => w.pct.toFixed(1), align: "end" },
+  { id: "avg", header: "Avg ms", value: (w) => w.avg?.toFixed(1), align: "end" },
+];
+const HOSTS: Column<Row<"hosts">>[] = [
+  { id: "name", header: "Host", value: (h) => h.name },
+  { id: "cpu", header: "CPU", value: (h) => h.cpu, cell: (h) => <Meter value={h.cpu} />, width: "28%" },
+  { id: "trend", header: "Trend", value: () => null, cell: (h) => <Sparkline values={h.trend} height={13} />, className: "wide" },
+  { id: "mem", header: "Memory", value: (h) => h.mem, cell: (h) => <Meter value={h.mem} />, width: "28%" },
+  { id: "load", header: "Load", value: (h) => h.load.toFixed(1), align: "end" },
+  { id: "disk", header: "Disk ms", value: (h) => h.disk.toFixed(1), align: "end" },
+];
+const GROUPS: Column<Row<"groups">>[] = [
+  { id: "name", header: "Group", value: (g) => g.name },
+  { id: "used", header: "Used", value: (g) => g.pct, cell: (g) => <Meter value={g.pct} />, width: "40%" },
+  { id: "total", header: "Total TB", value: (g) => g.total, align: "end" },
+  { id: "free", header: "Free TB", value: (g) => (g.total * (1 - g.pct / 100)).toFixed(1), align: "end" },
+  { id: "disks", header: "Disks", value: (g) => g.disks, align: "end" },
+];
+const ALERTS: Column<Row<"alerts">>[] = [
+  { id: "level", header: "Level", value: (a) => a.tone, cell: (a) => <StatusDot tone={a.tone} label={a.tone === "ok" ? "Info" : undefined} /> },
+  { id: "at", header: "Time", value: (a) => a.at },
+  { id: "text", header: "Message", value: (a) => a.text, truncate: true, width: "100%" },
+];
+const SPACES: Column<Row<"spaces">>[] = [
+  { id: "name", header: "Name", value: (s) => s.name },
+  { id: "used", header: "Used", value: (s) => s.pct, cell: (s) => <Meter value={s.pct} />, width: "50%" },
+  { id: "size", header: "GB", value: (s) => int(s.size), align: "end" },
+  { id: "days", header: "Full in", value: (s) => (s.days === null ? "" : s.days > 365 ? "> 1 y" : `${s.days} d`), align: "end" },
+];
+const JOBS: Column<Row<"jobs">>[] = [
+  { id: "name", header: "Job", value: (j) => j.name },
+  { id: "state", header: "State", value: (j) => j.state, cell: (j) => <StatusText tone={j.state === "FAILED" ? "critical" : j.state === "WAITING" ? "neutral" : "ok"}>{j.state}</StatusText> },
+  { id: "start", header: "Start", value: (j) => j.start, align: "end" },
+  { id: "mins", header: "Min", value: (j) => (j.state === "WAITING" ? "" : j.mins), align: "end" },
+];
+const PARAMS: Column<string[]>[] = [
+  { id: "name", header: "Name", value: (p) => p[0], mono: true }, { id: "value", header: "Value", value: (p) => p[1] }, { id: "default", header: "Default", value: (p) => p[2] },
+  { id: "changed", header: "Changed", value: (p) => (p[1] === p[2] ? "" : "changed") }, { id: "dynamic", header: "Dynamic", value: (p) => p[3] },
+];
+
+const RANGES = { "15 min": 60, "1 hour": 240, "3 hours": 720 };
+const START = 9 * 3600 + 42 * 60;
+const clock = (s: number) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
+const last = (v: number[]) => v[v.length - 1];
+
+function EndSessions({ rows, onDone }: { rows: Row<"sessions">[]; onDone: () => void }) {
+  return (
+    <ConfirmDialog danger title={rows.length === 1 ? "End 1 session?" : `End ${rows.length} sessions?`} confirmLabel="End"
+      description={`SID ${rows.map((r) => r.sid).join(", ")}. Work that is not committed is rolled back. This is a demo: nothing happens.`}
+      trigger={<Button disabled={!rows.length}>End session</Button>}
+      onConfirm={() => { toast({ title: `End session: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); onDone(); }} />
+  );
+}
+
+export function Console() {
+  const [target, setTarget] = useState("ERP-PROD-01");
+  const [range, setRange] = useState<keyof typeof RANGES>("1 hour");
+  const [tick, setTick] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [session, setSession] = useState<Row<"sessions">>();
+  const [sessionOpen, setSessionOpen] = useState(false);
+  const [backup, setBackup] = useState<number>();
+  useEffect(() => {
+    if (backup === undefined) return;
+    const timer = setTimeout(() => {
+      if (backup >= 100) { setBackup(undefined); toast({ title: "Backup finished (demo only)", tone: "ok" }); }
+      else setBackup(backup + 10);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [backup]);
+  const [message, setMessage] = useState("Ready");
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setInterval(() => setTick((t) => t + 1), SAMPLE_SECONDS * 1000);
+    return () => clearInterval(timer);
+  }, [auto]);
+
+  const samples = RANGES[range];
+  const data = useMemo(() => load(target, tick, samples), [target, tick, samples]);
+  const now = START + tick * SAMPLE_SECONDS;
+  const times = useMemo(() => Array.from({ length: samples }, (_, i) => clock(now - (samples - 1 - i) * SAMPLE_SECONDS)), [samples, now]);
+  const throughput = useMemo(() => [{ name: "Read", values: data.read }, { name: "Write", values: data.write }], [data]);
+  const response = useMemo(() => [{ name: "p95", values: data.p95 }], [data]);
+
+  const tone = toneOf(target);
+  const count = (t: string) => data.alerts.filter((a) => a.tone === t).length;
+  const blocked = data.sessions.filter((s) => s.status === "BLOCKED");
+  const running = data.sessions.filter((s) => s.status === "ACTIVE");
+  const active = blocked.length + running.length;
+  const cpu = last(data.cpu);
+  const fullest = data.spaces[0];
+  const locks: Column<Row<"sessions">>[] = [
+    { id: "sid", header: "Waiting SID", value: (s) => s.sid, align: "end" }, { id: "user", header: "User", value: (s) => s.user }, { id: "holder", header: "Held by SID", value: (s) => running[s.sid % running.length]?.sid, align: "end" },
+    { id: "wait", header: "Event", value: (s) => s.wait }, { id: "module", header: "Module", value: (s) => s.module }, { id: "sql", header: "SQL ID", value: (s) => s.sql, mono: true }, { id: "secs", header: "Waiting, s", value: (s) => int(s.secs), align: "end" },
+  ];
+  const topSql: Column<Row<"topSql">>[] = [
+    { id: "id", header: "SQL ID", value: (q) => q.id, mono: true },
+    { id: "load", header: "Load", value: (q) => q.load, cell: (q) => <BarValue value={q.load} max={data.topSql[0].load} text={`${q.load.toFixed(1)}%`} /> },
+    { id: "execs", header: "Execs", value: (q) => short(q.execs), align: "end" }, { id: "avg", header: "Avg s", value: (q) => q.avg.toFixed(3), align: "end" }, { id: "rows", header: "Rows", value: (q) => short(q.rows), align: "end" },
+    { id: "plan", header: "Plan", value: (q) => (q.change ? "New" : "Same"), cell: (q) => (q.change ? <StatusText tone="warning">New</StatusText> : "Same") },
+    { id: "text", header: "Statement", value: (q) => q.text, mono: true, truncate: true },
+  ];
+
+  const sessionColumns = useMemo(() => SESSIONS.map((c) => (c.id === "sid" ? { ...c, cell: (row: Row<"sessions">) => <button type="button" className="console-link" aria-label={`Details of session ${row.sid}`} onClick={() => { setSession(row); setSessionOpen(true); }}>{row.sid}</button> } : c)), []);
+  const open = (name: string) => { setTarget(name); setMessage(`Opened ${name}`); };
+  const refresh = () => { setTick(tick + 1); setMessage("Refreshed"); };
+  const commands: CommandGroup[] = [
+    { label: "Actions", items: [
+      { id: "refresh", label: "Refresh now", run: refresh },
+      { id: "pause", label: auto ? "Pause updates" : "Resume updates", run: () => setAuto(!auto) },
+      { id: "backup", label: "Start backup", run: () => setBackup((b) => b ?? 0) },
+    ] },
+    { label: "Open database", items: TREE.flatMap((g) => g.items.map((i) => ({ id: i.name, label: i.name, keywords: g.group, hint: g.group, run: () => open(i.name) }))) },
+  ];
+
+  return (
+    <AppShell>
+      <AppHeader>
+        <span><b>ALTERBYTE</b> Database Operations</span>
+        <CommandPalette groups={commands} trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>} />
+        <span style={{ marginLeft: "auto" }}>Signed in as <b>dba.ops</b></span>
+        <ThemeSwitch />
+        <DensitySwitch />
+      </AppHeader>
+      <ObjectHeader title={target} status={<Badge tone={tone}>{tone === "ok" ? "UP" : tone === "warning" ? "UP, WARNINGS" : "UP, CRITICAL"}</Badge>}
+        facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }]}>
+        <Select aria-label="Time range" value={range} onChange={(e) => setRange(e.target.value as keyof typeof RANGES)}>{Object.keys(RANGES).map((r) => <option key={r} value={r}>Last {r}</option>)}</Select>
+        <Button onClick={() => setAuto(!auto)}>{auto ? "Pause" : "Resume"}</Button>
+        <Button onClick={refresh}>Refresh</Button>
+        <Menu>
+          <MenuTrigger>Actions</MenuTrigger>
+          <MenuContent align="end">
+            <MenuItem disabled={backup !== undefined} onClick={() => setBackup(0)}>Start backup</MenuItem>
+            <MenuItem onClick={() => toast({ title: "Statistics job queued (demo only)" })}>Gather statistics</MenuItem>
+            <MenuSeparator />
+            <MenuItem danger onClick={() => toast({ title: "Shutdown is blocked in this demo", tone: "critical" })}>Shut down</MenuItem>
+          </MenuContent>
+        </Menu>
+        {backup !== undefined && <Progress className="console-progress" label="Backup" value={backup} />}
+      </ObjectHeader>
+      <AppBody>
+        <Sidebar aria-label="Databases"><Tree label="Databases" nodes={NODES} selected={target} searchable searchPlaceholder="Filter databases..." onSelect={open} /></Sidebar>
+        <Main>
+          <StatStrip>
+            <StatGroup title="Load">
+              <Stat label="CPU" value={cpu.toFixed(0)} unit="%" tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
+              <Stat label="Active sessions" value={active} unit={`/ ${CORES} cores`} tone={active > CORES ? "warning" : undefined} />
+              <Stat label="Transactions" value={int(last(data.tps))} unit="/s" />
+              <Stat label="Response p95" value={last(data.p95).toFixed(1)} unit="ms" />
+            </StatGroup>
+            <StatGroup title="Sessions">
+              <Stat label="Connected" value={data.sessions.length} unit="/ 1,200" />
+              <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
+              <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} />
+              <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} />
+            </StatGroup>
+            <StatGroup title="I/O and memory">
+              <Stat label="Read" value={int(last(data.read))} unit="MB/s" />
+              <Stat label="Write" value={int(last(data.write))} unit="MB/s" />
+              <Stat label="Cache hit" value="99.2" unit="%" />
+              <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
+            </StatGroup>
+            <StatGroup title="Protection and space">
+              <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
+              <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
+              <Stat label="Last backup" value="4.7" unit="h ago" />
+            </StatGroup>
+          </StatStrip>
+          <PanelGrid className="console">
+            <TimeChartPanel span={6} title="Active sessions" note="average, by wait class" stacked digits={1} times={times} series={data.activity} limit={{ value: CORES, name: "CPU cores" }} formatTick={(t) => t.slice(0, 5)} />
+            <TimeChartPanel span={3} title="Throughput" note="MB/s" unit=" MB/s" times={times} series={throughput} formatTick={(t) => t.slice(0, 5)} />
+            <TimeChartPanel span={3} title="Response time" note="p95, ms" unit=" ms" digits={1} times={times} series={response} formatTick={(t) => t.slice(0, 5)} />
+
+            <Panel className="console-sql" span={5} title="Top SQL" note="share of database time"><DataTable label="Top SQL" columns={topSql} rows={data.topSql} rowId={(q) => q.id} /></Panel>
+            <Panel className="console-waits" span={3} title="Wait events" note="in the time range"><DataTable label="Wait events" columns={WAITS} rows={data.waits} rowId={(w) => w.event} /></Panel>
+            <div className="console-stack">
+              <Panel title="Hosts" note={`${data.hosts.length} nodes`}><DataTable label="Hosts" columns={HOSTS} rows={data.hosts} rowId={(h) => h.name} /></Panel>
+              <Panel title="Disk groups" note="shared storage"><DataTable label="Disk groups" columns={GROUPS} rows={data.groups} rowId={(g) => g.name} /></Panel>
+            </div>
+
+            <Tabs key={target} framed defaultValue="sessions" style={{ gridColumn: "span 12" }}>
+              <TabList aria-label="Workbench">
+                <Tab value="sessions">Sessions ({data.sessions.length})</Tab><Tab value="locks">Lock waits ({blocked.length})</Tab><Tab value="parameters">Parameters</Tab>
+              </TabList>
+              <TabPanel value="sessions">
+                <DataGrid label="Sessions" columns={sessionColumns} rows={data.sessions} rowId={(s) => String(s.sid)} selectable defaultSort={{ id: "cpu", desc: true }} searchPlaceholder="Filter: SID, user, SQL ID, wait..."
+                  actions={(rows, clear) => (
+                    <>
+                      <Button disabled={!rows.length} onClick={() => { toast({ title: `Trace: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); clear(); }}>Trace</Button>
+                      <EndSessions rows={rows} onDone={clear} />
+                    </>
+                  )} />
+              </TabPanel>
+              <TabPanel value="locks">{blocked.length ? <DataTable label="Lock waits" columns={locks} rows={blocked} rowId={(s) => String(s.sid)} /> : <EmptyState title="No lock waits">No session is waiting for a lock.</EmptyState>}</TabPanel>
+              <TabPanel value="parameters"><DataTable label="Parameters" columns={PARAMS} rows={PARAMETERS} rowId={(p) => p[0]} /></TabPanel>
+            </Tabs>
+
+            <div className="console-rail">
+              <Panel title="Alerts" note={`${data.alerts.length} today`}><DataTable label="Alerts" columns={ALERTS} rows={data.alerts} rowId={(a) => a.at} /></Panel>
+              <Panel title="Tablespaces" note="fullest first"><DataTable label="Tablespaces" columns={SPACES} rows={data.spaces} rowId={(s) => s.name} /></Panel>
+              <Panel title="Jobs" note="today"><DataTable label="Jobs" columns={JOBS} rows={data.jobs} rowId={(j) => j.name} /></Panel>
+            </div>
+          </PanelGrid>
+        </Main>
+      </AppBody>
+      <Drawer open={sessionOpen} onOpenChange={setSessionOpen} title={session ? `Session ${session.sid}` : "Session"} description={session ? `${session.user} on ${session.machine}, ${session.program}` : undefined}
+        footer={<Button onClick={() => { toast({ title: `Trace: ${session?.sid} (demo only)`, tone: "ok" }); setSessionOpen(false); }}>Trace session</Button>}>
+        {session && <DataTable label="Session figures" rowId={(r) => r[0]} columns={[{ id: "n", header: "Figure", value: (r: string[]) => r[0] }, { id: "v", header: "Value", value: (r: string[]) => r[1] }]}
+          rows={[["Status", session.status], ["Module", session.module], ["SQL ID", session.sql || "none"], ["Wait event", session.wait], ["Seconds", int(session.secs)], ["CPU %", session.cpu.toFixed(1)], ["Logical reads", int(session.reads)], ["Memory, MB", session.mem.toFixed(1)]]} />}
+      </Drawer>
+      <Toaster />
+      <StatusBar><span role="status">{message}</span><span>Simulated data</span><span style={{ marginLeft: "auto" }}>{auto ? `Updates every ${SAMPLE_SECONDS} s` : "Paused"}</span><span>Last sample {clock(now)}</span></StatusBar>
+    </AppShell>
+  );
+}
+```
+
+`data.ts` (sample data):
+
+```ts
+// Simulated data. The same target and tick always give the same numbers.
+export type Tone = "ok" | "warning" | "critical";
+export const WAIT_CLASSES = ["CPU", "User I/O", "Commit", "Lock", "Network"] as const;
+export type WaitClass = (typeof WAIT_CLASSES)[number];
+export const CORES = 32;
+export const SAMPLE_SECONDS = 15;
+
+const hash = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+/** Stable pseudo-random number from 0 to 1. */
+export const rnd = (key: string) => {
+  let t = (hash(key) + 0x6d2b79f5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const pick = <T,>(list: readonly T[], key: string) => list[Math.floor(rnd(key) * list.length)];
+const wave = (key: string, i: number, base: number, swing: number, noise: number) => {
+  const p = rnd(key) * 6.28;
+  return Math.max(0, base + swing * (Math.sin(i / 23 + p) * 0.6 + Math.sin(i / 7.3 + p * 2) * 0.25) + (rnd(`${key}:${i}`) - 0.5) * noise * 0.55);
+};
+
+export const TREE: { group: string; items: { name: string; tone: Tone }[] }[] = [
+  { group: "Production", items: [["ERP-PROD-01", "critical"], ["ERP-PROD-02", "ok"], ["CRM-PROD-01", "ok"], ["CRM-PROD-02", "ok"], ["HCM-PROD-01", "warning"], ["BILL-PROD-01", "ok"], ["BILL-PROD-02", "ok"], ["DWH-PROD-01", "warning"], ["DWH-PROD-02", "ok"], ["AUTH-PROD-01", "ok"]] },
+  { group: "Disaster recovery", items: [["ERP-DR-01", "ok"], ["CRM-DR-01", "ok"], ["HCM-DR-01", "ok"], ["BILL-DR-01", "warning"], ["DWH-DR-01", "ok"]] },
+  { group: "Staging", items: [["ERP-STG-01", "ok"], ["CRM-STG-01", "ok"], ["HCM-STG-01", "ok"], ["BILL-STG-01", "ok"], ["DWH-STG-01", "critical"]] },
+  { group: "Development", items: [["ERP-DEV-01", "ok"], ["ERP-DEV-02", "ok"], ["CRM-DEV-01", "ok"], ["HCM-DEV-01", "ok"], ["BILL-DEV-01", "ok"], ["DWH-DEV-01", "ok"], ["SANDBOX-01", "ok"], ["SANDBOX-02", "ok"]] },
+].map((g) => ({ group: g.group, items: g.items.map(([name, tone]) => ({ name, tone: tone as Tone })) }));
+export const toneOf = (target: string) => TREE.flatMap((g) => g.items).find((i) => i.name === target)!.tone;
+
+const WAITS: { event: string; cls: WaitClass }[] = [
+  { event: "on cpu", cls: "CPU" }, { event: "data file random read", cls: "User I/O" }, { event: "data file scattered read", cls: "User I/O" },
+  { event: "direct path read temp", cls: "User I/O" }, { event: "log file sync", cls: "Commit" }, { event: "row lock contention", cls: "Lock" },
+  { event: "index block split", cls: "Lock" }, { event: "client message", cls: "Network" }, { event: "dblink round trip", cls: "Network" },
+  { event: "direct path write temp", cls: "User I/O" }, { event: "large object read", cls: "User I/O" }, { event: "log buffer space", cls: "Commit" }, { event: "standby acknowledge", cls: "Commit" },
+  { event: "table lock contention", cls: "Lock" }, { event: "sequence cache wait", cls: "Lock" }, { event: "client more data", cls: "Network" },
+  { event: "buffer busy wait", cls: "User I/O" }, { event: "temp file write", cls: "User I/O" }, { event: "redo synch wait", cls: "Commit" }, { event: "network send", cls: "Network" },
+];
+const USERS = ["ERP_APP", "ERP_BATCH", "GL_POST", "AP_USER", "AR_USER", "INV_SVC", "REPORT_RO", "ETL_LOAD", "HR_APP", "MONITOR"];
+const PROGRAMS = ["erp-web", "erp-worker", "gl-poster", "report-srv", "etl-runner", "psql", "jdbc-pool", "inv-sync"];
+const MODULES = ["GL.Journal", "AP.Invoice", "AR.Receipt", "INV.Onhand", "PO.Approve", "FA.Depr", "HR.Payroll", "RPT.Aging", "ETL.Orders"];
+const VERBS = ["SELECT gl_balances", "UPDATE inv_onhand", "INSERT ap_invoice_lines", "SELECT ar_aging_v", "MERGE stg_orders", "SELECT po_headers JOIN po_lines", "DELETE wf_queue", "UPDATE gl_period_status", "SELECT hr_payroll_run", "INSERT audit_trail", "SELECT inv_txn_hist", "UPDATE ar_receipts", "SELECT fa_deprn_detail", "CALL post_journals()", "SELECT wf_item_status", "UPDATE po_approval", "SELECT po_vendors", "MERGE gl_interface", "DELETE audit_stage", "SELECT ap_holds"];
+const sqlId = (key: string) => Array.from({ length: 13 }, (_, i) => "0123456789abcdfghjkmnpqrstuvwxyz"[Math.floor(rnd(`${key}#${i}`) * 32)]).join("");
+
+export function load(target: string, tick: number, samples: number) {
+  const size = target.includes("PROD") ? 1 : target.includes("DR") ? 0.45 : 0.25;
+  const at = (fn: (i: number) => number) => Array.from({ length: samples }, (_, k) => fn(tick + 1000 - samples + 1 + k));
+  const series = (key: string, base: number, swing: number, noise: number) => at((i) => wave(target + key, i, base, swing, noise));
+
+  const bases: Record<WaitClass, [number, number, number]> = { CPU: [11, 6, 2.5], "User I/O": [7, 5, 2], Commit: [2.6, 1.6, 1], Lock: [2, 2.4, 1.2], Network: [1.3, 0.8, 0.6] };
+  const activity = WAIT_CLASSES.map((name) => ({ name, values: series(name, ...(bases[name].map((v) => v * size) as [number, number, number])) }));
+  const now = activity.map((s) => Math.round(s.values[samples - 1]));
+  const read = series("read", 620 * size, 380 * size, 160 * size);
+  const write = series("write", 240 * size, 150 * size, 90 * size);
+  const p95 = series("p95", 7.5, 4, 2);
+  const tps = series("tps", 1450 * size, 700 * size, 260 * size);
+  const cpu = series("cpu%", 58 * (size + 0.2), 24 * size, 9).map((v) => Math.min(99, v));
+
+  const active = now.flatMap((n, c) => Array<WaitClass>(n).fill(WAIT_CLASSES[c]));
+  const total = Math.max(active.length + 12, Math.round(118 * size));
+  const sessions = Array.from({ length: total }, (_, i) => {
+    const k = `${target}s${i}`;
+    const cls = active[i];
+    const wait = cls ? pick(WAITS.filter((w) => w.cls === cls), k + "w").event : "idle";
+    const secs = Math.floor(rnd(k + "t") ** 3 * (cls ? 900 : 7200));
+    return {
+      sid: 100 + Math.floor(rnd(k + "sid") * 40) + i * 41, serial: 1000 + Math.floor(rnd(k + "ser") * 60000), user: pick(USERS, k + "u"),
+      status: cls === "Lock" ? "BLOCKED" : cls ? "ACTIVE" : "INACTIVE", program: pick(PROGRAMS, k + "p"), machine: `app-${String(1 + Math.floor(rnd(k + "m") * 24)).padStart(2, "0")}.corp`,
+      module: pick(MODULES, k + "mo"), sql: cls ? sqlId(`${target}q${Math.floor(rnd(k + "q") * 16)}`) : "", wait, cls: cls ?? "", secs,
+      cpu: cls === "CPU" ? 20 + rnd(k + tick) * 78 : cls ? rnd(k + tick) * 12 : 0, reads: Math.floor(rnd(k + "r") ** 3 * 4.2e6), phys: Math.floor(rnd(k + "ph") ** 4 * 380000), mem: 2 + rnd(k + "pga") ** 3 * 420,
+    };
+  });
+
+  const topSql = VERBS.map((text, i) => {
+    const k = `${target}q${i}`;
+    const load = (0.35 + rnd(k)) * Math.exp(-i / 5) * 100;
+    const avg = 0.004 + rnd(k + "e") ** 4 * 14;
+    return { id: sqlId(k), text, load, avg, execs: Math.ceil((load * 90) / avg), rows: Math.floor(rnd(k + "ro") ** 2 * 900000), cls: pick(WAIT_CLASSES, k + "c"), change: rnd(k + "ch") < 0.2 };
+  });
+  const sumLoad = topSql.reduce((s, q) => s + q.load, 0);
+  topSql.forEach((q) => (q.load = (q.load / sumLoad) * 100));
+  topSql.sort((a, b) => b.load - a.load);
+
+  const waits = WAITS.map((w) => {
+    const share = activity.find((s) => s.name === w.cls)!.values.reduce((a, b) => a + b, 0);
+    const time = share * SAMPLE_SECONDS * (0.4 + rnd(target + w.event)) / WAITS.filter((x) => x.cls === w.cls).length;
+    const avg = w.cls === "CPU" ? null : 0.2 + rnd(target + w.event + "a") ** 2 * 38;
+    return { ...w, time, avg, waits: avg === null ? null : Math.round((time * 1000) / avg) };
+  }).sort((a, b) => b.time - a.time);
+  const waitTotal = waits.reduce((s, w) => s + w.time, 0);
+
+  const hosts = Array.from({ length: 8 }, (_, i) => {
+    const k = `${target}h${i}`;
+    const trend = Array.from({ length: 30 }, (_, j) => Math.min(99, wave(k, tick + j, 28 + rnd(k + "b") * 50, 22, 10)));
+    return { name: `${target.split("-")[0].toLowerCase()}-node-${String(i + 1).padStart(2, "0")}`, trend, cpu: trend[29], mem: 38 + rnd(k + "m") * 55, load: trend[29] / 100 * CORES * 1.1, net: rnd(k + "n") * 940, disk: 0.3 + rnd(k + "d") ** 2 * 18 };
+  });
+  const tone = toneOf(target);
+  const top = tone === "ok" ? 57 : 68;
+  const spaces = ["SYSTEM", "SYSAUX", "TEMP", "UNDO", "GL_DATA", "GL_INDEX", "AP_DATA", "AR_DATA", "INV_DATA", "INV_INDEX", "HR_DATA", "WF_DATA", "AUDIT", "STAGING"].map((name) => {
+    const k = target + name;
+    const sizeGb = Math.round(24 + rnd(k) ** 2 * 1900 * size);
+    const pct = tone === "critical" && name === "GL_INDEX" ? 97.4 : 22 + rnd(k + "p") * top;
+    return { name, size: sizeGb, used: (sizeGb * pct) / 100, pct, growth: rnd(k + "g") ** 2 * 9, days: pct > 60 ? Math.round((100 - pct) / (0.05 + rnd(k + "g") ** 2)) : null };
+  }).sort((a, b) => b.pct - a.pct);
+  const groups = ["DATA", "RECO", "REDO", "FLASH", "ARCH", "BACKUP"].map((name) => ({ name, total: [48, 24, 4, 12, 16, 96][["DATA", "RECO", "REDO", "FLASH", "ARCH", "BACKUP"].indexOf(name)], pct: 30 + rnd(target + name + "dg") * 62, disks: 6 + Math.floor(rnd(target + name) * 18) }));
+
+  const waiting = sessions.filter((s) => s.status === "BLOCKED").length;
+  const alerts: { tone: Tone; at: string; text: string }[] = [
+    ...(tone === "critical" ? [
+      { tone: "critical" as const, at: "09:41", text: `${spaces[0].name} is ${spaces[0].pct.toFixed(1)}% full` },
+      { tone: "critical" as const, at: "09:38", text: `${waiting} sessions blocked by a lock` },
+    ] : []),
+    ...(tone !== "ok" ? [
+      { tone: "warning" as const, at: "09:33", text: "Commit latency p95 over 20 ms" },
+      { tone: "warning" as const, at: "09:12", text: `Host ${hosts[2].name} memory pressure` },
+      { tone: "warning" as const, at: "08:57", text: "Standby apply lag 42 s" },
+    ] : []),
+    { tone: "warning", at: "08:20", text: `Plan changed for SQL ${topSql[2].id}` },
+    { tone: "ok", at: "07:58", text: "Listener restarted, all services up" },
+    { tone: "ok", at: "06:30", text: "Statistics gathered, 412 objects" },
+    { tone: "ok", at: "05:02", text: "Incremental backup verified" },
+    { tone: "ok", at: "04:10", text: "Archive log purge, 86 GB freed" },
+    { tone: "ok", at: "03:44", text: "Index GL_BAL_N3 rebuilt online" },
+    { tone: "ok", at: "03:20", text: "Standby switchover test passed" },
+    { tone: "ok", at: "02:51", text: "Redo log group 4 resized" },
+    { tone: "ok", at: "02:15", text: "Patch readiness check passed" },
+    { tone: "ok", at: "01:40", text: "Password rotated for ETL_LOAD" },
+    { tone: "ok", at: "00:30", text: "Audit trail archived, 12 GB" },
+    { tone: "ok", at: "00:05", text: "Daily health check passed" },
+    { tone: "ok", at: "00:04", text: "Listener log rotated" },
+    { tone: "ok", at: "00:03", text: "Certificate check, 41 days left" },
+    { tone: "ok", at: "00:02", text: "Optimizer statistics locked, 3 tables" },
+    { tone: "ok", at: "00:01", text: "Control file backup verified" },
+  ];
+  const jobs = [["GL_POST_DAILY", "RUNNING"], ["AR_AGING_RPT", "RUNNING"], ["STATS_GATHER", "DONE"], ["ETL_ORDERS", tone === "ok" ? "DONE" : "FAILED"], ["BACKUP_INCR", "DONE"], ["AUDIT_PURGE", "WAITING"], ["INV_RECON", "WAITING"], ["WF_CLEANUP", "DONE"], ["INDEX_REBUILD", "WAITING"]].map(([name, state], i) => ({ name, state, i, mins: Math.floor(1 + rnd(target + name) * 88) }))
+    .map(({ i, ...j }) => { const at = j.state === "RUNNING" ? 9 * 60 + 42 - j.mins : (j.state === "WAITING" ? 13 * 60 : 60) + i * 47; return { ...j, start: `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}` }; });
+
+  return { activity, read, write, p95, tps, cpu, sessions, topSql, waits: waits.map((w) => ({ ...w, pct: (w.time / waitTotal) * 100 })), hosts, spaces, groups, alerts, jobs };
+}
+export type Data = ReturnType<typeof load>;
+
+export const PARAMETERS = [["buffer_cache_size", "96 GB", "32 GB", "yes"], ["shared_pool_size", "24 GB", "8 GB", "yes"], ["max_connections", "1200", "500", "no"], ["parallel_workers", "64", "16", "yes"], ["log_buffer", "256 MB", "64 MB", "no"], ["undo_retention", "10800 s", "900 s", "yes"], ["optimizer_mode", "ALL_ROWS", "ALL_ROWS", "yes"], ["commit_wait", "on", "on", "yes"], ["archive_lag_target", "900 s", "0 s", "yes"], ["sort_area_size", "512 MB", "64 MB", "yes"], ["deadlock_timeout", "1 s", "1 s", "yes"], ["statement_timeout", "0", "0", "yes"], ["encryption_at_rest", "on", "off", "no"], ["audit_level", "extended", "none", "no"]];
+```
+
+`console.css`:
+
+```css
+/* Only the page layout. Everything else comes from the kit. */
+@font-face { font-family: Inter; font-weight: 100 900; src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+
+.console { --tables: calc(16 * var(--ab-data-row) + 70px); flex: 1; grid-template: minmax(168px, 1fr) var(--tables) minmax(240px, 2fr) / repeat(12, minmax(0, 1fr)) 300px; }
+.console-stack { grid-column: span 4; display: grid; grid-template-rows: minmax(0, 9fr) minmax(0, 7fr); gap: 4px; min-height: 0; }
+.console-rail { grid-column: 13; grid-row: 1 / 4; display: grid; grid-template-rows: minmax(0, 20fr) minmax(0, 16.5fr) minmax(0, 11.5fr); gap: 4px; min-height: 0; }
+
+/* Smaller screens: the rail moves under the grid and the page scrolls. */
+@media (max-width: 1599px) {
+  .console { flex: none; grid-template: 180px var(--tables) 340px 220px 250px / repeat(12, minmax(0, 1fr)); }
+  /* Wider statements, and the sessions come right after them; hosts and disks move under the sessions. */
+  .console > .console-sql { grid-column: span 8 !important; }
+  .console > .console-waits { grid-column: span 4 !important; }
+  .console-stack { grid-column: 1 / -1; grid-row: 4; grid-template: 1fr / repeat(2, minmax(0, 1fr)); }
+  .console-rail { grid-column: 1 / -1; grid-row: 5; grid-template: 1fr / repeat(3, minmax(0, 1fr)); }
+  .console .wide { display: none; }
+}
+
+/* Short laptop screens: smaller charts and statement list, so several sessions show without scrolling. */
+@media (max-width: 1599px) and (max-height: 860px) {
+  .console { --tables: calc(9 * var(--ab-data-row) + 46px); grid-template-rows: 126px var(--tables) 340px 220px 250px; }
+}
+
+.console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }
+.console-progress { width: 140px; }
+```

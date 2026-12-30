@@ -23,10 +23,11 @@ type Prop = { name: string; type: string; required: boolean; default?: string; d
 type Entry = { name: string; kind: string; doc?: string; props: Prop[]; more: boolean };
 
 const GROUPS = [...new Set(PAGES.map((p) => p.group))];
-const START = [{ id: "introduction", title: "Introduction" }, { id: "changelog", title: "Changelog" }];
+const START = [{ id: "introduction", title: "Introduction" }, { id: "ai", title: "Use with AI" }, { id: "changelog", title: "Changelog" }];
 const go = (id: string) => { location.hash = `/${id}`; };
-// The registry is served next to this site, so the command is right wherever it is hosted.
-const registryUrl = () => (location.protocol === "file:" ? "http://127.0.0.1:4877/r/{name}.json" : `${location.href.replace(/#.*$/, "").replace(/[^/]*$/, "")}r/{name}.json`);
+// The registry and the files for AI agents are served next to this site, so the addresses are right wherever it is hosted.
+const siteUrl = () => (location.protocol === "file:" ? "http://127.0.0.1:4877/" : location.href.replace(/#.*$/, "").replace(/[^/]*$/, ""));
+const registryUrl = () => `${siteUrl()}r/{name}.json`;
 
 function Code({ label, children }: { label: string; children: string }) {
   const [state, setState] = useState("Copy");
@@ -158,8 +159,31 @@ function Introduction() {
       <Code label="Stylesheet">{`@import "tailwindcss";\n@import "../components/alterbyte/tailwind.css";`}</Code>
       <p>To let people switch theme and density, wrap your app in the two providers. See <a href="#/theme">Theme</a> and <a href="#/density">Density</a>.</p>
       <Code label="Providers">{`<ThemeProvider defaultTheme="light">\n  <DensityProvider defaultDensity="ultra">{children}</DensityProvider>\n</ThemeProvider>`}</Code>
+      <p>Coding with an AI agent? See <a href="#/ai">Use with AI</a>.</p>
       <h2>Accessibility</h2>
       <p>Every component can be used with the keyboard, and every click target is at least 24 px. Browser tests run automated accessibility checks in all densities and both themes. It has not been tested with real screen readers, in Firefox or Safari, or on real phones.</p>
+    </>
+  );
+}
+
+function UseWithAi() {
+  return (
+    <>
+      <p className="doc-lead">Give your coding agent one file and it knows every part of the kit: the rules, how to install it, the TypeScript types and a working example of each.</p>
+      <h2>1. Paste this into your agent</h2>
+      <p>Replace the last line with what you want built.</p>
+      <Code label="Prompt">{`Use the Alterbyte UI kit. First read all of ${siteUrl()}llms-full.txt\nand follow its rules. You are done when "npx tsc --noEmit" passes.\n\nBuild: <describe your screen>`}</Code>
+      <h2>2. Or keep a copy in your project</h2>
+      <p>Some agents shorten web pages and lose details. A local file is read as it is.</p>
+      <Code label="Download command">{`curl -o alterbyte-ui.txt ${siteUrl()}llms-full.txt`}</Code>
+      <p>Then tell the agent to read <code>alterbyte-ui.txt</code>. Download it again after an update.</p>
+      <h2>The files</h2>
+      <Cards items={[
+        { href: "llms-full.txt", title: "llms-full.txt", text: "Everything, about 100 KB. Give this one to agents that write code." },
+        { href: "llms.txt", title: "llms.txt", text: "Rules, install steps and the list of parts." },
+      ]} />
+      <h2>What to check</h2>
+      <p>No file makes an agent always right. The type check catches props and parts that do not exist. It does not judge the layout: look at the screen yourself.</p>
     </>
   );
 }
@@ -221,7 +245,7 @@ function Docs() {
         <Main key={id} className="doc-main">
           <article className="doc">
             <h1>{title}</h1>
-            {page ? <Component page={page} /> : id === "introduction" ? <Introduction /> : id === "changelog" ? <Changelog /> : <p><a href="#/introduction">Back to the introduction</a></p>}
+            {page ? <Component page={page} /> : id === "introduction" ? <Introduction /> : id === "ai" ? <UseWithAi /> : id === "changelog" ? <Changelog /> : <p><a href="#/introduction">Back to the introduction</a></p>}
           </article>
         </Main>
       </AppBody>

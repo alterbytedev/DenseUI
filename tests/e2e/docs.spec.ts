@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { PAGES } from "../../docs/pages";
 
 const SITE = "http://localhost:4174/";
-const IDS = ["introduction", "changelog", ...PAGES.map((p) => p.id)];
+const IDS = ["introduction", "ai", "changelog", ...PAGES.map((p) => p.id)];
 
 let problems: string[];
 test.beforeEach(({ page }) => {

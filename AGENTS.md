@@ -1,5 +1,7 @@
 # Instructions for coding agents
 
+To **use** the kit in an app, read `llms-full.txt`. The rest of this file is for changing the kit.
+
 `CONTRIBUTING.md` has the setup, the component rules and how to add a component. Read it first.
 
 ## Every change to the kit gets a version
@@ -8,7 +10,7 @@ The kit is `registry/` and `registry.json`. After a fix or a new feature there:
 
 1. Write it under `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Fixed` or `### Removed`. Put the heading `## [Unreleased]` above the newest version if it is not there.
 2. Run `npm run release`. Only fixes raise the patch number (0.5.1 to 0.5.2), anything else raises the minor number (0.5.1 to 0.6.0). Do not edit the version by hand.
-3. Run `npm run build:registry` and `npm run build:api`, `git add` the results, then run `npm run check`.
+3. Run `npm run build:registry`, `npm run build:api` and `npm run build:llms`, `git add` the results, then run `npm run check`.
 4. When asked to commit: commit, then `git tag -a vX.Y.Z -m "vX.Y.Z"`. Do not skip the tag: the version test compares with the last one.
 
 ## Screens stay tidy

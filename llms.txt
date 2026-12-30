@@ -1,0 +1,71 @@
+# Alterbyte UI 0.8.0
+
+> Very dense React 19 components for ops consoles and admin apps. MIT. Installed with the shadcn CLI.
+
+**Read [llms-full.txt](llms-full.txt) before writing code that uses this kit.** It has every type and a working example for each part.
+
+## Rules for AI agents
+
+1. Use only the exports, props and values declared in the "Types" blocks below. If something is not declared there, it does not exist: do not invent it.
+2. Install the parts with the shadcn CLI. Do not retype or rewrite their source.
+3. Import from `@/components/alterbyte/<file>`. There is no barrel file and no npm package.
+4. Style with the kit's tokens (`h-ab-row`, `gap-ab-gap`, `text-ab`, `bg-ab-surface`, ...). Do not hardcode heights, font sizes or colors.
+5. Build dense screens: fill the window with AppShell and PanelGrid, keep panel edges aligned, leave no half-empty area.
+6. Components with state or events need `"use client"` in Next.js.
+7. Finish by running the app's type check (`npx tsc --noEmit`) and fix every error.
+
+## Install
+
+React 19, TypeScript, Tailwind CSS v4.
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest registry add @alterbyte=https://denseui.alterbytelabs.com/r/{name}.json
+npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
+```
+
+Then add to the global stylesheet (`app/globals.css`):
+
+```css
+@import "tailwindcss";
+@import "../components/alterbyte/tailwind.css";
+```
+
+Density: `data-density="ultra"` (default, 24 px), `"compact"` (28 px) or `"comfortable"` (32 px).
+Theme: `data-theme="light"` (default), `"dark"` or `"system"`.
+
+## Parts
+
+- Button (`@alterbyte/foundation`): Commands. Four variants, one height per density.
+- Form fields (`@alterbyte/foundation`): Input, Select, Checkbox, and Field to tie a label, hint and error to a control.
+- Badge (`@alterbyte/foundation`): Short state label. Put the state in words: color alone is not enough.
+- Density (`@alterbyte/foundation`): Ultra 24 px (default), compact 28 px and comfortable 32 px. Set data-density on any element, or use DensityProvider and DensitySwitch. The choice is remembered.
+- Theme (`@alterbyte/foundation`): Light (default), dark, or following the operating system. Set data-theme on any element, or use ThemeProvider and ThemeSwitch.
+- App shell (`@alterbyte/foundation`): Header, sidebar, main area and status bar filling the window.
+- Desktop only (`@alterbyte/desktop-only`): For a screen too dense for a phone: shows a message instead.
+- Panel (`@alterbyte/panel`): Titled frame on a 12-column grid. Content scrolls inside it.
+- Object header (`@alterbyte/object-header`): What is on screen: name, status, facts and actions.
+- Stat strip (`@alterbyte/stat-strip`): Key figures of the thing on screen, in four looks.
+- Data grid (`@alterbyte/data-grid`): Sort, filter, select, paginate and hide columns.
+- Server grid (`@alterbyte/data-grid`): The same grid for large data: your server sorts, filters and pages.
+- Data table (`@alterbyte/data-table`): Read-only table with the densest rows: 18, 21 or 25 px.
+- Tree (`@alterbyte/tree`): Folders and resources in any number of levels, with guide lines and a filter.
+- Status (`@alterbyte/status`): Status dot and status word. The shape changes with the tone, so it does not depend on color.
+- Meter (`@alterbyte/meter`): How full something is (Meter), or how rows compare (BarValue). The number is always written.
+- Sparkline (`@alterbyte/sparkline`): Tiny trend line beside a number.
+- Tabs (`@alterbyte/tabs`): Switch between views in one place.
+- Toolbar (`@alterbyte/toolbar`): A row of commands that is a single Tab stop.
+- Breadcrumb (`@alterbyte/breadcrumb`): Where this screen sits.
+- Time chart (`@alterbyte/time-chart`): Lines or stacked areas over time, with a limit line and a table view.
+- Bar chart (`@alterbyte/bar-chart`): Grouped, stacked or horizontal bars, with a table view.
+- Share bar (`@alterbyte/share-bar`): Parts of one whole with their numbers. Use it where a pie would go.
+- Menu (`@alterbyte/menu`): Commands behind a button, with checkbox items, radio items and submenus.
+- Dialog (`@alterbyte/dialog`): A task or a question on top of the page.
+- Drawer (`@alterbyte/drawer`): Details of one item from the side.
+- Toast (`@alterbyte/toast`): Short message that does not stop the work.
+- Command palette (`@alterbyte/command-palette`): Search and run anything the app can do.
+- Progress (`@alterbyte/progress`): How far a task is, also when that is not known.
+- Empty state (`@alterbyte/empty-state`): Why a place is empty and what to do next.
+- Switch (`@alterbyte/switch`): On or off.
+- Sign-in screen (`@alterbyte/login-screen`): A sign-in form that fills the window. It checks that both fields are filled: authentication is yours.
+- Settings (`@alterbyte/settings`): Sections on the left, rows of settings on the right, a save bar at the bottom. Saving is yours.

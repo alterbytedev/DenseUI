@@ -11,6 +11,7 @@ import { DensityProvider, DensitySwitch } from "../registry/alterbyte/density";
 import { Select } from "../registry/alterbyte/form";
 import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
 import { Tree } from "../registry/alterbyte/tree";
+import { destinations, SiteMenu } from "../demo/site-menu";
 
 // The example that runs and the code that is shown are the same file.
 const examples = import.meta.glob<ComponentType>("./examples/*.tsx", { eager: true, import: "default" });
@@ -137,9 +138,13 @@ function Docs() {
   return (
     <AppShell>
       <AppHeader>
+        <SiteMenu />
         <b>ALTERBYTE UI</b>
         <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>}
-          groups={GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) }))} />
+          groups={[
+            ...GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) })),
+            { label: "Go to", items: destinations().filter((d) => !d.here).map((d) => ({ id: d.label, label: d.label, run: d.open })) },
+          ]} />
         <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
       </AppHeader>
       <AppBody className="doc-body">

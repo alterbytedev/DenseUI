@@ -12,6 +12,7 @@ import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyt
 import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
 import { Switch } from "../registry/alterbyte/switch";
 import { Console } from "./console/console";
+import { SiteMenu } from "./site-menu";
 import { Login, Settings } from "./screens";
 
 const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts", "Overlays"];
@@ -31,7 +32,7 @@ function Demo() {
     <AppShell>
       <AppHeader>
         <b>ALTERBYTE UI</b>
-        <Button variant="ghost" onClick={() => { location.hash = ""; }}>Console</Button>
+        <SiteMenu />
         <Input aria-label="Search" placeholder="Search..." style={{ maxWidth: 360 }} />
         <Badge tone="critical">3 CRITICAL</Badge>
         <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>

@@ -3,6 +3,7 @@ import { AppBody, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/a
 import { Button } from "../registry/alterbyte/button";
 import { DensitySwitch } from "../registry/alterbyte/density";
 import { Input, Select } from "../registry/alterbyte/form";
+import { SiteMenu } from "./site-menu";
 import { LoginScreen } from "../registry/alterbyte/login-screen";
 import { SettingRow, SettingsGroup, SettingsLayout } from "../registry/alterbyte/settings";
 import { Switch } from "../registry/alterbyte/switch";
@@ -11,7 +12,7 @@ import { Toaster, toast } from "../registry/alterbyte/toast";
 
 export function Login() {
   return (
-    <LoginScreen product={<>ALTERBYTE <span style={{ fontWeight: 400 }}>Database Operations</span></>} header={<><ThemeSwitch /><DensitySwitch /></>}
+    <LoginScreen product={<>ALTERBYTE <span style={{ fontWeight: 400 }}>Database Operations</span></>} header={<><SiteMenu /><ThemeSwitch /><DensitySwitch /></>}
       description='Demo screen: any name and password works, and nothing is sent. Use the password "wrong" to see the error.'
       footer={<><span>Simulated sign-in</span><span>v0.1</span></>}
       onSubmit={async ({ password }) => {
@@ -57,8 +58,8 @@ export function Settings() {
   return (
     <AppShell>
       <AppHeader>
+        <SiteMenu />
         <h1 style={{ margin: 0, font: "inherit" }}><b>ALTERBYTE</b> Settings</h1>
-        <Button variant="ghost" onClick={() => { location.hash = ""; }}>Console</Button>
         <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
       </AppHeader>
       <AppBody>

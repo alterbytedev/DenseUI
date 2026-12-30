@@ -69,3 +69,37 @@ test("the docs' text styles stay out of the live examples", async ({ page }) => 
   await expect(page.locator(".doc-preview .ab-frame-head h2").first()).toHaveCSS("margin-top", "0px");
   await expect(page.locator(".doc-preview .ab-frame-head h2").first()).toHaveCSS("border-bottom-width", "0px");
 });
+
+test("every part of the site is reached by clicking", async ({ page }) => {
+  const pick = async (name: string) => {
+    await page.getByRole("button", { name: /^Menu/ }).click();
+    await page.getByRole("menuitem", { name }).click();
+  };
+  await page.goto(SITE);
+  await pick("Demo console");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ERP-PROD-01");
+  await pick("Settings screen");
+  await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
+  await pick("Sign-in screen");
+  await expect(page.getByLabel("User name")).toBeVisible();
+  await pick("Component pages");
+  await expect(page.locator("aside")).toContainText("COMPONENTS");
+  await pick("Documentation");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Introduction");
+  // With the keyboard, and from the command palette.
+  await page.getByRole("button", { name: /^Menu/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Control+k");
+  await page.keyboard.type("demo console");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/demo\/index\.html$/);
+});
+
+test("the demo on its own offers no link to docs it does not have", async ({ page }) => {
+  await page.goto("http://localhost:4173/");
+  await page.getByRole("button", { name: /^Menu/ }).click();
+  await expect(page.getByRole("menuitem", { name: "Settings screen" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Documentation" })).toHaveCount(0);
+});

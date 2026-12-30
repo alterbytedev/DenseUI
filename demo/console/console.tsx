@@ -10,6 +10,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../../r
 import { Progress } from "../../registry/alterbyte/progress";
 import { Toaster, toast } from "../../registry/alterbyte/toast";
 import { ThemeSwitch } from "../../registry/alterbyte/theme";
+import { destinations, SiteMenu } from "../site-menu";
 import { DataGrid, type GridColumn } from "../../registry/alterbyte/data-grid";
 import { DataTable, type Column } from "../../registry/alterbyte/data-table";
 import { DensitySwitch } from "../../registry/alterbyte/density";
@@ -167,20 +168,19 @@ export function Console() {
       { id: "pause", label: auto ? "Pause updates" : "Resume updates", run: () => setAuto(!auto) },
       { id: "backup", label: "Start backup", run: () => setBackup((b) => b ?? 0) },
     ] },
+    { label: "Go to", items: destinations().map((d) => ({ id: d.label, label: d.label, run: d.open })) },
     { label: "Open database", items: TREE.flatMap((g) => g.items.map((i) => ({ id: i.name, label: i.name, keywords: g.group, hint: g.group, run: () => open(i.name) }))) },
   ];
 
   return (
     <AppShell>
       <AppHeader>
+        <SiteMenu />
         <span><b>ALTERBYTE</b> Database Operations</span>
         <CommandPalette groups={commands} trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>} />
         <span style={{ marginLeft: "auto" }}>Signed in as <b>dba.ops</b></span>
         <ThemeSwitch />
         <DensitySwitch />
-        <Button variant="ghost" onClick={() => { location.hash = "settings"; }}>Settings</Button>
-        <Button variant="ghost" onClick={() => { location.hash = "components"; }}>Components</Button>
-        <Button variant="ghost" onClick={() => { location.hash = "login"; }}>Sign out</Button>
       </AppHeader>
       <ObjectHeader title={target} status={<Badge tone={tone}>{tone === "ok" ? "UP" : tone === "warning" ? "UP, WARNINGS" : "UP, CRITICAL"}</Badge>}
         facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }, { label: "Alerts", value: `${count("critical")} critical, ${count("warning")} warning` }]}>

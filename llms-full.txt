@@ -1,4 +1,4 @@
-# Alterbyte UI 0.9.0: full reference
+# Alterbyte UI 0.10.0: full reference
 
 ## Rules for AI agents
 
@@ -304,6 +304,18 @@ export default function Example() {
 
 ```ts
 export declare const cx: (...names: Array<string | false | null | undefined>) => string;
+/** For a select: it counts a mouse click as visible focus, so this marks focus that came from the pointer. */
+export declare const pointerFocus: {
+    onPointerDown: (e: {
+        currentTarget: HTMLElement;
+    }) => void;
+    onKeyDown: (e: {
+        currentTarget: HTMLElement;
+    }) => void;
+    onBlur: (e: {
+        currentTarget: HTMLElement;
+    }) => void;
+};
 ```
 
 ### Types: @/components/alterbyte/button
@@ -447,6 +459,11 @@ export declare function DensitySwitch(): import("react").JSX.Element;
 import type { ComponentProps, ReactNode } from "react";
 export declare function AppShell({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export declare function AppHeader({ className, ...props }: ComponentProps<"header">): import("react").JSX.Element;
+/** Top left of the header: the product mark and name, and where the person is (`title`). */
+export declare function AppBrand({ name, title, className, ...props }: Omit<ComponentProps<"span">, "title"> & {
+    name: string;
+    title?: ReactNode;
+}): import("react").JSX.Element;
 export declare function AppBody({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export declare function Sidebar({ title, children, className, ...props }: ComponentProps<"aside"> & {
     title?: ReactNode;
@@ -1632,6 +1649,7 @@ export default function Example() {
 
 ```ts
 import { type ReactElement } from "react";
+import { type ButtonProps } from "./button";
 export type Command = {
     id: string;
     label: string;
@@ -1655,6 +1673,8 @@ export type CommandPaletteProps = {
     placeholder?: string;
     label?: string;
 };
+/** A trigger that looks like a search field. On a phone only the magnifier shows. */
+export declare function SearchButton({ children, className, ...props }: ButtonProps): import("react").JSX.Element;
 /** Search box for everything the app can do. Arrows move, Enter runs, Escape closes. */
 export declare function CommandPalette({ groups, open: controlled, onOpenChange, trigger, hotkey, placeholder, label }: CommandPaletteProps): import("react").JSX.Element;
 ```
@@ -1952,7 +1972,7 @@ export type Credentials = {
     remember: boolean;
 };
 export type LoginScreenProps = {
-    /** Shown in the dark bar. */
+    /** Shown in the dark bar. A name gets the product mark; anything else is shown as it is. */
     product: ReactNode;
     title?: string;
     description?: ReactNode;
@@ -3483,10 +3503,10 @@ A full console built only from the kit. Match this density and layout. Three fil
 
 ```tsx
 import { useEffect, useMemo, useState } from "react";
-import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
+import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
 import { Badge } from "@/components/alterbyte/badge";
 import { Button } from "@/components/alterbyte/button";
-import { CommandPalette, type CommandGroup } from "@/components/alterbyte/command-palette";
+import { CommandPalette, SearchButton, type CommandGroup } from "@/components/alterbyte/command-palette";
 import { ConfirmDialog } from "@/components/alterbyte/dialog";
 import { Drawer } from "@/components/alterbyte/drawer";
 import { EmptyState } from "@/components/alterbyte/empty-state";
@@ -3657,11 +3677,13 @@ export function Console() {
   return (
     <AppShell>
       <AppHeader>
-        <span><b>ALTERBYTE</b> Database Operations</span>
-        <CommandPalette groups={commands} trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>} />
-        <span style={{ marginLeft: "auto" }}>Signed in as <b>dba.ops</b></span>
-        <ThemeSwitch />
-        <DensitySwitch />
+        <AppBrand name="ALTERBYTE" title="Database Operations" />
+        <CommandPalette groups={commands} trigger={<SearchButton />} />
+        <span className="ab-header-end">
+          <span>Signed in as <b>dba.ops</b></span>
+          <ThemeSwitch />
+          <DensitySwitch />
+        </span>
       </AppHeader>
       <ObjectHeader title={target} status={<Badge tone={tone}>{tone === "ok" ? "UP" : tone === "warning" ? "UP, WARNINGS" : "UP, CRITICAL"}</Badge>}
         facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }]}>

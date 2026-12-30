@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AppBody, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
+import { AppBody, AppBrand, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
 import { Button } from "../registry/alterbyte/button";
 import { DataTable, type Column } from "../registry/alterbyte/data-table";
 import { Panel } from "../registry/alterbyte/panel";
@@ -14,7 +14,7 @@ import { Toaster, toast } from "../registry/alterbyte/toast";
 
 export function Login() {
   return (
-    <LoginScreen product={<>ALTERBYTE <span style={{ fontWeight: 400 }}>Database Operations</span></>} header={<><SiteMenu /><ThemeSwitch /><DensitySwitch /></>}
+    <LoginScreen product={<><SiteMenu /><AppBrand name="ALTERBYTE" title="Database Operations" /></>} header={<><ThemeSwitch /><DensitySwitch /></>}
       description='Demo screen: any name and password works, and nothing is sent. Use the password "wrong" to see the error.'
       footer={<><span>Simulated sign-in</span><span>v{__VERSION__}</span></>}
       onSubmit={async ({ password }) => {
@@ -77,7 +77,7 @@ export function Settings() {
     <AppShell>
       <AppHeader>
         <SiteMenu />
-        <h1 style={{ margin: 0, font: "inherit" }}><b>ALTERBYTE</b> Settings</h1>
+        <AppBrand name="ALTERBYTE" title={<h1>Settings</h1>} />
         <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
       </AppHeader>
       <AppBody>

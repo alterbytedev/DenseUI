@@ -133,6 +133,26 @@
    "more": true
   },
   {
+   "name": "AppBrand",
+   "kind": "function",
+   "doc": "Top left of the header: the product mark and name, and where the person is (`title`).",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "doc": "Product name. Its first letter is the mark."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Heading text."
+    }
+   ],
+   "more": true
+  },
+  {
    "name": "AppBody",
    "kind": "function",
    "props": [],
@@ -935,6 +955,20 @@
   }
  ],
  "command-palette": [
+  {
+   "name": "SearchButton",
+   "kind": "function",
+   "doc": "A trigger that looks like a search field. On a phone only the magnifier shows.",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"primary\" | \"danger\" | \"ghost\"",
+     "required": false,
+     "doc": "Look of the button."
+    }
+   ],
+   "more": true
+  },
   {
    "name": "CommandPalette",
    "kind": "function",
@@ -2380,7 +2414,7 @@
      "name": "product",
      "type": "ReactNode",
      "required": true,
-     "doc": "Shown in the dark bar."
+     "doc": "Shown in the dark bar. A name gets the product mark; anything else is shown as it is."
     },
     {
      "name": "title",

@@ -1,4 +1,4 @@
-# Alterbyte UI 0.9.0
+# Alterbyte UI 0.10.0
 
 > Very dense React 19 components for ops consoles and admin apps. MIT. Installed with the shadcn CLI.
 

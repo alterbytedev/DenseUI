@@ -28,24 +28,13 @@ test("settings groups end where the section list ends", async ({ page }) => {
 for (const path of ["/#settings", "/#login", `${DOCS}/#/introduction`, `${DOCS}/#/ai`]) {
   test.describe("phone header", () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-    test(`is two rows, and the fields fill the second: ${path}`, async ({ page }) => {
+    test(`is one row, with the preferences at the right edge: ${path}`, async ({ page }) => {
       await page.goto(path);
       const header = await box(page.locator(".ab-header"));
-      const selects = page.locator(".ab-header-end > select");
-      const boxes = await Promise.all((await selects.all()).map(box));
-      expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(1);
-      expect(boxes[0]!.x - header.x).toBeCloseTo(8, 0);
-      expect(header.x + header.width - (boxes.at(-1)!.x + boxes.at(-1)!.width)).toBeCloseTo(8, 0);
-      expect(header.height).toBeLessThanOrEqual(75);
-      // Sharing the row must not cut the words in a control.
-      expect(await selects.evaluateAll((all) => all.filter((e) => {
-        const fit = e.cloneNode(true) as HTMLElement;
-        fit.style.cssText = "position:absolute;width:max-content;flex:none";
-        e.parentElement!.append(fit);
-        const cut = fit.getBoundingClientRect().width > e.getBoundingClientRect().width + 1;
-        fit.remove();
-        return cut;
-      }).length)).toBe(0);
+      expect(header.height).toBeLessThanOrEqual(48);
+      const boxes = await Promise.all((await page.locator(".ab-header :is(button, .ab-pref)").all()).map(box));
+      expect(boxes.every((b) => b.y >= header.y && b.y + b.height <= header.y + header.height + 0.5)).toBe(true);
+      expect(header.x + header.width - Math.max(...boxes.map((b) => b.x + b.width))).toBeCloseTo(0, 0);
     });
   });
 }

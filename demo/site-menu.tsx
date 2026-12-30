@@ -45,7 +45,9 @@ function Items() {
 export function SiteMenu() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="ghost" />}>Menu</MenuTrigger>
+      <MenuTrigger render={<Button variant="ghost" className="ab-header-icon" aria-label="Menu" title="Menu" />}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+      </MenuTrigger>
       {/* A component, so the list is read each time the menu opens. */}
       <MenuContent><Items /></MenuContent>
     </Menu>

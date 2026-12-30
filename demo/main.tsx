@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
+import { AppBrand } from "../registry/alterbyte/app-shell";
 import { Button } from "../registry/alterbyte/button";
 import { DensityProvider } from "../registry/alterbyte/density";
 import { DesktopOnly } from "../registry/alterbyte/desktop-only";
@@ -16,7 +17,7 @@ const onHash = (notify: () => void) => { window.addEventListener("hashchange", n
 /** The console is too dense for a phone, so small screens get a message and a way out. */
 function WideConsole() {
   return (
-    <DesktopOnly header={<><SiteMenu /><b>ALTERBYTE</b><span className="ab-header-end"><ThemeSwitch /></span></>}
+    <DesktopOnly header={<><SiteMenu /><AppBrand name="ALTERBYTE" /><span className="ab-header-end"><ThemeSwitch /></span></>}
       action={<Button onClick={() => { location.hash = "settings"; }}>Open the settings screen (works on phones)</Button>}>
       <Console />
     </DesktopOnly>

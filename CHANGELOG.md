@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.10.0] - 2026-12-30
+
+### Added
+
+- `AppBrand` for the product mark, name and place in the header, and `SearchButton`, a command palette trigger that looks like a search field.
+
+### Changed
+
+- Header: cells cut by thin lines. `ThemeSwitch` and `DensitySwitch` show an icon and the value only. On a phone the header is one row and they show the icon only. A button with `className="ab-header-icon"` is a square cell.
+
 ## [0.9.0] - 2026-12-30
 
 ### Added

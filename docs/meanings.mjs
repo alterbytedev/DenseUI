@@ -29,6 +29,7 @@ const OWN = {
   "Separator.orientation": "A line across, or down.",
   "AspectRatio.ratio": "Width divided by height.",
   "Message.author": "Who wrote it.",
+  "AppBrand.name": "Product name. Its first letter is the mark.",
   "Attachment.name": "File name.",
   "Attachment.error": "Why it failed. Shown instead of the size.",
   "Attachment.onRemove": "Adds a remove button and is called by it.",

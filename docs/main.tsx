@@ -4,9 +4,9 @@ import "./docs.css";
 import changelog from "../CHANGELOG.md?raw";
 import api from "./api.json";
 import { PAGES, type Page } from "./pages";
-import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../registry/alterbyte/app-shell";
+import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../registry/alterbyte/app-shell";
 import { Button } from "../registry/alterbyte/button";
-import { CommandPalette } from "../registry/alterbyte/command-palette";
+import { CommandPalette, SearchButton } from "../registry/alterbyte/command-palette";
 import { DensityProvider, DensitySwitch } from "../registry/alterbyte/density";
 import { Select } from "../registry/alterbyte/form";
 import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
@@ -221,8 +221,8 @@ function Docs() {
     <AppShell>
       <AppHeader>
         <SiteMenu />
-        <b>ALTERBYTE UI</b>
-        <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>}
+        <AppBrand name="ALTERBYTE UI" title={title} />
+        <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<SearchButton>Search components...</SearchButton>}
           groups={[
             ...GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) })),
             { label: "Go to", items: destinations().filter((d) => !d.here).map((d) => ({ id: d.label, label: d.label, run: d.open })) },

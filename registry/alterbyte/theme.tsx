@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, type ReactNode } from "react";
+import { pointerFocus } from "./cx";
 import { useSaved } from "./saved";
 
 /** "system" follows the operating system, through CSS, so it is right on the first paint. */
@@ -26,10 +27,13 @@ export function useTheme() {
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
   return (
-    <select className="ab-input" style={{ width: "auto" }} aria-label="Theme" value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-      <option value="light">Theme: Light</option>
-      <option value="dark">Theme: Dark</option>
-      <option value="system">Theme: System</option>
-    </select>
+    <label className="ab-pref">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13" /></svg>
+      <select {...pointerFocus} aria-label="Theme" title="Theme" value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+      </select>
+    </label>
   );
 }

@@ -93,12 +93,36 @@
   .ab-badge[data-tone="info"] { background: var(--ab-info); }
 
   .ab-shell { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-  .ab-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; min-height: calc(var(--ab-row) + 6px); padding: 3px 8px; background: linear-gradient(var(--ab-head-from), var(--ab-head)); color: var(--ab-on-dark); }
+  .ab-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; flex: none; min-height: calc(var(--ab-row) + 10px); padding: 2px 8px; background: linear-gradient(var(--ab-head-from), var(--ab-head)); color: var(--ab-on-dark); }
   .ab-header, .ab-statusbar { --ab-focus: var(--ab-dark-focus); }
   .ab-header .ab-input { background: var(--ab-dark-control); border-color: var(--ab-dark-line); color: var(--ab-on-dark); }
   .ab-header .ab-input::placeholder { color: var(--ab-dark-muted); }
   .ab-header .ab-btn[data-variant="ghost"] { color: var(--ab-on-dark); }
   .ab-header .ab-btn[data-variant="ghost"]:hover { background: var(--ab-dark-hover); }
+  /* The header is cut into cells by thin lines. A cell is as tall as the bar, so it cancels the bar's padding. */
+  .ab-header .ab-btn.ab-header-icon { align-self: stretch; width: calc(var(--ab-row) + 10px); height: auto; margin: -2px 0; padding: 0; border-width: 0 1px 0 0; border-right-color: var(--ab-dark-line); }
+  .ab-header-icon > span { display: none; }
+  .ab-header > .ab-header-icon:first-child { margin-left: -8px; margin-right: -2px; }
+  .ab-brand { display: inline-flex; align-items: center; align-self: stretch; gap: 8px; margin: -2px 0; letter-spacing: .04em; white-space: nowrap; }
+  .ab-brand-mark { display: inline-grid; flex: none; place-items: center; width: calc(var(--ab-row) - 6px); height: calc(var(--ab-row) - 6px); background: var(--ab-primary); color: var(--ab-on-dark); font-size: var(--ab-small); font-weight: 800; letter-spacing: 0; }
+  .ab-header > .ab-brand { padding-right: 12px; border-right: 1px solid var(--ab-dark-line); }
+  .ab-header-title { color: var(--ab-dark-muted); } .ab-header-title h1 { margin: 0; font: inherit; }
+  .ab-search { justify-content: flex-start; width: min(300px, 100%); color: var(--ab-muted); }
+  .ab-search kbd { margin-left: auto; padding: 0 4px; border: 1px solid; font-size: var(--ab-small); }
+  .ab-header .ab-btn.ab-search { background: var(--ab-dark-control); border-color: var(--ab-dark-line); color: var(--ab-dark-muted); }
+  .ab-header .ab-btn.ab-search:hover { background: var(--ab-dark-hover); }
+  /* Theme and density: a native select with an icon. */
+  .ab-pref { display: inline-flex; position: relative; align-items: center; border: 1px solid var(--ab-control-line); background: var(--ab-control); font-size: var(--ab-font); }
+  .ab-pref > select { field-sizing: content; appearance: none; height: var(--ab-row); margin: 0; padding: 0 24px 0 28px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; outline: none; }
+  /* The select covers the whole box, so its list opens under the box; the icon lies on top and lets clicks through. */
+  .ab-pref > svg { position: absolute; left: 8px; pointer-events: none; }
+  .ab-pref::after { content: ""; position: absolute; top: calc(50% - var(--ab-row) / 6); right: 9px; width: calc(var(--ab-row) / 5); height: calc(var(--ab-row) / 5); border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); pointer-events: none; }
+  .ab-pref option { background: var(--ab-surface); color: var(--ab-text); }
+  .ab-pref:has(> select:focus-visible:not([data-pointer])) { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
+  .ab-pref > select:focus-visible { outline: none; }
+  .ab-header .ab-pref { align-self: stretch; margin: -2px 0; border-width: 0 0 0 1px; border-color: var(--ab-dark-line); background: transparent; }
+  .ab-header .ab-pref:hover { background: var(--ab-dark-hover); }
+  .ab-header .ab-pref > select { height: auto; align-self: stretch; }
   .ab-toolbar { display: flex; flex: none; align-items: center; gap: var(--ab-gap); padding: var(--ab-gap) 8px; border-bottom: 1px solid var(--ab-line); overflow-x: auto; }
   .ab-toolbar-group { display: flex; align-items: center; gap: var(--ab-gap); }
   .ab-toolbar-line { flex: none; width: 1px; height: calc(var(--ab-row) - 8px); margin: 0 3px; background: var(--ab-control-line); }
@@ -324,6 +348,9 @@
 
   /* Sign-in screen */
   .ab-header-end { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-left: auto; }
+  .ab-header > .ab-header-end { align-self: stretch; }
+  .ab-header > .ab-header-end:has(> .ab-pref:last-child) { margin-right: -8px; }
+  .ab-header-end > .ab-pref + .ab-pref { margin-left: -8px; }
   .ab-login { display: grid; flex: 1; place-items: center; min-height: 0; padding: var(--ab-pad); overflow: auto; }
   .ab-login-box { width: min(340px, 100%); font-size: var(--ab-font); }
   .ab-frame-head h1 { margin: 0; font-size: inherit; font-weight: 650; }
@@ -524,6 +551,16 @@
     /* Buttons stay beside the title; the fields share the row under it, so the header is two rows at most. */
     .ab-header-end { display: contents; }
     .ab-header-end > .ab-btn:first-of-type { margin-left: auto; }
+    /* The header stays one row: the title is left to the page, search and preferences show their icon only. */
+    .ab-header { column-gap: 8px; }
+    .ab-header-title, .ab-search > span, .ab-search > kbd { position: absolute; width: 0; height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ab-header .ab-btn.ab-search { justify-content: center; width: auto; }
+    .ab-header .ab-pref { justify-content: center; width: calc(var(--ab-row) + 10px); }
+    .ab-header .ab-pref > svg { position: static; }
+    .ab-header .ab-pref::after { display: none; }
+    .ab-header .ab-pref > select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; font-size: max(16px, var(--ab-font)); }
+    .ab-header-end > .ab-pref:first-child { margin-left: auto; }
+    .ab-header-end > .ab-pref:last-child { margin-right: -8px; }
     /* An empty full-width item starts the second row, whatever the width. */
     .ab-header:has(> .ab-header-end > .ab-input) { row-gap: 2px; }
     .ab-header:has(> .ab-header-end > .ab-input)::after { content: ""; order: 1; flex-basis: 100%; }

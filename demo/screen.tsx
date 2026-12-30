@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
+import { AppBrand, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
 import { DensityProvider, DensitySwitch, type Density } from "../registry/alterbyte/density";
 import { ThemeSwitch } from "../registry/alterbyte/theme";
 import { Toaster } from "../registry/alterbyte/toast";
@@ -10,7 +10,7 @@ export function Screen({ title, sample, density, header, children }: { title: st
   return (
     <DensityProvider storageKey={`ab-sample-${sample}`} defaultDensity={density}>
       <AppShell>
-        <AppHeader><SiteMenu /><b>ALTERBYTE</b><span>{title}</span><span className="ab-header-end">{header}<ThemeSwitch /><DensitySwitch /></span></AppHeader>
+        <AppHeader><SiteMenu /><AppBrand name="ALTERBYTE" title={title} /><span className="ab-header-end">{header}<ThemeSwitch /><DensitySwitch /></span></AppHeader>
         {children}
         <StatusBar><span>Sample screen, made-up data</span><span>v{__VERSION__}</span></StatusBar>
         <Toaster />

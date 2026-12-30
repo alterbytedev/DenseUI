@@ -2,6 +2,8 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
+import { Button, type ButtonProps } from "./button";
+import { cx } from "./cx";
 import { usePlace } from "./density";
 
 export type Command = {
@@ -30,6 +32,17 @@ const matches = (command: Command, query: string) => {
   const text = `${command.label} ${command.keywords ?? ""}`.toLowerCase();
   return query.toLowerCase().split(/\s+/).every((word) => text.includes(word));
 };
+
+/** A trigger that looks like a search field. On a phone only the magnifier shows. */
+export function SearchButton({ children = "Search...", className, ...props }: ButtonProps) {
+  return (
+    <Button className={cx("ab-search", className)} {...props}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
+      <span>{children}</span>
+      <kbd>Ctrl K</kbd>
+    </Button>
+  );
+}
 
 /** Search box for everything the app can do. Arrows move, Enter runs, Escape closes. */
 export function CommandPalette({ groups, open: controlled, onOpenChange, trigger, hotkey = true, placeholder = "Type a command or a name...", label = "Command palette" }: CommandPaletteProps) {

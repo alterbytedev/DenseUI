@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useRef, type ReactNode } from "react";
+import { pointerFocus } from "./cx";
 import { useSaved } from "./saved";
 
 export type Density = "ultra" | "compact" | "comfortable";
@@ -43,10 +44,13 @@ export function useDensity() {
 export function DensitySwitch() {
   const { density, setDensity } = useDensity();
   return (
-    <select className="ab-input" style={{ width: "auto" }} aria-label="Density" value={density} onChange={(e) => setDensity(e.target.value as Density)}>
-      <option value="ultra">Density: Ultra</option>
-      <option value="compact">Density: Compact</option>
-      <option value="comfortable">Density: Comfortable</option>
-    </select>
+    <label className="ab-pref">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 3h12M2 6.3h12M2 9.6h12M2 13h12" /></svg>
+      <select {...pointerFocus} aria-label="Density" title="Density" value={density} onChange={(e) => setDensity(e.target.value as Density)}>
+        <option value="ultra">Ultra</option>
+        <option value="compact">Compact</option>
+        <option value="comfortable">Comfortable</option>
+      </select>
+    </label>
   );
 }

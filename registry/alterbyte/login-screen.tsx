@@ -1,5 +1,6 @@
 "use client";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { AppBrand } from "./app-shell";
 import { Button } from "./button";
 import { cx } from "./cx";
 import { Checkbox, Field, Input } from "./form";
@@ -7,7 +8,7 @@ import { Checkbox, Field, Input } from "./form";
 export type Credentials = { username: string; password: string; remember: boolean };
 
 export type LoginScreenProps = {
-  /** Shown in the dark bar. */
+  /** Shown in the dark bar. A name gets the product mark; anything else is shown as it is. */
   product: ReactNode;
   title?: string;
   description?: ReactNode;
@@ -49,7 +50,7 @@ export function LoginScreen({ product, title = "Sign in", description, onSubmit,
 
   return (
     <div className={cx("ab-root ab-shell", className)}>
-      <header className="ab-header"><b>{product}</b><span className="ab-header-end">{header}</span></header>
+      <header className="ab-header">{typeof product === "string" ? <AppBrand name={product} /> : product}<span className="ab-header-end">{header}</span></header>
       <main className="ab-login">
         <form className="ab-frame ab-login-box" method="post" onSubmit={submit} noValidate aria-labelledby="ab-login-title">
           <div className="ab-frame-head"><h1 id="ab-login-title">{title}</h1></div>

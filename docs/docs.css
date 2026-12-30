@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "../registry/alterbyte/tailwind.css";
+
+@layer components {
+  .doc-main { background: var(--ab-surface); border: 1px solid var(--ab-line); }
+  .doc { width: 100%; max-width: 1100px; padding: var(--ab-pad) 16px 32px; font-size: var(--ab-font); line-height: 1.5; }
+  /* Only the docs' own text: these must not reach into the live examples. */
+  .doc > h1 { margin: 0; font-size: 1.6em; font-weight: 700; }
+  .doc > h2 { margin: 20px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--ab-line); font-size: 1.2em; font-weight: 650; }
+  .doc-api > h3 { margin: 12px 0 4px; font-weight: 650; } .doc-api > h3 small { color: var(--ab-muted); font-weight: 400; }
+  .doc > h3 { margin: 12px 0 4px; font-weight: 650; }
+  .doc > p, .doc-api > p { margin: 6px 0; } .doc > ul { margin: 6px 0; padding-left: 20px; list-style: disc; }
+  .doc > p a, .doc > ul a { color: var(--ab-link); text-decoration: underline; }
+  .doc > p code { background: var(--ab-subtle); padding: 0 3px; }
+  .doc-preview { line-height: 1.3; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-bg); }
+  .doc-code { position: relative; margin: 6px 0; }
+  .doc-code pre { margin: 0; padding: var(--ab-pad) 110px var(--ab-pad) var(--ab-pad); max-height: 360px; overflow: auto; border: 1px solid var(--ab-line); background: var(--ab-zebra); font: var(--ab-data-font)/1.45 ui-monospace, Consolas, "Liberation Mono", monospace; }
+  .doc-code > button { position: absolute; top: 4px; right: 4px; }
+  .doc-scroll { overflow-x: auto; border: 1px solid var(--ab-line); }
+  .doc-props td, .doc-keys td { height: var(--ab-data-row); vertical-align: top; white-space: normal; }
+  .doc-props td:nth-child(2) { min-width: 180px; } .doc-props td:last-child { min-width: 200px; }
+  .doc-keys { max-width: 640px; border: 1px solid var(--ab-line); }
+  .doc-note { color: var(--ab-muted); font-size: var(--ab-data-font); }
+  .doc-pick { display: none; }
+  @media (max-width: 720px) {
+    .doc-body { flex-direction: column; } .doc-side { display: none; } .doc-pick { display: block; } .doc { padding-inline: var(--ab-pad); }
+  }
+}

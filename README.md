@@ -2,7 +2,12 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels, charts, dialogs, drawers, menus, toasts, the command palette, progress, empty states, bar charts, sign-in and settings screens and the dark theme are done. The docs site comes next.
+Version 0.1.0, not yet released. Free and MIT licensed.
+
+- Docs and live demo: `npm run build:docs`, then `npx vite preview docs` (or put `docs/dist/` on any web server)
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+
+Tested in Chromium only. Not yet tested: Firefox, Safari, real phones, screen readers, React 18.
 
 ## Densities
 
@@ -159,11 +164,12 @@ Needs Node 22.12 or newer.
 npm install
 npx playwright install chromium   # once
 npm run dev                       # demo: operations console; add #components for the single components
-npm run check                     # types, unit tests, licenses, registry, browser and accessibility tests
+npm run docs                      # docs site
+npm run check                     # types, unit tests, licenses, generated files, browser and accessibility tests
 npm run test:install              # installs the kit into a fresh Next.js app; needs network
 ```
 
-After changing a file in `registry/`, run `npm run build:registry` and commit `public/r/`. `npm run check` fails if you forget.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

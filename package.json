@@ -6,7 +6,11 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite demo",
+    "docs": "vite docs",
     "build:demo": "vite build demo",
+    "build:docs": "node scripts/build-docs.mjs",
+    "build:docs-pages": "vite build docs",
+    "build:api": "node scripts/gen-api.mjs",
     "build:registry": "shadcn build",
     "registry": "npm run build:registry && node scripts/serve-registry.mjs",
     "typecheck": "tsc --noEmit",
@@ -15,7 +19,8 @@
     "test:install": "node scripts/test-install.mjs",
     "licenses": "node scripts/check-licenses.mjs",
     "check:registry": "npm run build:registry && git diff --exit-code -- public/r",
-    "check": "npm run typecheck && npm test && npm run licenses && npm run check:registry && npm run test:e2e"
+    "check:api": "npm run build:api && git diff --exit-code -- docs/api.json",
+    "check": "npm run typecheck && npm test && npm run licenses && npm run check:registry && npm run check:api && npm run test:e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

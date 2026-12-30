@@ -19,6 +19,7 @@
   "include": [
     "registry",
     "demo",
+    "docs",
     "tests",
     "*.config.ts"
   ],

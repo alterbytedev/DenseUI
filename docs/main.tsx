@@ -1,0 +1,166 @@
+import { useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import "./docs.css";
+import changelog from "../CHANGELOG.md?raw";
+import api from "./api.json";
+import { PAGES, type Page } from "./pages";
+import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../registry/alterbyte/app-shell";
+import { Button } from "../registry/alterbyte/button";
+import { CommandPalette } from "../registry/alterbyte/command-palette";
+import { DensityProvider, DensitySwitch } from "../registry/alterbyte/density";
+import { Select } from "../registry/alterbyte/form";
+import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
+import { Tree } from "../registry/alterbyte/tree";
+
+// The example that runs and the code that is shown are the same file.
+const examples = import.meta.glob<ComponentType>("./examples/*.tsx", { eager: true, import: "default" });
+const sources = import.meta.glob<string>("./examples/*.tsx", { eager: true, import: "default", query: "?raw" });
+
+type Prop = { name: string; type: string; required: boolean; default?: string; doc?: string };
+type Entry = { name: string; kind: string; doc?: string; props: Prop[]; more: boolean };
+
+const GROUPS = [...new Set(PAGES.map((p) => p.group))];
+const START = [{ id: "introduction", title: "Introduction" }, { id: "changelog", title: "Changelog" }];
+const go = (id: string) => { location.hash = `/${id}`; };
+// The registry is served next to this site, so the command is right wherever it is hosted.
+const registryUrl = () => (location.protocol === "file:" ? "http://127.0.0.1:4877/r/{name}.json" : `${location.href.replace(/#.*$/, "").replace(/[^/]*$/, "")}r/{name}.json`);
+
+function Code({ label, children }: { label: string; children: string }) {
+  const [state, setState] = useState("Copy");
+  const copy = async (button: HTMLElement) => {
+    try {
+      await navigator.clipboard.writeText(children);
+      setState("Copied");
+    } catch {
+      // No clipboard on a plain http address: select the code instead.
+      getSelection()?.selectAllChildren(button.parentElement!.querySelector("pre")!);
+      setState("Press Ctrl+C");
+    }
+    setTimeout(() => setState("Copy"), 2000);
+  };
+  return (
+    <div className="doc-code">
+      <pre tabIndex={0} role="region" aria-label={label}><code>{children}</code></pre>
+      <Button aria-label={`${state}: ${label}`} onClick={(e) => copy(e.currentTarget)}>{state}</Button>
+    </div>
+  );
+}
+
+function Props({ entry }: { entry: Entry }) {
+  return (
+    <section className="doc-api">
+      <h3>{entry.name}{entry.kind === "type" ? <small> type</small> : null}</h3>
+      {entry.doc ? <p>{entry.doc}</p> : null}
+      {entry.props.length ? (
+        <div className="doc-scroll" tabIndex={0} role="region" aria-label={`${entry.name} props`}>
+          <table className="ab-table doc-props">
+            <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
+            <tbody>{entry.props.map((p) => <tr key={p.name}><td className="ab-mono">{p.name}{p.required ? <b title="required">*</b> : null}</td><td className="ab-mono">{p.type}</td><td className="ab-mono">{p.default ?? ""}</td><td>{p.doc ?? ""}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ) : null}
+      {entry.more ? <p className="doc-note">Also takes the props of the element or Base UI part it wraps.</p> : null}
+    </section>
+  );
+}
+
+function Component({ page }: { page: Page }) {
+  const file = `./examples/${page.id}.tsx`;
+  const Example = examples[file];
+  const code = sources[file].replaceAll("../../registry/alterbyte/", "@/components/alterbyte/");
+  const entries = (page.api ?? [page.id]).flatMap((module) => (api as Record<string, Entry[]>)[module])
+    ;
+  return (
+    <>
+      <p>{page.summary}</p>
+      <h2>Install</h2>
+      <Code label="Install command">{`npx shadcn@latest add @alterbyte/${page.item}`}</Code>
+      <h2>Example</h2>
+      {page.demo === undefined
+        ? <div className="doc-preview"><Example /></div>
+        : <p>It fills the whole window. <a href={`demo/index.html${page.demo}`}>Open it in the live demo</a>.</p>}
+      <Code label="Example code">{code}</Code>
+      {page.keys ? <><h2>Keyboard</h2><table className="ab-table doc-keys"><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>{page.keys.map(([key, does]) => <tr key={key}><td><kbd>{key}</kbd></td><td>{does}</td></tr>)}</tbody></table></> : null}
+      {page.notes ? <><h2>Good to know</h2><ul>{page.notes.map((n) => <li key={n}>{n}</li>)}</ul></> : null}
+      <h2>API</h2>
+      {entries.map((e) => <Props key={e.name} entry={e} />)}
+    </>
+  );
+}
+
+function Introduction() {
+  return (
+    <>
+      <p>Dense React components for ops consoles and enterprise admin apps: dark header, toolbar, resource tree, breadcrumb, stat strip, tabs, data grid, status bar. React 19 and TypeScript, styled by density tokens, with Tailwind CSS v4 support. Free, MIT license.</p>
+      <p><a href="demo/index.html">Open the live demo</a>: a database operations console built only from these parts, with simulated data.</p>
+      <h2>Install</h2>
+      <p>In a Next.js app with shadcn set up (<code>npx shadcn@latest init</code>), add the registry that is served next to these pages:</p>
+      <Code label="Add the registry">{`npx shadcn@latest registry add @alterbyte=${registryUrl()}`}</Code>
+      <Code label="Install everything">npx shadcn@latest add @alterbyte/all</Code>
+      <p>Then add one line to your global stylesheet:</p>
+      <Code label="Stylesheet">{`@import "tailwindcss";\n@import "../components/alterbyte/tailwind.css";`}</Code>
+      <h2>Density and theme</h2>
+      <Code label="Providers">{`<ThemeProvider defaultTheme="light">\n  <DensityProvider defaultDensity="compact">{children}</DensityProvider>\n</ThemeProvider>`}</Code>
+      <p>See <a href="#/density">Density</a> and <a href="#/theme">Theme</a>. Every component reads the same tokens, and every click target is at least 24 px.</p>
+      <h2>Accessibility</h2>
+      <p>Every component can be used with the keyboard, and browser tests run automated accessibility checks in all densities and both themes. It has not been tested with real screen readers, in Firefox or Safari, or on real phones.</p>
+    </>
+  );
+}
+
+/** Just enough Markdown for the changelog: headings and lists. */
+function Changelog() {
+  const out: ReactNode[] = [];
+  let items: string[] = [];
+  const flush = () => { if (items.length) out.push(<ul key={out.length}>{items.map((t) => <li key={t}>{t}</li>)}</ul>); items = []; };
+  for (const line of changelog.split("\n")) {
+    if (line.startsWith("- ")) { items.push(line.slice(2)); continue; }
+    flush();
+    if (line.startsWith("## ")) out.push(<h2 key={out.length}>{line.slice(3).replace(/[[\]]/g, "")}</h2>);
+    else if (line.startsWith("### ")) out.push(<h3 key={out.length}>{line.slice(4)}</h3>);
+    else if (line.trim() && !line.startsWith("# ")) out.push(<p key={out.length}>{line}</p>);
+  }
+  flush();
+  return <>{out}</>;
+}
+
+const onHash = (notify: () => void) => { window.addEventListener("hashchange", notify); return () => window.removeEventListener("hashchange", notify); };
+
+function Docs() {
+  const id = useSyncExternalStore(onHash, () => location.hash.replace(/^#\//, "")) || "introduction";
+  const page = PAGES.find((p) => p.id === id);
+  const title = page?.title ?? START.find((s) => s.id === id)?.title ?? "Page not found";
+  const nodes = [
+    ...START.map((s) => ({ id: s.id, label: s.title })),
+    ...GROUPS.map((group) => ({ id: group, label: group, selectable: false, children: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title })) })),
+  ];
+  return (
+    <AppShell>
+      <AppHeader>
+        <b>ALTERBYTE UI</b>
+        <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>}
+          groups={GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) }))} />
+        <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
+      </AppHeader>
+      <AppBody className="doc-body">
+        <nav className="doc-pick" aria-label="Pages">
+          <Select aria-label="Page" value={id} onChange={(e) => go(e.target.value)}>
+            {START.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+            {GROUPS.map((group) => <optgroup key={group} label={group}>{PAGES.filter((p) => p.group === group).map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}</optgroup>)}
+          </Select>
+        </nav>
+        <Sidebar aria-label="Contents" className="doc-side"><Tree label="Pages" nodes={nodes} selected={id} onSelect={go} searchable /></Sidebar>
+        {/* The key starts each page at the top, with fresh example state. */}
+        <Main key={id} className="doc-main">
+          <article className="doc">
+            <h1>{title}</h1>
+            {page ? <Component page={page} /> : id === "introduction" ? <Introduction /> : id === "changelog" ? <Changelog /> : <p><a href="#/introduction">Back to the introduction</a></p>}
+          </article>
+        </Main>
+      </AppBody>
+      <StatusBar><span>Alterbyte UI {__VERSION__}</span><span>MIT license</span></StatusBar>
+    </AppShell>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(<ThemeProvider><DensityProvider><Docs /></DensityProvider></ThemeProvider>);

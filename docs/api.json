@@ -1,0 +1,2131 @@
+{
+ "app-shell": [
+  {
+   "name": "AppShell",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "AppHeader",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "AppBody",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Sidebar",
+   "kind": "function",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Main",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "StatusBar",
+   "kind": "function",
+   "props": [],
+   "more": true
+  }
+ ],
+ "badge": [
+  {
+   "name": "Badge",
+   "kind": "function",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"neutral\" | \"ok\" | \"warning\" | \"critical\" | \"info\"",
+     "required": false,
+     "default": "\"neutral\""
+    }
+   ],
+   "more": true
+  }
+ ],
+ "bar-chart": [
+  {
+   "name": "BarChart",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "categories",
+     "type": "string[]",
+     "required": true,
+     "doc": "What each group of bars stands for."
+    },
+    {
+     "name": "series",
+     "type": "Series[]",
+     "required": true,
+     "doc": "Up to 8. Values are zero or more."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "default": "\"\""
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false,
+     "default": "0"
+    },
+    {
+     "name": "stacked",
+     "type": "boolean",
+     "required": false,
+     "doc": "Segments of one bar, for parts of a whole. Default: bars side by side."
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "doc": "Bars that run to the right, for long category names. One series gets its values written."
+    },
+    {
+     "name": "table",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shows the numbers as a table instead."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "BarChartPanel",
+   "kind": "function",
+   "doc": "BarChart in a Panel, with a button that shows the same numbers as a table.",
+   "props": [
+    {
+     "name": "span",
+     "type": "number",
+     "required": false,
+     "doc": "Columns taken in a PanelGrid, 1 to 12."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Short text after the title: unit, period, count."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Controls at the right end of the title bar."
+    },
+    {
+     "name": "categories",
+     "type": "string[]",
+     "required": true,
+     "doc": "What each group of bars stands for."
+    },
+    {
+     "name": "series",
+     "type": "Series[]",
+     "required": true,
+     "doc": "Up to 8. Values are zero or more."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "stacked",
+     "type": "boolean",
+     "required": false,
+     "doc": "Segments of one bar, for parts of a whole. Default: bars side by side."
+    },
+    {
+     "name": "horizontal",
+     "type": "boolean",
+     "required": false,
+     "doc": "Bars that run to the right, for long category names. One series gets its values written."
+    }
+   ],
+   "more": true
+  }
+ ],
+ "breadcrumb": [
+  {
+   "name": "Breadcrumb",
+   "kind": "function",
+   "doc": "Wrap the steps: `<Breadcrumb><BreadcrumbItem href=\"/\">Home</BreadcrumbItem>...</Breadcrumb>`",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "BreadcrumbItem",
+   "kind": "function",
+   "doc": "With `href` it is a link, with `onClick` a button, with neither the current page. For a router link, pass it as `render`.",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "onClick",
+     "type": "() => void",
+     "required": false
+    },
+    {
+     "name": "render",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "button": [
+  {
+   "name": "Button",
+   "kind": "function",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"primary\" | \"danger\" | \"ghost\"",
+     "required": false,
+     "default": "\"default\""
+    }
+   ],
+   "more": true
+  }
+ ],
+ "chart-parts": [
+  {
+   "name": "Series",
+   "kind": "type",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "values",
+     "type": "number[]",
+     "required": true,
+     "doc": "One value per time or category."
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "doc": "Default: the next --ab-series color. Set it to keep a series on its color when others are hidden."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "command-palette": [
+  {
+   "name": "CommandPalette",
+   "kind": "function",
+   "doc": "Search box for everything the app can do. Arrows move, Enter runs, Escape closes.",
+   "props": [
+    {
+     "name": "groups",
+     "type": "CommandGroup[]",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false
+    },
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": false
+    },
+    {
+     "name": "hotkey",
+     "type": "boolean",
+     "required": false,
+     "default": "true",
+     "doc": "Ctrl+K or Cmd+K opens it."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Type a command or a name...\""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "\"Command palette\""
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Command",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "keywords",
+     "type": "string",
+     "required": false,
+     "doc": "Extra words that also find it."
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "doc": "Short text at the right, such as a type or a key."
+    },
+    {
+     "name": "run",
+     "type": "() => void",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "CommandGroup",
+   "kind": "type",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "items",
+     "type": "Command[]",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "data-grid": [
+  {
+   "name": "DataGrid",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "columns",
+     "type": "GridColumn<T>[]",
+     "required": true,
+     "doc": "Keep this array outside the component or in useMemo."
+    },
+    {
+     "name": "rows",
+     "type": "T[]",
+     "required": true
+    },
+    {
+     "name": "rowId",
+     "type": "(row: T) => string",
+     "required": true,
+     "doc": "A stable id from your data, not the row index: selection depends on it."
+    },
+    {
+     "name": "selectable",
+     "type": "boolean",
+     "required": false,
+     "doc": "Row checkboxes. Shift-click selects a range."
+    },
+    {
+     "name": "actions",
+     "type": "(selected: T[], clear: () => void) => ReactNode",
+     "required": false,
+     "doc": "Buttons for the selected rows. Rows hidden by a filter are never included."
+    },
+    {
+     "name": "searchable",
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    {
+     "name": "searchPlaceholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Filter rows...\""
+    },
+    {
+     "name": "columnMenu",
+     "type": "boolean",
+     "required": false,
+     "default": "true"
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "required": false,
+     "doc": "Rows per page. Leave out to show all rows. Set it for more than a few hundred rows."
+    },
+    {
+     "name": "pageSizes",
+     "type": "number[]",
+     "required": false,
+     "default": "PAGE_SIZES"
+    },
+    {
+     "name": "defaultSort",
+     "type": "{ id: string; desc?: boolean }",
+     "required": false
+    },
+    {
+     "name": "empty",
+     "type": "ReactNode",
+     "required": false,
+     "default": "\"No rows match\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "GridColumn",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "header",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "(row: T) => string | number | null | undefined",
+     "required": true,
+     "doc": "Plain value: shown as is, and used by DataGrid to sort and filter."
+    },
+    {
+     "name": "cell",
+     "type": "(row: T) => ReactNode",
+     "required": false,
+     "doc": "Custom content. Default: the value."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "doc": "\"end\" for numbers."
+    },
+    {
+     "name": "mono",
+     "type": "boolean",
+     "required": false,
+     "doc": "Monospace, for ids and code."
+    },
+    {
+     "name": "width",
+     "type": "number | string",
+     "required": false,
+     "doc": "Any CSS width."
+    },
+    {
+     "name": "truncate",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shares the free width and cuts long text with \"...\". The full value shows on hover."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "filter",
+     "type": "boolean",
+     "required": false,
+     "doc": "Adds a list above the grid to show only rows with one value."
+    },
+    {
+     "name": "sortable",
+     "type": "boolean",
+     "required": false,
+     "doc": "Default: true."
+    },
+    {
+     "name": "hidden",
+     "type": "boolean",
+     "required": false,
+     "doc": "Starts hidden. Users can show it from the Columns menu."
+    },
+    {
+     "name": "hideable",
+     "type": "boolean",
+     "required": false,
+     "doc": "False keeps it out of the Columns menu, so it is always visible."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "data-table": [
+  {
+   "name": "DataTable",
+   "kind": "function",
+   "doc": "Read-only table with the densest rows. For sorting, filters and selection use DataGrid.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "columns",
+     "type": "Column<T>[]",
+     "required": true
+    },
+    {
+     "name": "rows",
+     "type": "T[]",
+     "required": true
+    },
+    {
+     "name": "rowId",
+     "type": "(row: T) => string",
+     "required": true
+    },
+    {
+     "name": "empty",
+     "type": "ReactNode",
+     "required": false,
+     "default": "\"No data\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Column",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "header",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "(row: T) => string | number | null | undefined",
+     "required": true,
+     "doc": "Plain value: shown as is, and used by DataGrid to sort and filter."
+    },
+    {
+     "name": "cell",
+     "type": "(row: T) => ReactNode",
+     "required": false,
+     "doc": "Custom content. Default: the value."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "doc": "\"end\" for numbers."
+    },
+    {
+     "name": "mono",
+     "type": "boolean",
+     "required": false,
+     "doc": "Monospace, for ids and code."
+    },
+    {
+     "name": "width",
+     "type": "number | string",
+     "required": false,
+     "doc": "Any CSS width."
+    },
+    {
+     "name": "truncate",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shares the free width and cuts long text with \"...\". The full value shows on hover."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "density": [
+  {
+   "name": "DensityProvider",
+   "kind": "function",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "defaultDensity",
+     "type": "Density",
+     "required": false,
+     "default": "\"compact\""
+    },
+    {
+     "name": "storageKey",
+     "type": "string",
+     "required": false,
+     "default": "\"ab-density\""
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "useDensity",
+   "kind": "function",
+   "props": [],
+   "more": false
+  },
+  {
+   "name": "DensitySwitch",
+   "kind": "function",
+   "props": [],
+   "more": false
+  }
+ ],
+ "dialog": [
+  {
+   "name": "Dialog",
+   "kind": "function",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false
+    },
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": false,
+     "doc": "Element that opens the dialog, usually a Button. Leave out when you control `open`."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Buttons at the bottom. Wrap a Button in DialogClose to make it close the dialog."
+    },
+    {
+     "name": "size",
+     "type": "\"small\" | \"medium\" | \"large\"",
+     "required": false,
+     "default": "\"medium\""
+    },
+    {
+     "name": "initialFocus",
+     "type": "RefObject<HTMLElement | null>",
+     "required": false,
+     "doc": "What gets focus on opening. Default: the first field or button."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "ConfirmDialog",
+   "kind": "function",
+   "doc": "Asks before doing something. Clicking outside does not close it.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false
+    },
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": false,
+     "doc": "Element that opens the dialog, usually a Button. Leave out when you control `open`."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "confirmLabel",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "cancelLabel",
+     "type": "string",
+     "required": false,
+     "default": "\"Cancel\""
+    },
+    {
+     "name": "danger",
+     "type": "boolean",
+     "required": false,
+     "doc": "Red confirm button, for actions that cannot be undone."
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => unknown",
+     "required": true,
+     "doc": "Return a promise to keep the dialog open until it settles. If it rejects, the dialog stays open."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "DialogClose",
+   "kind": "part",
+   "doc": "Closes the surrounding Dialog: `<DialogClose render={<Button>Cancel</Button>} />`",
+   "props": [],
+   "more": true
+  }
+ ],
+ "drawer": [
+  {
+   "name": "Drawer",
+   "kind": "function",
+   "doc": "Panel from the side, for details of one item. Closes with Escape, a click outside or a swipe.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false
+    },
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": false,
+     "doc": "Element that opens the dialog, usually a Button. Leave out when you control `open`."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "initialFocus",
+     "type": "RefObject<HTMLElement | null>",
+     "required": false,
+     "doc": "What gets focus on opening. Default: the first field or button."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "side",
+     "type": "\"right\" | \"left\"",
+     "required": false,
+     "default": "\"right\""
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "DrawerClose",
+   "kind": "part",
+   "props": [],
+   "more": true
+  }
+ ],
+ "empty-state": [
+  {
+   "name": "EmptyState",
+   "kind": "function",
+   "doc": "For a place with nothing to show: say why, and what to do next.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "form": [
+  {
+   "name": "Input",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Select",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Checkbox",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Field",
+   "kind": "function",
+   "doc": "Label + control + hint or error, wired for screen readers.",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "FieldControl",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "login-screen": [
+  {
+   "name": "LoginScreen",
+   "kind": "function",
+   "doc": "A sign-in screen. It checks that both fields are filled and nothing else: authentication is yours.",
+   "props": [
+    {
+     "name": "product",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Shown in the dark bar."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "default": "\"Sign in\""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "onSubmit",
+     "type": "(credentials: Credentials) => string | void | Promise<string | void>",
+     "required": true,
+     "doc": "Your sign-in. Return (or resolve to) a message to show it, for example \"Wrong password\"."
+    },
+    {
+     "name": "header",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Right side of the dark bar, for example a theme switch."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Under the form: single sign-on button, help link."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Credentials",
+   "kind": "type",
+   "props": [
+    {
+     "name": "username",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "remember",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "menu": [
+  {
+   "name": "Menu",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "MenuTrigger",
+   "kind": "function",
+   "doc": "A button by default. In a Toolbar use `<MenuTrigger render={<ToolbarButton />}>`.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "MenuContent",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "required": false,
+     "default": "\"start\""
+    },
+    {
+     "name": "side",
+     "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+     "required": false,
+     "default": "\"bottom\""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "MenuItem",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "shortcut",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "danger",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "MenuCheckboxItem",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "MenuRadioItem",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "MenuGroup",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "MenuSeparator",
+   "kind": "function",
+   "props": [],
+   "more": false
+  },
+  {
+   "name": "SubMenu",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "MenuRadioGroup",
+   "kind": "part",
+   "props": [],
+   "more": true
+  }
+ ],
+ "meter": [
+  {
+   "name": "Meter",
+   "kind": "function",
+   "doc": "How full something is. The number is always shown, so the bar itself is hidden from screen readers.",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "doc": "From 0 to max."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "default": "100"
+    },
+    {
+     "name": "warnAt",
+     "type": "number",
+     "required": false,
+     "default": "80",
+     "doc": "Turns amber at or above this share of max, in percent."
+    },
+    {
+     "name": "criticalAt",
+     "type": "number",
+     "required": false,
+     "default": "92",
+     "doc": "Turns red at or above this share of max, in percent."
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "doc": "Text beside the bar. Default: the percentage."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "BarValue",
+   "kind": "function",
+   "doc": "Bar for comparing rows, with no track: 100% is the longest row, not a limit.",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "object-header": [
+  {
+   "name": "ObjectHeader",
+   "kind": "function",
+   "doc": "Name of the thing on screen, its status, a line of facts, and actions as children.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "facts",
+     "type": "Fact[]",
+     "required": false,
+     "default": "[]"
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Fact",
+   "kind": "type",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "panel": [
+  {
+   "name": "PanelGrid",
+   "kind": "function",
+   "doc": "Twelve-column grid for panels. Set the row heights with style or a class.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Panel",
+   "kind": "function",
+   "doc": "Titled frame for a table, chart or list. The content fills it and scrolls inside.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Short text after the title: unit, period, count."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Controls at the right end of the title bar."
+    },
+    {
+     "name": "span",
+     "type": "number",
+     "required": false,
+     "doc": "Columns taken in a PanelGrid, 1 to 12."
+    }
+   ],
+   "more": true
+  }
+ ],
+ "progress": [
+  {
+   "name": "Progress",
+   "kind": "function",
+   "doc": "How far a task is. `value={null}` when that is not known.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "number | null",
+     "required": true
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "default": "100"
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "settings": [
+  {
+   "name": "SettingsLayout",
+   "kind": "function",
+   "doc": "Sections on the left, their settings on the right. Place it in an AppBody: it holds the page's <main>.",
+   "props": [
+    {
+     "name": "sections",
+     "type": "SettingsSection[]",
+     "required": true
+    },
+    {
+     "name": "current",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "onSelect",
+     "type": "(id: string) => void",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "SettingsGroup elements. They fill the width in one or two columns."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "The save bar: status on the left, buttons on the right."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "SettingsGroup",
+   "kind": "function",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "SettingRow",
+   "kind": "function",
+   "doc": "One setting: name on the left, control on the right.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "Control",
+     "required": true
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "SettingsSection",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "share-bar": [
+  {
+   "name": "ShareBar",
+   "kind": "function",
+   "doc": "One bar split into parts, with every part's number written below. Use it where a pie would go.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "items",
+     "type": "{ name: string; value: number; color?: string }[]",
+     "required": true,
+     "doc": "Parts of one whole, up to 8."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "default": "\"\""
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false,
+     "default": "0"
+    }
+   ],
+   "more": false
+  }
+ ],
+ "sparkline": [
+  {
+   "name": "Sparkline",
+   "kind": "function",
+   "doc": "Tiny trend line. Decoration beside a number: always show the value as text too.",
+   "props": [
+    {
+     "name": "values",
+     "type": "number[]",
+     "required": true
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "default": "44"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "default": "14"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "stat-strip": [
+  {
+   "name": "StatStrip",
+   "kind": "function",
+   "doc": "One row of key figures that wraps on small screens. Put <Stat> inside.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Stat",
+   "kind": "function",
+   "doc": "`tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "unit",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "trend",
+     "type": "number[]",
+     "required": false
+    },
+    {
+     "name": "tone",
+     "type": "\"warning\" | \"critical\"",
+     "required": false
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
+ "status": [
+  {
+   "name": "StatusDot",
+   "kind": "function",
+   "doc": "Small status mark. The shape changes too, so it does not depend on color.",
+   "props": [
+    {
+     "name": "tone",
+     "type": "Tone",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "NAMES[tone]"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "StatusText",
+   "kind": "function",
+   "doc": "Status word for a table cell, with a mark in front.",
+   "props": [
+    {
+     "name": "tone",
+     "type": "Tone",
+     "required": true
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "more": false
+  }
+ ],
+ "switch": [
+  {
+   "name": "Switch",
+   "kind": "function",
+   "doc": "On or off, applied at once or with the page's Save button. For a choice in a list, use Checkbox.",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": false
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  }
+ ],
+ "tabs": [
+  {
+   "name": "Tabs",
+   "kind": "function",
+   "doc": "`framed` gives it the border and title bar of a Panel.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "framed",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "TabList",
+   "kind": "function",
+   "doc": "Needs an aria-label. Arrow keys switch tabs.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Tab",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "TabPanel",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  }
+ ],
+ "theme": [
+  {
+   "name": "ThemeProvider",
+   "kind": "function",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "defaultTheme",
+     "type": "Theme",
+     "required": false,
+     "default": "\"light\""
+    },
+    {
+     "name": "storageKey",
+     "type": "string",
+     "required": false,
+     "default": "\"ab-theme\""
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "useTheme",
+   "kind": "function",
+   "props": [],
+   "more": false
+  },
+  {
+   "name": "ThemeSwitch",
+   "kind": "function",
+   "props": [],
+   "more": false
+  }
+ ],
+ "time-chart": [
+  {
+   "name": "TimeChart",
+   "kind": "function",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "series",
+     "type": "Series[]",
+     "required": true,
+     "doc": "Up to 8. More than that is unreadable: group the rest as \"Other\"."
+    },
+    {
+     "name": "times",
+     "type": "string[]",
+     "required": true,
+     "doc": "Labels along the bottom, oldest first."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "default": "\"\""
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false,
+     "default": "0"
+    },
+    {
+     "name": "stacked",
+     "type": "boolean",
+     "required": false,
+     "doc": "Areas on top of each other, for parts of a whole. Default: lines."
+    },
+    {
+     "name": "limit",
+     "type": "{ value: number; name: string }",
+     "required": false,
+     "doc": "Dashed line for a limit or target."
+    },
+    {
+     "name": "table",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shows the numbers as a table instead."
+    },
+    {
+     "name": "formatTick",
+     "type": "(time: string) => string",
+     "required": false,
+     "default": "(t) => t",
+     "doc": "Shortens a time for the axis. Default: as given."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "TimeChartPanel",
+   "kind": "function",
+   "doc": "TimeChart in a Panel, with a button that shows the same numbers as a table.",
+   "props": [
+    {
+     "name": "span",
+     "type": "number",
+     "required": false,
+     "doc": "Columns taken in a PanelGrid, 1 to 12."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Short text after the title: unit, period, count."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Controls at the right end of the title bar."
+    },
+    {
+     "name": "series",
+     "type": "Series[]",
+     "required": true,
+     "doc": "Up to 8. More than that is unreadable: group the rest as \"Other\"."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "digits",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "stacked",
+     "type": "boolean",
+     "required": false,
+     "doc": "Areas on top of each other, for parts of a whole. Default: lines."
+    },
+    {
+     "name": "times",
+     "type": "string[]",
+     "required": true,
+     "doc": "Labels along the bottom, oldest first."
+    },
+    {
+     "name": "limit",
+     "type": "{ value: number; name: string }",
+     "required": false,
+     "doc": "Dashed line for a limit or target."
+    },
+    {
+     "name": "formatTick",
+     "type": "(time: string) => string",
+     "required": false,
+     "doc": "Shortens a time for the axis. Default: as given."
+    }
+   ],
+   "more": true
+  }
+ ],
+ "toast": [
+  {
+   "name": "toast",
+   "kind": "function",
+   "doc": "Call from anywhere in the app. Needs one <Toaster /> on the page.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "tone",
+     "type": "Exclude<Tone, \"neutral\">",
+     "required": false
+    },
+    {
+     "name": "timeout",
+     "type": "number",
+     "required": false,
+     "doc": "Milliseconds before it goes away. 0 keeps it until closed. Default: 5000, critical ones stay."
+    },
+    {
+     "name": "action",
+     "type": "{ label: string; onClick: () => void }",
+     "required": false,
+     "doc": "One button, for example Undo. The toast closes after it."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Toaster",
+   "kind": "function",
+   "doc": "Messages in the bottom right corner. F6 moves the keyboard focus to them.",
+   "props": [
+    {
+     "name": "limit",
+     "type": "number",
+     "required": false,
+     "default": "4"
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "ToastOptions",
+   "kind": "type",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "tone",
+     "type": "Exclude<Tone, \"neutral\">",
+     "required": false
+    },
+    {
+     "name": "timeout",
+     "type": "number",
+     "required": false,
+     "doc": "Milliseconds before it goes away. 0 keeps it until closed. Default: 5000, critical ones stay."
+    },
+    {
+     "name": "action",
+     "type": "{ label: string; onClick: () => void }",
+     "required": false,
+     "doc": "One button, for example Undo. The toast closes after it."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "toolbar": [
+  {
+   "name": "Toolbar",
+   "kind": "function",
+   "doc": "Row of commands: one Tab stop, arrow keys move inside. Set `landmark` when it sits directly in AppShell.",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "doc": "Defines a string value that labels the current element."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "landmark",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "ToolbarButton",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"primary\" | \"danger\" | \"ghost\"",
+     "required": false,
+     "default": "\"default\""
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "ToolbarGroup",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "ToolbarSeparator",
+   "kind": "function",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": true
+  }
+ ],
+ "tree": [
+  {
+   "name": "Tree",
+   "kind": "function",
+   "doc": "Resource tree. Keys: arrows, Home, End, Enter or Space, and typing the first letters.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "nodes",
+     "type": "TreeNode[]",
+     "required": true
+    },
+    {
+     "name": "selected",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "onSelect",
+     "type": "(id: string) => void",
+     "required": false
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "required": false,
+     "doc": "Ids open at the start. Default: all."
+    },
+    {
+     "name": "searchable",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shows a filter box above the tree."
+    },
+    {
+     "name": "searchPlaceholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Filter...\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "TreeNode",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Before the label, for example a StatusDot."
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "At the right end, for example a count."
+    },
+    {
+     "name": "children",
+     "type": "TreeNode[]",
+     "required": false
+    },
+    {
+     "name": "selectable",
+     "type": "boolean",
+     "required": false,
+     "doc": "False for a plain group: a click opens and closes it. Default: true."
+    }
+   ],
+   "more": false
+  }
+ ]
+}

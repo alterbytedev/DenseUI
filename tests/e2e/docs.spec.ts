@@ -1,0 +1,71 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { PAGES } from "../../docs/pages";
+
+const SITE = "http://localhost:4174/";
+const IDS = ["introduction", "changelog", ...PAGES.map((p) => p.id)];
+
+let problems: string[];
+test.beforeEach(({ page }) => {
+  problems = [];
+  page.on("pageerror", (e) => problems.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+});
+test.afterEach(() => expect(problems).toEqual([]));
+
+const violations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`);
+
+for (const [theme, width] of [["light", 1366], ["dark", 1366], ["light", 390]] as const) {
+  test(`every docs page, ${theme} at ${width}: accessible and no sideways scrolling`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width, height: 800 });
+    await page.addInitScript((t) => localStorage.setItem("ab-theme", t), theme);
+    await page.goto(SITE);
+    for (const id of IDS) {
+      await page.evaluate((hash) => { location.hash = hash; }, `/${id}`);
+      await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+      expect(await violations(page), id).toEqual([]);
+      expect(await page.locator(".doc-main").evaluate((e) => e.scrollWidth <= e.clientWidth), `${id} scrolls sideways`).toBe(true);
+      const small = await page.locator("button, select, [role=treeitem], label.ab-check, [role=switch]").evaluateAll((els) =>
+        els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 24 || r.height < 24); }).map((e) => e.outerHTML));
+      expect(small, id).toEqual([]);
+    }
+  });
+}
+
+test("the code shown is the example that runs, with the app's import path", async ({ page }) => {
+  await page.goto(`${SITE}#/button`);
+  const file = readFileSync("docs/examples/button.tsx", "utf8").replaceAll("../../registry/alterbyte/", "@/components/alterbyte/");
+  await expect(page.getByRole("region", { name: "Example code" })).toHaveText(file, { useInnerText: true });
+  await expect(page.getByRole("region", { name: "Install command" })).toHaveText("npx shadcn@latest add @alterbyte/foundation");
+});
+
+test("the registry command points at this site, and the registry is there", async ({ page, request }) => {
+  await page.goto(SITE);
+  await expect(page.getByRole("region", { name: "Add the registry" })).toHaveText(`npx shadcn@latest registry add @alterbyte=${SITE}r/{name}.json`);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copy: Install everything" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx shadcn@latest add @alterbyte/all");
+  // The build of the whole site copies public/r next to the pages; this server only has the pages.
+  expect(JSON.parse(readFileSync("public/r/all.json", "utf8")).name).toBe("all");
+  expect((await request.get(SITE)).ok()).toBe(true);
+});
+
+test("pages are found with the tree and with Ctrl+K", async ({ page }) => {
+  await page.goto(SITE);
+  await page.getByRole("treeitem", { name: "Data grid" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Data grid");
+  await page.keyboard.press("Control+k");
+  await page.keyboard.type("bar chart");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bar chart");
+  await expect(page).toHaveURL(/#\/bar-chart$/);
+});
+
+test("the docs' text styles stay out of the live examples", async ({ page }) => {
+  await page.goto(`${SITE}#/bar-chart`);
+  await expect(page.locator(".doc-preview .ab-legend")).toHaveCSS("list-style-type", "none");
+  await expect(page.locator(".doc-preview .ab-frame-head h2").first()).toHaveCSS("margin-top", "0px");
+  await expect(page.locator(".doc-preview .ab-frame-head h2").first()).toHaveCSS("border-bottom-width", "0px");
+});

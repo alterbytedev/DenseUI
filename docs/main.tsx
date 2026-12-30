@@ -117,6 +117,10 @@ const SCREENS = [
   { href: "demo/index.html#sample-low", title: "Low density, 1 column", text: "A status page anyone can read." },
   { href: "demo/index.html#sample-medium", title: "Medium density, 2 columns", text: "A network overview." },
   { href: "demo/index.html#sample-high", title: "High density, 4 columns", text: "An operations wall with many panels." },
+  { href: "demo/index.html#list", title: "List and detail", text: "Search, filter, add and remove, with details from the side." },
+  { href: "demo/index.html#form", title: "Long form", text: "Sections of fields, checks and a summary." },
+  { href: "demo/index.html#explorer", title: "Explorer", text: "Folder tree, contents and properties." },
+  { href: "demo/index.html#logs", title: "Log viewer", text: "Many lines with filters and a count per hour." },
 ];
 
 function Cards({ items }: { items: { href: string; title: string; text: string }[] }) {

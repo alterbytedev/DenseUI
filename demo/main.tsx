@@ -9,6 +9,7 @@ import { Console } from "./console/console";
 import { SampleHigh, SampleLow, SampleMedium } from "./samples";
 import { Login, Settings } from "./screens";
 import { SiteMenu } from "./site-menu";
+import { SampleExplorer, SampleForm, SampleList, SampleLogs } from "./work";
 
 const onHash = (notify: () => void) => { window.addEventListener("hashchange", notify); return () => window.removeEventListener("hashchange", notify); };
 /** The console is too dense for a phone, so small screens get a message and a way out. */
@@ -23,7 +24,7 @@ function WideConsole() {
 
 function App() {
   const hash = useSyncExternalStore(onHash, () => location.hash);
-  const screens: Record<string, () => ReturnType<typeof Login>> = { "#login": Login, "#settings": Settings, "#sample-low": SampleLow, "#sample-medium": SampleMedium, "#sample-high": SampleHigh };
+  const screens: Record<string, () => ReturnType<typeof Login>> = { "#login": Login, "#settings": Settings, "#sample-low": SampleLow, "#sample-medium": SampleMedium, "#sample-high": SampleHigh, "#list": SampleList, "#form": SampleForm, "#explorer": SampleExplorer, "#logs": SampleLogs };
   const Screen = screens[hash] ?? WideConsole;
   return (
     <ThemeProvider>

@@ -73,6 +73,7 @@ test("the docs' text styles stay out of the live examples", async ({ page }) => 
 test("every part of the site is reached by clicking", async ({ page }) => {
   const pick = async (name: string) => {
     await page.getByRole("button", { name: /^Menu/ }).click();
+    if (name !== "Documentation") await page.getByRole("menuitem", { name: "Demo", exact: true }).click();
     await page.getByRole("menuitem", { name }).click();
   };
   await page.goto(SITE);
@@ -98,6 +99,7 @@ test("every part of the site is reached by clicking", async ({ page }) => {
 test("the demo on its own offers no link to docs it does not have", async ({ page }) => {
   await page.goto("http://localhost:4173/");
   await page.getByRole("button", { name: /^Menu/ }).click();
+  await page.getByRole("menuitem", { name: "Demo", exact: true }).click();
   await expect(page.getByRole("menuitem", { name: "Settings screen" })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Documentation" })).toHaveCount(0);
 });

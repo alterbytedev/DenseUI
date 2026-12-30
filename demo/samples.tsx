@@ -79,18 +79,18 @@ export function SampleMedium() {
   return (
     <Screen title="Network" sample="medium">
       <ObjectHeader title="Core network" status={<StatusText tone="warning">2 links slow</StatusText>} facts={[{ label: "Sites", value: "4" }, { label: "Devices", value: "24" }]} />
-      <StatStrip variant="grid">
-        <StatGroup title="Traffic">
-          <Stat label="In, Mbit/s" value="642" />
-          <Stat label="Out, Mbit/s" value="218" />
-          <Stat label="Latency ms" value="18" />
-          <Stat label="Loss %" value="0.4" tone="warning" />
-          <Stat label="Down" value="1" tone="critical" />
-          <Stat label="Sessions" value="8,310" />
-        </StatGroup>
-      </StatStrip>
       <AppBody>
         <Main>
+          <StatStrip variant="grid">
+            <StatGroup title="Traffic">
+              <Stat label="In, Mbit/s" value="642" />
+              <Stat label="Out, Mbit/s" value="218" />
+              <Stat label="Latency ms" value="18" />
+              <Stat label="Loss %" value="0.4" tone="warning" />
+              <Stat label="Down" value="1" tone="critical" />
+              <Stat label="Sessions" value="8,310" />
+            </StatGroup>
+          </StatStrip>
           <PanelGrid className="sample-medium">
             <TimeChartPanel span={6} title="Traffic" note="Mbit/s" times={times} series={[{ name: "In", values: wave(600, 180, 5) }, { name: "Out", values: wave(240, 80, 7) }]} />
             <TimeChartPanel span={6} title="Latency" note="ms" times={times} series={[{ name: "p95", values: wave(22, 8, 4) }]} />
@@ -110,14 +110,14 @@ export function SampleHigh() {
   return (
     <Screen title="Server farm" sample="high">
       <ObjectHeader title="Production farm" status={<StatusText tone="critical">1 database down</StatusText>} facts={[{ label: "Sites", value: "4" }, { label: "Hosts", value: "30" }]} />
-      <StatStrip variant="tables">
-        <StatGroup title="Compute"><Stat label="Hosts" value="30" /><Stat label="CPU" value="71" unit="%" /><Stat label="Memory" value="83" unit="%" tone="warning" /></StatGroup>
-        <StatGroup title="Applications"><Stat label="Instances" value="112" /><Stat label="Requests" value="4,820" unit="/s" /><Stat label="Errors" value="1.8" unit="%" tone="critical" /></StatGroup>
-        <StatGroup title="Databases"><Stat label="Online" value="29 / 30" tone="critical" /><Stat label="Transactions" value="1,895" unit="/s" /><Stat label="Cache hit" value="99.2" unit="%" /></StatGroup>
-        <StatGroup title="Network"><Stat label="In" value="642" unit="Mbit/s" /><Stat label="Out" value="218" unit="Mbit/s" /><Stat label="Latency" value="18" unit="ms" /></StatGroup>
-      </StatStrip>
       <AppBody>
         <Main>
+          <StatStrip variant="tables">
+            <StatGroup title="Compute"><Stat label="Hosts" value="30" /><Stat label="CPU" value="71" unit="%" /><Stat label="Memory" value="83" unit="%" tone="warning" /></StatGroup>
+            <StatGroup title="Applications"><Stat label="Instances" value="112" /><Stat label="Requests" value="4,820" unit="/s" /><Stat label="Errors" value="1.8" unit="%" tone="critical" /></StatGroup>
+            <StatGroup title="Databases"><Stat label="Online" value="29 / 30" tone="critical" /><Stat label="Transactions" value="1,895" unit="/s" /><Stat label="Cache hit" value="99.2" unit="%" /></StatGroup>
+            <StatGroup title="Network"><Stat label="In" value="642" unit="Mbit/s" /><Stat label="Out" value="218" unit="Mbit/s" /><Stat label="Latency" value="18" unit="ms" /></StatGroup>
+          </StatStrip>
           <PanelGrid className="sample-high">
             <TimeChartPanel span={3} title="CPU" note="%" times={times} series={[{ name: "CPU", values: wave(68, 14, 4) }]} />
             <TimeChartPanel span={3} title="Requests" note="/s" times={times} series={[{ name: "Requests", values: wave(4500, 900, 6) }]} />

@@ -123,6 +123,64 @@ for (const sample of ["low", "medium", "high"]) {
   });
 }
 
+for (const hash of ["", "#sample-medium", "#sample-high"]) {
+  test(`key figures scroll away with the content: /${hash}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 500 });
+    await page.goto(`/${hash}`);
+    const stats = page.locator(".ab-main > .ab-stats");
+    const before = (await box(stats)).y;
+    await page.locator(".ab-main").evaluate((e) => e.scrollBy(0, 60));
+    expect(before - (await box(stats)).y).toBeCloseTo(60, 0);
+  });
+}
+
+test("the name of an open submenu stays readable", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Menu/ }).click();
+  const demo = page.getByRole("menuitem", { name: "Demo", exact: true });
+  await demo.click();
+  await expect(page.getByRole("menuitem", { name: "Settings screen" })).toBeVisible();
+  await expect(demo).not.toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
+for (const screen of ["list", "form", "explorer", "logs"]) {
+  test(`the ${screen} sample is accessible and does not scroll sideways`, async ({ page }) => {
+    for (const width of [390, 1366, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/#${screen}`);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBeLessThanOrEqual(0);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`), `${width}`).toEqual([]);
+    }
+  });
+}
+
+test("the list adds, opens and removes a server", async ({ page }) => {
+  await page.goto("/#list");
+  await page.getByRole("button", { name: "Add server" }).click();
+  await page.getByLabel("Name").fill("web-999");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "web-999", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "web-999", exact: true })).toContainText("Planned");
+  await page.keyboard.press("Escape");
+  await page.getByRole("row", { name: /web-999/ }).getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Remove" }).click();
+  await expect(page.getByRole("button", { name: "web-999", exact: true })).toHaveCount(0);
+});
+
+test("the form says what is missing, and the explorer and logs follow a choice", async ({ page }) => {
+  await page.goto("/#form");
+  await page.getByRole("button", { name: "Create database" }).click();
+  await expect(page.getByRole("alert")).toHaveText("2 field(s) need attention");
+  await page.goto("/#explorer");
+  await page.getByRole("treeitem", { name: "infra" }).click();
+  await expect(page.getByRole("button", { name: "runbook.md" })).toBeVisible();
+  await page.goto("/#logs");
+  await page.getByLabel("Level").selectOption("ERROR");
+  await expect(page.locator(".ab-object")).not.toContainText("600 of 600");
+});
+
 test("key figures are not cut off", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/");

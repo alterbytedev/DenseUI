@@ -8,15 +8,32 @@
   .settings-history { height: auto; }
 }
 
+/* Key figures scroll with the content, framed like the panels below them. */
+.ab-main > .ab-stats { border: 1px solid var(--ab-frame); }
+
 /* Sample screens. */
 .sample-column { display: flex; flex-direction: column; gap: var(--ab-gap); width: 100%; max-width: 880px; margin-inline: auto; }
 .sample-column > * { flex: none; }
 .sample-tall { max-height: 420px; }
-.sample-medium { flex: 1; grid-template-rows: repeat(2, minmax(240px, 1fr)); }
-.sample-high { flex: 1; grid-template-rows: repeat(3, minmax(190px, 1fr)); }
+.sample-medium { flex: 1 0 484px; grid-template-rows: repeat(2, minmax(240px, 1fr)); }
+.sample-high { flex: 1 0 578px; grid-template-rows: repeat(3, minmax(190px, 1fr)); }
 .sample-share { flex: none; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); }
 /* Four columns need room: two on a narrower screen. A phone gets one, from the kit. */
 @media (min-width: 640px) and (max-width: 1199px) {
   .sample-high { flex: none; grid-template-rows: none; grid-auto-rows: 220px; }
   .sample-high > * { grid-column: span 6 !important; }
 }
+
+/* Screens for working with data. */
+.sample-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }
+.sample-facts { margin: 0; font-size: var(--ab-data-font); } .sample-facts > div { display: flex; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--ab-hair); }
+.sample-facts dt { flex: 0 0 100px; color: var(--ab-muted); } .sample-facts dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+.sample-page { width: 100%; max-width: 1100px; margin-inline: auto; }
+.sample-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sample-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); align-content: start; gap: var(--ab-pad); padding: var(--ab-pad); }
+.sample-summary { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; overflow: auto; padding: var(--ab-pad); }
+.sample-checks { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.sample-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ab-gap); margin-top: auto; }
+.sample-fill { flex: 1 0 240px; grid-template-rows: minmax(0, 1fr); }
+.sample-logs { flex: 1; grid-template-rows: 160px minmax(240px, 1fr); }
+.sample-level { display: inline-flex; align-items: center; gap: 4px; }

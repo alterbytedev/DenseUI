@@ -198,34 +198,34 @@ export function Console() {
         </Menu>
         {backup !== undefined && <Progress className="console-progress" label="Backup" value={backup} />}
       </ObjectHeader>
-      <StatStrip>
-        <StatGroup title="Load">
-          <Stat label="CPU" value={cpu.toFixed(0)} unit="%" tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
-          <Stat label="Active sessions" value={active} unit={`/ ${CORES} cores`} tone={active > CORES ? "warning" : undefined} />
-          <Stat label="Transactions" value={int(last(data.tps))} unit="/s" />
-          <Stat label="Response p95" value={last(data.p95).toFixed(1)} unit="ms" />
-        </StatGroup>
-        <StatGroup title="Sessions">
-          <Stat label="Connected" value={data.sessions.length} unit="/ 1,200" />
-          <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
-          <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} />
-          <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} />
-        </StatGroup>
-        <StatGroup title="I/O and memory">
-          <Stat label="Read" value={int(last(data.read))} unit="MB/s" />
-          <Stat label="Write" value={int(last(data.write))} unit="MB/s" />
-          <Stat label="Cache hit" value="99.2" unit="%" />
-          <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
-        </StatGroup>
-        <StatGroup title="Protection and space">
-          <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
-          <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
-          <Stat label="Last backup" value="4.7" unit="h ago" />
-        </StatGroup>
-      </StatStrip>
       <AppBody>
         <Sidebar aria-label="Databases"><Tree label="Databases" nodes={NODES} selected={target} searchable searchPlaceholder="Filter databases..." onSelect={open} /></Sidebar>
         <Main>
+          <StatStrip>
+            <StatGroup title="Load">
+              <Stat label="CPU" value={cpu.toFixed(0)} unit="%" tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
+              <Stat label="Active sessions" value={active} unit={`/ ${CORES} cores`} tone={active > CORES ? "warning" : undefined} />
+              <Stat label="Transactions" value={int(last(data.tps))} unit="/s" />
+              <Stat label="Response p95" value={last(data.p95).toFixed(1)} unit="ms" />
+            </StatGroup>
+            <StatGroup title="Sessions">
+              <Stat label="Connected" value={data.sessions.length} unit="/ 1,200" />
+              <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
+              <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} />
+              <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} />
+            </StatGroup>
+            <StatGroup title="I/O and memory">
+              <Stat label="Read" value={int(last(data.read))} unit="MB/s" />
+              <Stat label="Write" value={int(last(data.write))} unit="MB/s" />
+              <Stat label="Cache hit" value="99.2" unit="%" />
+              <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
+            </StatGroup>
+            <StatGroup title="Protection and space">
+              <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
+              <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
+              <Stat label="Last backup" value="4.7" unit="h ago" />
+            </StatGroup>
+          </StatStrip>
           <PanelGrid className="console">
             <TimeChartPanel span={6} title="Active sessions" note="average, by wait class" stacked digits={1} times={times} series={data.activity} limit={{ value: CORES, name: "CPU cores" }} formatTick={(t) => t.slice(0, 5)} />
             <TimeChartPanel span={3} title="Throughput" note="MB/s" unit=" MB/s" times={times} series={throughput} formatTick={(t) => t.slice(0, 5)} />

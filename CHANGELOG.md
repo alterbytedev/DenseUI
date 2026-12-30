@@ -4,6 +4,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.7.1] - 2026-12-29
+
+### Fixed
+
+- Menu: the name of an open submenu was white on a light background.
+
 ## [0.7.0] - 2026-12-29
 
 ### Changed

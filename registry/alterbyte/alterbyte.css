@@ -261,7 +261,7 @@
 
   /* Menus */
   .ab-menu-item[data-tone="danger"] { color: var(--ab-crit-text); } .ab-menu-item[data-tone="danger"][data-highlighted] { background: var(--ab-crit); color: var(--ab-on-dark); }
-  .ab-menu-item[data-popup-open] { background: var(--ab-hover); }
+  .ab-menu-item[data-popup-open] { background: var(--ab-hover); color: var(--ab-text); }
   .ab-menu-check { flex: none; } .ab-menu-end { margin-left: auto; padding-left: 16px; color: var(--ab-muted); font: inherit; } [data-highlighted] > .ab-menu-end { color: inherit; }
   .ab-menu-label { padding: 4px 6px 2px; color: var(--ab-muted); font-size: var(--ab-small); font-weight: 650; }
   .ab-menu-line { margin: 2px 0; border-top: 1px solid var(--ab-line); }

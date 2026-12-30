@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Alterbyte UI accordion",
+  "description": "Accordion and Collapsible.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/accordion.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Accordion as Base } from \"@base-ui/react/accordion\";\nimport { Collapsible as Fold } from \"@base-ui/react/collapsible\";\nimport { cx } from \"./cx\";\n\ntype Plain<P> = Omit<P, \"className\"> & { className?: string };\n\n/** Sections that open and close. `multiple` lets several stay open. */\nexport function Accordion({ className, ...props }: Plain<Base.Root.Props>) {\n  return <Base.Root className={cx(\"ab-accordion\", className)} {...props} />;\n}\n\nexport function AccordionItem({ value, title, disabled, children }: { value: string; title: ReactNode; disabled?: boolean; children: ReactNode }) {\n  return (\n    <Base.Item value={value} disabled={disabled} className=\"ab-fold\">\n      <Base.Header>\n        <Base.Trigger className=\"ab-fold-head\"><span aria-hidden=\"true\" className=\"ab-fold-mark\" />{title}</Base.Trigger>\n      </Base.Header>\n      <Base.Panel className=\"ab-fold-body\">{children}</Base.Panel>\n    </Base.Item>\n  );\n}\n\n/** One section that opens and closes. */\nexport function Collapsible({ title, open, defaultOpen, onOpenChange, className, children }: { title: ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; className?: string; children: ReactNode }) {\n  return (\n    <Fold.Root open={open} defaultOpen={defaultOpen} onOpenChange={(next) => onOpenChange?.(next)} className={cx(\"ab-fold\", className)}>\n      <Fold.Trigger className=\"ab-fold-head\"><span aria-hidden=\"true\" className=\"ab-fold-mark\" />{title}</Fold.Trigger>\n      <Fold.Panel className=\"ab-fold-body\">{children}</Fold.Panel>\n    </Fold.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/accordion.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

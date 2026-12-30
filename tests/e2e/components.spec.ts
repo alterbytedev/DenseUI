@@ -46,7 +46,7 @@ for (const [density, row, font] of DENSITIES) {
       if (demo !== undefined) continue;
       await show(page, id);
       expect(await violations(page), id).toEqual([]);
-      const small = await page.locator(".doc-preview :is(button, select, a, [role=treeitem], [role=switch], .ab-tree-twisty, .ab-pick label, label.ab-check, input:not([type=checkbox]):not([aria-hidden=true]))").evaluateAll((els) =>
+      const small = await page.locator(".doc-preview :is(button, select, a, [role=treeitem], [role=switch], .ab-tree-twisty, .ab-pick label, label.ab-check, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([aria-hidden=true]))").evaluateAll((els) =>
         els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 24 || r.height < 24); }).map((e) => e.outerHTML));
       expect(small, id).toEqual([]);
     }

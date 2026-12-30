@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alterbyte UI alert",
+  "description": "A message that stays on the page.",
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/status"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/alert.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport type AlertProps = Omit<ComponentProps<\"div\">, \"title\"> & {\n  tone?: \"info\" | \"ok\" | \"warning\" | \"critical\";\n  title: ReactNode;\n  /** Buttons or links at the end. */\n  actions?: ReactNode;\n};\n\n/** A message that stays on the page. For one that appears after an action, set `role=\"alert\"`, or use a toast. */\nexport function Alert({ tone = \"info\", title, actions, className, children, ...props }: AlertProps) {\n  return (\n    <div className={cx(\"ab-note\", className)} data-tone={tone} {...props}>\n      <span aria-hidden=\"true\" className=\"ab-dot\" data-tone={tone === \"info\" ? undefined : tone}>{{ info: \"i\", ok: \"✓\", warning: \"!\", critical: \"×\" }[tone]}</span>\n      <div><b>{title}</b>{children ? <div>{children}</div> : null}</div>\n      {actions ? <div className=\"ab-note-actions\">{actions}</div> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/alert.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

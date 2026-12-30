@@ -45,6 +45,8 @@ cpSync(path.join(root, "tests/install/page.tsx"), path.join(app, "app/page.tsx")
 mkdirSync(path.join(app, "app/login"));
 cpSync(path.join(root, "tests/install/login.tsx"), path.join(app, "app/login/page.tsx"));
 cpSync(path.join(root, "tests/install/server-table"), path.join(app, "app/hosts"), { recursive: true });
+mkdirSync(path.join(app, "app/more"));
+cpSync(path.join(root, "tests/install/more.tsx"), path.join(app, "app/more/page.tsx"));
 
 await run(app, "npm", "run", "lint");
 await run(app, "npm", "run", "build");

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-list",
+  "title": "Alterbyte UI items",
+  "description": "ItemList, Item and Marker.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/item-list.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport function ItemList({ className, ...props }: ComponentProps<\"ul\">) {\n  return <ul className={cx(\"ab-items\", className)} {...props} />;\n}\n\nexport type ItemProps = Omit<ComponentProps<\"li\">, \"title\"> & {\n  /** Icon, avatar or picture before the text. */\n  media?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  /** Buttons at the end. */\n  actions?: ReactNode;\n  /** Makes the title a link. */\n  href?: string;\n};\n\n/** A row of an ItemList: picture, name, one line about it, and what can be done. */\nexport function Item({ media, title, description, actions, href, className, children, ...props }: ItemProps) {\n  return (\n    <li className={cx(\"ab-item\", className)} {...props}>\n      {media}\n      <div className=\"ab-item-text\">\n        {href ? <a href={href}>{title}</a> : <b>{title}</b>}\n        {description ? <span>{description}</span> : null}\n        {children}\n      </div>\n      {actions ? <div className=\"ab-item-actions\">{actions}</div> : null}\n    </li>\n  );\n}\n\n/** A short note inside a list or a conversation: a status, or a labelled dividing line. */\nexport function Marker({ variant = \"plain\", icon, className, children, ...props }: ComponentProps<\"div\"> & { variant?: \"plain\" | \"border\" | \"separator\"; icon?: ReactNode }) {\n  return (\n    <div className={cx(\"ab-marker\", className)} data-variant={variant} {...props}>\n      {icon ? <span aria-hidden=\"true\">{icon}</span> : null}\n      <span>{children}</span>\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/item-list.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

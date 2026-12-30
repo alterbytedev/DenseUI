@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "title": "Alterbyte UI menubar",
+  "description": "A row of menus.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/menu"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/menubar.tsx",
+      "content": "\"use client\";\nimport type { ComponentProps } from \"react\";\nimport { Menubar as Base } from \"@base-ui/react/menubar\";\nimport { cx } from \"./cx\";\n\n/** A row of menus, like a desktop app: put Menu parts from menu inside. Arrow keys move between them. Needs an aria-label. */\nexport function Menubar({ className, ...props }: Omit<ComponentProps<typeof Base>, \"className\"> & { className?: string }) {\n  return <Base className={cx(\"ab-menubar\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/menubar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

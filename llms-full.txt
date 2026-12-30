@@ -1,4 +1,4 @@
-# Alterbyte UI 0.8.0: full reference
+# Alterbyte UI 0.9.0: full reference
 
 ## Rules for AI agents
 
@@ -232,6 +232,74 @@ export default function Example() {
 }
 ```
 
+### Textarea
+
+Several lines of text.
+
+Example:
+
+```tsx
+import { Field, Textarea } from "@/components/alterbyte/form";
+
+export default function Example() {
+  return (
+    <Field label="Change note" hint="Say why, for the audit log.">
+      <Textarea defaultValue="Raise the connection limit for the month-end run." />
+    </Field>
+  );
+}
+```
+
+### Radio group
+
+One choice out of a few.
+
+Keyboard: Arrow keys: Choose.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { RadioGroup } from "@/components/alterbyte/form";
+
+const MODES = [{ value: "normal", label: "Normal" }, { value: "read", label: "Read only" }, { value: "off", label: "Offline", disabled: true }];
+
+export default function Example() {
+  const [mode, setMode] = useState("normal");
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <RadioGroup label="Mode" options={MODES} value={mode} onValueChange={setMode} inline />
+      <span role="status">Mode: {mode}</span>
+    </div>
+  );
+}
+```
+
+### Input group and file
+
+An input with text or buttons joined to it, a label and a file field.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+import { FileInput, InputGroup, Label } from "@/components/alterbyte/form";
+
+export default function Example() {
+  return (
+    <div className="flex max-w-md flex-col gap-ab-gap">
+      <InputGroup aria-label="Address" start="https://" placeholder="host.example.com" />
+      <InputGroup aria-label="Timeout" type="number" defaultValue={30} end="seconds" />
+      <InputGroup aria-label="Search" placeholder="Host or address" end={<Button variant="primary">Search</Button>} />
+      <Label htmlFor="cert">Certificate file</Label>
+      <FileInput id="cert" />
+    </div>
+  );
+}
+```
+
 ### Types: @/components/alterbyte/cx
 
 ```ts
@@ -246,6 +314,8 @@ export type ButtonProps = ComponentProps<"button"> & {
     variant?: "default" | "primary" | "danger" | "ghost";
 };
 export declare function Button({ variant, type, className, ...props }: ButtonProps): import("react").JSX.Element;
+/** Buttons that belong together, joined into one bar. Needs an aria-label. */
+export declare function ButtonGroup({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 ```
 
 ### Types: @/components/alterbyte/form
@@ -269,6 +339,41 @@ export declare function Field({ label, hint, error, children }: {
     error?: ReactNode;
     children: FieldControl;
 }): import("react").JSX.Element;
+export declare function Textarea({ className, ...props }: ComponentProps<"textarea">): import("react").JSX.Element;
+/** A label on its own. Field already brings one. */
+export declare function Label({ className, ...props }: ComponentProps<"label">): import("react").JSX.Element;
+export type RadioGroupProps = {
+    /** Question the choices answer. */
+    label: ReactNode;
+    options: {
+        value: string;
+        label: ReactNode;
+        disabled?: boolean;
+    }[];
+    /** Chosen value. Set it to control that yourself. */
+    value?: string;
+    /** Chosen at the start, when you do not control `value`. */
+    defaultValue?: string;
+    /** Called with the chosen value. */
+    onValueChange?: (value: string) => void;
+    /** Name in a form. Default: a unique one. */
+    name?: string;
+    /** Choices side by side. */
+    inline?: boolean;
+    className?: string;
+};
+/** One choice out of a few, all visible. Arrow keys move between them. */
+export declare function RadioGroup({ label, options, value, defaultValue, onValueChange, name, inline, className }: RadioGroupProps): import("react").JSX.Element;
+export type InputGroupProps = ComponentProps<"input"> & {
+    /** Text or control joined to the start, such as https:// */
+    start?: ReactNode;
+    /** Text or control joined to the end, such as a unit or a Button. */
+    end?: ReactNode;
+};
+/** An input with text or buttons joined to it. */
+export declare function InputGroup({ start, end, className, ...props }: InputGroupProps): import("react").JSX.Element;
+/** The browser's own file picker, in the kit's look. */
+export declare function FileInput({ className, ...props }: Omit<ComponentProps<"input">, "type">): import("react").JSX.Element;
 export {};
 ```
 
@@ -1987,6 +2092,1387 @@ export type DesktopOnlyProps = {
  * sideways brings the screen back. The server renders the screen; a narrow browser swaps it after loading.
  */
 export declare function DesktopOnly({ children, minWidth, title, message, header, action, className }: DesktopOnlyProps): string | number | bigint | boolean | import("react").JSX.Element | Iterable<ReactNode> | Promise<string | number | bigint | boolean | import("react").ReactPortal | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined;
+```
+
+## popover
+
+Popover, Tooltip and HoverCard. Built on Base UI.
+
+Install: `npx shadcn@latest add @alterbyte/popover`
+
+### Popover and tooltip
+
+Small panels beside their trigger: Popover, Tooltip and HoverCard.
+
+Keyboard: Escape: Close.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+import { Field, Input } from "@/components/alterbyte/form";
+import { HoverCard, Popover, PopoverClose, Tooltip } from "@/components/alterbyte/popover";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-ab-gap">
+      <Popover title="Limit" trigger={<Button>Set limit</Button>}>
+        <Field label="Connections"><Input type="number" defaultValue={200} /></Field>
+        <PopoverClose render={<Button variant="primary">Apply</Button>} />
+      </Popover>
+      <Tooltip text="Reload the figures"><Button aria-label="Reload">↻</Button></Tooltip>
+      <HoverCard trigger={<a href="#/popover" className="inline-flex min-h-6 items-center underline">db-01</a>}>
+        <b>db-01</b>
+        <span>PostgreSQL 17, Jakarta. Up 41 days.</span>
+      </HoverCard>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/popover
+
+```ts
+import type { ReactElement, ReactNode } from "react";
+type Side = "top" | "bottom" | "left" | "right";
+export type PopoverProps = {
+    /** Element that opens it, usually a Button. */
+    trigger: ReactElement;
+    children: ReactNode;
+    /** Heading inside, also read as its name. */
+    title?: string;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    side?: Side;
+    align?: "start" | "center" | "end";
+    className?: string;
+};
+/** A small panel beside its trigger, for a short form or details. */
+export declare function Popover({ trigger, children, title, open, defaultOpen, onOpenChange, side, align, className }: PopoverProps): import("react").JSX.Element;
+export declare const PopoverClose: import("react").ForwardRefExoticComponent<Omit<import("@base-ui/react").PopoverCloseProps, "ref"> & import("react").RefAttributes<HTMLButtonElement>>;
+/** Short hint on hover and keyboard focus. Never the only place for something important: touch screens do not show it. */
+export declare function Tooltip({ text, side, children }: {
+    text: ReactNode;
+    side?: Side;
+    children: ReactElement;
+}): import("react").JSX.Element;
+/** A preview of where a link goes, on hover and keyboard focus. */
+export declare function HoverCard({ trigger, side, children }: {
+    trigger: ReactElement;
+    side?: Side;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export {};
+```
+
+## calendar
+
+Month grid for one day, a range or several days. Built on react-day-picker.
+
+Install: `npx shadcn@latest add @alterbyte/calendar`
+
+### Calendar
+
+A month grid for one day, a range or several days.
+
+- All react-day-picker props work.
+
+Keyboard: Arrow keys: Move between days; Page up, Page down: Previous or next month; Enter or Space: Pick.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Calendar, type DateRange } from "@/components/alterbyte/calendar";
+
+export default function Example() {
+  const [day, setDay] = useState<Date | undefined>(new Date(2026, 11, 15));
+  const [range, setRange] = useState<DateRange | undefined>({ from: new Date(2026, 11, 7), to: new Date(2026, 11, 18) });
+  return (
+    <div className="flex flex-wrap gap-4">
+      <Calendar mode="single" captionLayout="dropdown" defaultMonth={day} selected={day} onSelect={setDay} />
+      <Calendar mode="range" showWeekNumber defaultMonth={range?.from} selected={range} onSelect={setRange} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/calendar
+
+```ts
+import { type DayPickerProps } from "react-day-picker";
+export type { DateRange } from "react-day-picker";
+export type CalendarProps = DayPickerProps;
+/**
+ * A month grid, built on react-day-picker, so all its props work: `mode` ("single", "range" or "multiple"),
+ * `selected`, `onSelect`, `disabled`, `numberOfMonths`, `captionLayout="dropdown"`, `showWeekNumber`, `locale`.
+ * Weeks start on Monday. It is drawn in the browser only: "today" is not known when a page is built.
+ */
+export declare function Calendar({ className, showOutsideDays, weekStartsOn, labels, components, ...props }: CalendarProps): import("react").JSX.Element;
+```
+
+## date-picker
+
+DatePicker, DateRangePicker with shortcuts, DateTimePicker and TimeInput.
+
+Install: `npx shadcn@latest add @alterbyte/date-picker`
+
+### Date picker
+
+A day, a range with shortcuts, a day with time, or a time.
+
+- Dates are `Date` objects in the browser's time zone. A range counts both ends.
+
+- Pass `locale="id-ID"` for Indonesian dates on the buttons. The calendar itself takes a react-day-picker locale.
+
+Keyboard: Enter or Space: Open, and pick a day; Arrow keys: Move between days; Page up, Page down: Previous or next month; Escape: Close.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DatePicker, DateRangePicker, DateTimePicker, TimeInput, type DateRange } from "@/components/alterbyte/date-picker";
+import { Field } from "@/components/alterbyte/form";
+
+export default function Example() {
+  const [day, setDay] = useState<Date>();
+  const [range, setRange] = useState<DateRange>();
+  return (
+    <div className="flex flex-col items-start gap-ab-gap">
+      <DatePicker label="Start date" value={day} onValueChange={setDay} />
+      <DateRangePicker label="Period" value={range} onValueChange={setRange} />
+      <DateTimePicker label="Run at" defaultValue={new Date(2026, 11, 15, 22, 30)} />
+      <Field label="Daily at"><TimeInput defaultValue="02:00" /></Field>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/date-picker
+
+```ts
+import { type ComponentProps } from "react";
+import { type CalendarProps, type DateRange } from "./calendar";
+export type { DateRange };
+type Shared = {
+    /** Name of the control, read by screen readers. */
+    label: string;
+    /** Shown while nothing is chosen. */
+    placeholder?: string;
+    /** Language and order of the date shown, such as "id-ID". */
+    locale?: string;
+    disabled?: boolean;
+    /** Days that cannot be picked: the same values as Calendar's `disabled`. */
+    disabledDays?: CalendarProps["disabled"];
+    /** First and last month offered in the month and year lists. */
+    startMonth?: Date;
+    endMonth?: Date;
+    id?: string;
+    className?: string;
+    "aria-invalid"?: ComponentProps<"button">["aria-invalid"];
+    "aria-describedby"?: string;
+};
+export type DatePickerProps = Shared & {
+    value?: Date;
+    defaultValue?: Date;
+    /** Called with the day, or undefined when it is cleared. */
+    onValueChange?: (value: Date | undefined) => void;
+};
+/** One day. */
+export declare function DatePicker(props: DatePickerProps): import("react").JSX.Element;
+export type DatePreset = {
+    label: string;
+    range: () => DateRange;
+};
+/** The usual choices for reports and logs. */
+export declare const DATE_PRESETS: DatePreset[];
+export type DateRangePickerProps = Shared & {
+    value?: DateRange;
+    defaultValue?: DateRange;
+    onValueChange?: (value: DateRange | undefined) => void;
+    /** Shortcuts beside the calendar. An empty list hides them. */
+    presets?: DatePreset[];
+    /** Months side by side. */
+    numberOfMonths?: number;
+};
+/** A first and last day, both counted. The first click starts, the second ends. */
+export declare function DateRangePicker(props: DateRangePickerProps): import("react").JSX.Element;
+/** Hours and minutes, with the browser's own time field. The value is "HH:mm". */
+export declare function TimeInput({ className, ...props }: Omit<ComponentProps<"input">, "type">): import("react").JSX.Element;
+export type DateTimePickerProps = DatePickerProps;
+/** A day and a time of day in one Date, in the browser's time zone. */
+export declare function DateTimePicker(props: DateTimePickerProps): import("react").JSX.Element;
+```
+
+## select
+
+ListSelect: a select with a styled list and icons.
+
+Install: `npx shadcn@latest add @alterbyte/select`
+
+### List select
+
+A select with a styled list and icons.
+
+- For plain text on a form, `Select` under Form fields is lighter.
+
+Keyboard: Enter or Space: Open and pick; Arrow up, down: Move; Escape: Close.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { ListSelect } from "@/components/alterbyte/select";
+import { StatusDot } from "@/components/alterbyte/status";
+
+const ROLES = [
+  { value: "primary", label: "Primary", icon: <StatusDot tone="ok" /> },
+  { value: "replica", label: "Replica", icon: <StatusDot tone="warning" /> },
+  { value: "retired", label: "Retired", disabled: true },
+];
+
+export default function Example() {
+  const [role, setRole] = useState<string | null>(null);
+  return (
+    <div className="flex flex-wrap items-center gap-ab-gap">
+      <ListSelect label="Role" options={ROLES} value={role} onValueChange={setRole} placeholder="Pick a role" />
+      <span role="status">{role ?? "Nothing picked"}</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/select
+
+```ts
+import type { ReactNode } from "react";
+export type SelectOption = {
+    value: string;
+    label: string;
+    disabled?: boolean; /** Extra mark before the label, such as a StatusDot. */
+    icon?: ReactNode;
+};
+export type ListSelectProps = {
+    /** Name of the control, read by screen readers. */
+    label: string;
+    options: SelectOption[];
+    value?: string | null;
+    defaultValue?: string;
+    onValueChange?: (value: string | null) => void;
+    placeholder?: string;
+    disabled?: boolean;
+    /** Name in a form. */
+    name?: string;
+    id?: string;
+    className?: string;
+};
+/** A list in the kit's look, with icons in the options. For plain text on forms, `Select` from form is lighter. */
+export declare function ListSelect({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, id, className }: ListSelectProps): import("react").JSX.Element;
+```
+
+## combobox
+
+Combobox and MultiCombobox: type to find.
+
+Install: `npx shadcn@latest add @alterbyte/combobox`
+
+### Combobox
+
+Type to find one or several options.
+
+Keyboard: Arrow up, down: Move; Enter: Pick; Escape: Close; Backspace: Remove the last chip.
+
+Example:
+
+```tsx
+import { Combobox, MultiCombobox } from "@/components/alterbyte/combobox";
+
+const HOSTS = ["db-01", "db-02", "web-01", "web-02", "cache-01", "queue-01"].map((h) => ({ value: h, label: h }));
+
+export default function Example() {
+  return (
+    <div className="flex max-w-sm flex-col items-stretch gap-ab-gap">
+      <Combobox label="Host" options={HOSTS} />
+      <MultiCombobox label="Alert these hosts" options={HOSTS} defaultValue={["db-01", "web-01"]} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/combobox
+
+```ts
+export type ComboboxOption = {
+    value: string;
+    label: string;
+};
+type Shared = {
+    /** Name of the control, read by screen readers. */
+    label: string;
+    options: ComboboxOption[];
+    placeholder?: string;
+    /** Shown when nothing matches what was typed. */
+    empty?: string;
+    disabled?: boolean;
+    id?: string;
+    className?: string;
+};
+export type ComboboxProps = Shared & {
+    value?: string | null;
+    defaultValue?: string;
+    onValueChange?: (value: string | null) => void;
+};
+/** Type to find one option in a long list. */
+export declare function Combobox({ label, options, value, defaultValue, onValueChange, placeholder, empty, disabled, id, className }: ComboboxProps): import("react").JSX.Element;
+export type MultiComboboxProps = Shared & {
+    value?: string[];
+    defaultValue?: string[];
+    onValueChange?: (value: string[]) => void;
+};
+/** Pick several options; each one becomes a chip that can be removed. */
+export declare function MultiCombobox({ label, options, value, defaultValue, onValueChange, placeholder, empty, disabled, id, className }: MultiComboboxProps): import("react").JSX.Element;
+export {};
+```
+
+## slider
+
+A number or a range.
+
+Install: `npx shadcn@latest add @alterbyte/slider`
+
+### Slider
+
+A number or a range.
+
+Keyboard: Arrow keys: One step; Home, End: Smallest or largest.
+
+Example:
+
+```tsx
+import { Slider } from "@/components/alterbyte/slider";
+
+export default function Example() {
+  return (
+    <div className="flex max-w-sm flex-col gap-ab-gap">
+      <Slider label="Warn above" defaultValue={80} unit="%" />
+      <Slider label="Working hours" min={0} max={24} defaultValue={[8, 18]} unit=" h" />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/slider
+
+```ts
+export type SliderProps = {
+    label: string;
+    /** A number, or two for a range. */
+    value?: number | number[];
+    defaultValue?: number | number[];
+    onValueChange?: (value: number | number[]) => void;
+    min?: number;
+    max?: number;
+    step?: number;
+    /** Written after the value. */
+    unit?: string;
+    disabled?: boolean;
+    className?: string;
+};
+/** A number or range picked by dragging or with the arrow keys. The value is always written. */
+export declare function Slider({ label, value, defaultValue, onValueChange, min, max, step, unit, disabled, className }: SliderProps): import("react").JSX.Element;
+```
+
+## number-field
+
+A number with minus and plus.
+
+Install: `npx shadcn@latest add @alterbyte/number-field`
+
+### Number field
+
+A number with minus and plus.
+
+Keyboard: Arrow up, down: One step.
+
+Example:
+
+```tsx
+import { NumberField } from "@/components/alterbyte/number-field";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <NumberField label="Workers" defaultValue={4} min={1} max={64} />
+      <NumberField label="Budget" defaultValue={1500000} step={100000} min={0} format={{ style: "currency", currency: "IDR", maximumFractionDigits: 0 }} locale="id-ID" />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/number-field
+
+```ts
+import { NumberField as Base } from "@base-ui/react/number-field";
+export type NumberFieldProps = Omit<Base.Root.Props, "className" | "children"> & {
+    /** Name of the control, read by screen readers. */
+    label: string;
+    className?: string;
+};
+/** A number with minus and plus buttons. Arrow keys step, `min` and `max` limit, `format` takes Intl options. */
+export declare function NumberField({ label, className, ...props }: NumberFieldProps): import("react").JSX.Element;
+```
+
+## input-otp
+
+InputOTP, one box per character.
+
+Install: `npx shadcn@latest add @alterbyte/input-otp`
+
+### One-time code
+
+A code, one box per character.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { InputOTP } from "@/components/alterbyte/input-otp";
+
+export default function Example() {
+  const [done, setDone] = useState("");
+  return (
+    <div className="flex flex-wrap items-center gap-ab-gap">
+      <InputOTP label="Sign-in code" length={6} onValueComplete={setDone} />
+      <span role="status">{done ? `Checking ${done}` : "Type the 6 digits"}</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/input-otp
+
+```ts
+import { OTPField as Base } from "@base-ui/react/otp-field";
+export type InputOTPProps = Omit<Base.Root.Props, "className" | "children"> & {
+    /** Name of the control, read by screen readers. */
+    label: string;
+    className?: string;
+};
+/** A one-time code, one box per character. Pasting fills all boxes. `onValueComplete` runs when it is full. */
+export declare function InputOTP({ label, className, length, ...props }: InputOTPProps): import("react").JSX.Element;
+```
+
+## toggle
+
+Toggle and ToggleGroup.
+
+Install: `npx shadcn@latest add @alterbyte/toggle`
+
+### Toggle and button group
+
+Buttons that stay pressed, and buttons joined into a bar.
+
+Example:
+
+```tsx
+import { Button, ButtonGroup } from "@/components/alterbyte/button";
+import { Toggle, ToggleGroup } from "@/components/alterbyte/toggle";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-ab-gap">
+      <Toggle>Auto refresh</Toggle>
+      <ToggleGroup aria-label="Period" defaultValue={["1h"]}>
+        <Toggle value="1h">1 h</Toggle>
+        <Toggle value="24h">24 h</Toggle>
+        <Toggle value="7d">7 d</Toggle>
+      </ToggleGroup>
+      <ButtonGroup aria-label="Host actions">
+        <Button>Start</Button>
+        <Button>Stop</Button>
+        <Button>Restart</Button>
+      </ButtonGroup>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/toggle
+
+```ts
+import { Toggle as Base } from "@base-ui/react/toggle";
+import { ToggleGroup as Group } from "@base-ui/react/toggle-group";
+type Plain<P> = Omit<P, "className"> & {
+    className?: string;
+};
+/** A button that stays pressed. Its name should not change when pressed. */
+export declare function Toggle({ className, ...props }: Plain<Base.Props>): import("react").JSX.Element;
+/** Toggles joined into one bar, arrow keys move between them. `multiple` lets more than one be pressed. Needs an aria-label. */
+export declare function ToggleGroup({ className, ...props }: Plain<Group.Props>): import("react").JSX.Element;
+export {};
+```
+
+## accordion
+
+Accordion and Collapsible.
+
+Install: `npx shadcn@latest add @alterbyte/accordion`
+
+### Accordion
+
+Sections that open and close.
+
+Keyboard: Enter or Space: Open or close.
+
+Example:
+
+```tsx
+import { Accordion, AccordionItem, Collapsible } from "@/components/alterbyte/accordion";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <Accordion defaultValue={["memory"]}>
+        <AccordionItem value="memory" title="Memory">Buffer cache 24 GB, shared pool 4 GB.</AccordionItem>
+        <AccordionItem value="storage" title="Storage">Data 1.2 TB of 2 TB.</AccordionItem>
+        <AccordionItem value="network" title="Network">Two listeners.</AccordionItem>
+      </Accordion>
+      <Collapsible title="Advanced">Change these only when support asks.</Collapsible>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/accordion
+
+```ts
+import type { ReactNode } from "react";
+import { Accordion as Base } from "@base-ui/react/accordion";
+type Plain<P> = Omit<P, "className"> & {
+    className?: string;
+};
+/** Sections that open and close. `multiple` lets several stay open. */
+export declare function Accordion({ className, ...props }: Plain<Base.Root.Props>): import("react").JSX.Element;
+export declare function AccordionItem({ value, title, disabled, children }: {
+    value: string;
+    title: ReactNode;
+    disabled?: boolean;
+    children: ReactNode;
+}): import("react").JSX.Element;
+/** One section that opens and closes. */
+export declare function Collapsible({ title, open, defaultOpen, onOpenChange, className, children }: {
+    title: ReactNode;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    className?: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export {};
+```
+
+## context-menu
+
+Right-click menu, using the menu parts.
+
+Install: `npx shadcn@latest add @alterbyte/context-menu`
+
+### Context menu
+
+Commands for the thing under the pointer.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { ContextMenu } from "@/components/alterbyte/context-menu";
+import { MenuItem, MenuSeparator } from "@/components/alterbyte/menu";
+
+export default function Example() {
+  const [done, setDone] = useState("Right-click the box, or focus it and press the menu key.");
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <ContextMenu trigger={<div tabIndex={0} role="group" aria-label="Host db-01" className="border border-ab-line bg-ab-surface p-4">db-01</div>}>
+        <MenuItem onClick={() => setDone("Opened")}>Open</MenuItem>
+        <MenuItem onClick={() => setDone("Restarted")}>Restart</MenuItem>
+        <MenuSeparator />
+        <MenuItem danger onClick={() => setDone("Deleted")}>Delete</MenuItem>
+      </ContextMenu>
+    <span role="status">{done}</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/context-menu
+
+```ts
+import type { ReactElement, ReactNode } from "react";
+export type ContextMenuProps = {
+    /** Area that opens the menu: right click, long press, or the menu key on a focused element in it. */
+    trigger: ReactElement;
+    /** MenuItem, MenuSeparator and the other parts from menu. */
+    children: ReactNode;
+};
+/** Commands for the thing under the pointer. Offer the same commands somewhere visible too. */
+export declare function ContextMenu({ trigger, children }: ContextMenuProps): import("react").JSX.Element;
+```
+
+## menubar
+
+A row of menus.
+
+Install: `npx shadcn@latest add @alterbyte/menubar`
+
+### Menubar
+
+A row of menus, like a desktop app.
+
+Keyboard: Arrow left, right: Move between menus; Enter or Arrow down: Open; Escape: Close.
+
+Example:
+
+```tsx
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/alterbyte/menu";
+import { Menubar } from "@/components/alterbyte/menubar";
+
+export default function Example() {
+  return (
+    <Menubar aria-label="Application">
+      <Menu>
+        <MenuTrigger>File</MenuTrigger>
+        <MenuContent><MenuItem shortcut="Ctrl N">New query</MenuItem><MenuItem>Open</MenuItem><MenuSeparator /><MenuItem>Close</MenuItem></MenuContent>
+      </Menu>
+      <Menu>
+        <MenuTrigger>Edit</MenuTrigger>
+        <MenuContent><MenuItem>Undo</MenuItem><MenuItem>Redo</MenuItem></MenuContent>
+      </Menu>
+      <Menu>
+        <MenuTrigger>View</MenuTrigger>
+        <MenuContent><MenuItem>Refresh</MenuItem></MenuContent>
+      </Menu>
+    </Menubar>
+  );
+}
+```
+
+### Types: @/components/alterbyte/menubar
+
+```ts
+import type { ComponentProps } from "react";
+import { Menubar as Base } from "@base-ui/react/menubar";
+/** A row of menus, like a desktop app: put Menu parts from menu inside. Arrow keys move between them. Needs an aria-label. */
+export declare function Menubar({ className, ...props }: Omit<ComponentProps<typeof Base>, "className"> & {
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## navigation-menu
+
+Site navigation with panels of links.
+
+Install: `npx shadcn@latest add @alterbyte/navigation-menu`
+
+### Navigation menu
+
+Site navigation with panels of links.
+
+Example:
+
+```tsx
+import { NavigationMenu, type NavItem } from "@/components/alterbyte/navigation-menu";
+
+const ITEMS: NavItem[] = [
+  { label: "Overview", href: "#/navigation-menu", current: true },
+  { label: "Databases", links: [{ label: "Production", href: "#/card", description: "12 instances" }, { label: "Testing", href: "#/alert", description: "4 instances" }] },
+  { label: "Reports", href: "#/code-block" },
+];
+
+export default function Example() {
+  return <NavigationMenu label="Main" items={ITEMS} />;
+}
+```
+
+### Types: @/components/alterbyte/navigation-menu
+
+```ts
+export type NavLink = {
+    label: string;
+    href: string;
+    description?: string;
+    current?: boolean;
+};
+/** A link, or a heading that opens a panel of links. */
+export type NavItem = NavLink | {
+    label: string;
+    links: NavLink[];
+};
+/** Site navigation with panels of links. For commands use Menu instead. */
+export declare function NavigationMenu({ label, items, className }: {
+    label: string;
+    items: NavItem[];
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## alert
+
+A message that stays on the page.
+
+Install: `npx shadcn@latest add @alterbyte/alert`
+
+### Alert
+
+A message that stays on the page.
+
+Example:
+
+```tsx
+import { Alert } from "@/components/alterbyte/alert";
+import { Button } from "@/components/alterbyte/button";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <Alert title="Maintenance on Sunday at 02:00">Writes stop for about 10 minutes.</Alert>
+      <Alert tone="ok" title="Backup finished" />
+      <Alert tone="warning" title="Disk is 85% full" actions={<Button>Add space</Button>} />
+      <Alert tone="critical" title="Replica db-02 is not reachable" actions={<Button>Details</Button>}>Last seen 4 minutes ago.</Alert>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/alert
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export type AlertProps = Omit<ComponentProps<"div">, "title"> & {
+    tone?: "info" | "ok" | "warning" | "critical";
+    title: ReactNode;
+    /** Buttons or links at the end. */
+    actions?: ReactNode;
+};
+/** A message that stays on the page. For one that appears after an action, set `role="alert"`, or use a toast. */
+export declare function Alert({ tone, title, actions, className, children, ...props }: AlertProps): import("react").JSX.Element;
+```
+
+## card
+
+A box of related content.
+
+Install: `npx shadcn@latest add @alterbyte/card`
+
+### Card
+
+A box of related content.
+
+Example:
+
+```tsx
+import { Button } from "@/components/alterbyte/button";
+import { Card } from "@/components/alterbyte/card";
+
+export default function Example() {
+  return (
+    <div className="grid gap-ab-gap sm:grid-cols-2">
+      <Card title="Backup" actions={<Button>Run</Button>} footer={<Button variant="primary">Restore</Button>}>
+        Last run 02:00 today, 41 GB.
+      </Card>
+      <Card title="Replication" description="Streaming to two standbys." footer={<Button>Details</Button>}>
+        Lag 0.4 s. The second standby is in Surabaya.
+      </Card>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/card
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export type CardProps = Omit<ComponentProps<"section">, "title"> & {
+    title?: ReactNode;
+    description?: ReactNode;
+    /** Buttons in the title bar. */
+    actions?: ReactNode;
+    /** Bar at the bottom. */
+    footer?: ReactNode;
+};
+/** A box of related content outside a PanelGrid. Cards side by side in a grid end on the same line. */
+export declare function Card({ title, description, actions, footer, className, children, ...props }: CardProps): import("react").JSX.Element;
+```
+
+## avatar
+
+Avatar and AvatarGroup.
+
+Install: `npx shadcn@latest add @alterbyte/avatar`
+
+### Avatar
+
+A person or thing, by picture or initials.
+
+Example:
+
+```tsx
+import { Avatar, AvatarGroup } from "@/components/alterbyte/avatar";
+
+export default function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <Avatar name="Siti Rahma" />
+      <AvatarGroup aria-label="On call">
+        <Avatar name="Budi Santoso" />
+        <Avatar name="Dewi Lestari" />
+        <Avatar name="Agus Wijaya" />
+      </AvatarGroup>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/avatar
+
+```ts
+import type { ComponentProps } from "react";
+export type AvatarProps = {
+    /** Person or thing shown. Also gives the initials. */
+    name: string;
+    /** Picture. The initials show until it loads, and if it fails. */
+    src?: string;
+    className?: string;
+};
+export declare function Avatar({ name, src, className }: AvatarProps): import("react").JSX.Element;
+/** Avatars overlapping in a row. */
+export declare function AvatarGroup({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+```
+
+## basics
+
+Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.
+
+Install: `npx shadcn@latest add @alterbyte/basics`
+
+### Basics
+
+Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.
+
+Example:
+
+```tsx
+import { AspectRatio, Kbd, ScrollArea, Separator, Skeleton, Spinner, Typography } from "@/components/alterbyte/basics";
+
+export default function Example() {
+  return (
+    <div className="flex max-w-md flex-col gap-ab-pad">
+      <span>Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to search.</span>
+      <Separator />
+      <div aria-busy="true" className="flex flex-col gap-ab-gap"><Skeleton /><Skeleton className="w-2/3" /></div>
+      <span><Spinner label="Loading hosts" /> Loading hosts</span>
+      <AspectRatio ratio={4} className="border border-ab-line bg-ab-subtle"><div className="grid place-items-center">4 : 1</div></AspectRatio>
+      <ScrollArea aria-label="Release notes" className="h-24 border border-ab-line p-ab-pad">
+        <Typography>
+          <h3>Release notes</h3>
+          <p>Faster startup, and <code>ANALYZE</code> runs after each load.</p>
+          <ul><li>Fixed a lock on the job table.</li><li>New wait events.</li></ul>
+        </Typography>
+      </ScrollArea>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/basics
+
+```ts
+import type { ComponentProps } from "react";
+/** A key on the keyboard. */
+export declare function Kbd({ className, ...props }: ComponentProps<"kbd">): import("react").JSX.Element;
+export declare function Separator({ orientation, className, ...props }: ComponentProps<"div"> & {
+    orientation?: "horizontal" | "vertical";
+}): import("react").JSX.Element;
+/** Grey bar where content is loading. Give it the size of what will come. Set aria-busy on the area around it. */
+export declare function Skeleton({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+/** Something is happening and the end is not known. With a known amount use Progress. */
+export declare function Spinner({ label, className, ...props }: ComponentProps<"span"> & {
+    label?: string;
+}): import("react").JSX.Element;
+/** Keeps its content at one width to height, such as 16 / 9. */
+export declare function AspectRatio({ ratio, className, style, ...props }: ComponentProps<"div"> & {
+    ratio?: number;
+}): import("react").JSX.Element;
+/** A box that scrolls, with thin scrollbars and keyboard scrolling. Give it a height and an aria-label. */
+export declare function ScrollArea({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+/** Styles running text: headings, lists, tables, links and code from plain HTML or Markdown. */
+export declare function Typography({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
+```
+
+## item-list
+
+ItemList, Item and Marker.
+
+Install: `npx shadcn@latest add @alterbyte/item-list`
+
+### Item list and marker
+
+Rows with a picture, text and actions.
+
+Example:
+
+```tsx
+import { Avatar } from "@/components/alterbyte/avatar";
+import { Button } from "@/components/alterbyte/button";
+import { Item, ItemList, Marker } from "@/components/alterbyte/item-list";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <ItemList aria-label="Team">
+        <Item media={<Avatar name="Siti Rahma" />} title="Siti Rahma" description="Database administrator" actions={<Button>Remove</Button>} />
+        <Item media={<Avatar name="Budi Santoso" />} title="Budi Santoso" description="Operator" actions={<Button>Remove</Button>} />
+        <Item title="Access rules" href="#/item-list" description="Who may do what" />
+      </ItemList>
+      <Marker variant="separator">Yesterday</Marker>
+      <Marker variant="border" icon="✓">Checks passed</Marker>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/item-list
+
+```ts
+import type { ComponentProps, ReactNode } from "react";
+export declare function ItemList({ className, ...props }: ComponentProps<"ul">): import("react").JSX.Element;
+export type ItemProps = Omit<ComponentProps<"li">, "title"> & {
+    /** Icon, avatar or picture before the text. */
+    media?: ReactNode;
+    title: ReactNode;
+    description?: ReactNode;
+    /** Buttons at the end. */
+    actions?: ReactNode;
+    /** Makes the title a link. */
+    href?: string;
+};
+/** A row of an ItemList: picture, name, one line about it, and what can be done. */
+export declare function Item({ media, title, description, actions, href, className, children, ...props }: ItemProps): import("react").JSX.Element;
+/** A short note inside a list or a conversation: a status, or a labelled dividing line. */
+export declare function Marker({ variant, icon, className, children, ...props }: ComponentProps<"div"> & {
+    variant?: "plain" | "border" | "separator";
+    icon?: ReactNode;
+}): import("react").JSX.Element;
+```
+
+## code-block
+
+Code, logs and diffs with a copy button.
+
+Install: `npx shadcn@latest add @alterbyte/code-block`
+
+### Code block
+
+Code, logs and diffs with a copy button.
+
+- Coloring is yours: pass `renderLine`.
+
+Example:
+
+```tsx
+import { CodeBlock } from "@/components/alterbyte/code-block";
+
+export default function Example() {
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <CodeBlock title="slow.sql" lineNumbers highlight={[3]} code={"select host, count(*)\nfrom sessions\nwhere state = 'active'\ngroup by host;"} />
+      <CodeBlock title="postgresql.conf" diff code={" shared_buffers = 8GB\n-max_connections = 100\n+max_connections = 200"} />
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/code-block
+
+```ts
+import { type ReactNode } from "react";
+export type CodeBlockProps = {
+    code: string;
+    /** Name in the title bar, such as a file name. Also read as the name of the block. */
+    title: string;
+    lineNumbers?: boolean;
+    /** Number of the first line. */
+    startLine?: number;
+    /** Line numbers, counted as shown, to mark. */
+    highlight?: number[];
+    /** Shows lines starting with + and - as added and removed. */
+    diff?: boolean;
+    /** Wraps long lines instead of scrolling sideways. */
+    wrap?: boolean;
+    /** Your highlighter: gets one line and returns it colored. */
+    renderLine?: (line: string) => ReactNode;
+    className?: string;
+};
+/** Code, terminal output, logs or a diff, with a copy button. */
+export declare function CodeBlock({ code, title, lineNumbers, startLine, highlight, diff, wrap, renderLine, className }: CodeBlockProps): import("react").JSX.Element;
+```
+
+## trace
+
+Steps of a job or an agent run.
+
+Install: `npx shadcn@latest add @alterbyte/trace`
+
+### Trace
+
+Steps of a job or an agent run.
+
+Example:
+
+```tsx
+import { Trace } from "@/components/alterbyte/trace";
+
+export default function Example() {
+  return (
+    <Trace label="Restore job" steps={[
+      { id: "1", title: "Stop writes", meta: "2 s" },
+      { id: "2", title: "Copy files", description: "41 GB from the backup store", meta: "6 min", detail: "1,204 files copied, none skipped.", defaultOpen: true },
+      { id: "3", title: "Replay log", status: "running", description: "segment 311 of 540" },
+      { id: "4", title: "Verify", status: "pending" },
+      { id: "5", title: "Notify", status: "error", description: "No mail server set", detail: "Add one under Settings, Alerts." },
+    ]} />
+  );
+}
+```
+
+### Types: @/components/alterbyte/trace
+
+```ts
+import { type ReactNode } from "react";
+export type TraceStep = {
+    id: string;
+    title: ReactNode;
+    description?: ReactNode;
+    status?: "done" | "running" | "error" | "pending";
+    /** At the end of the line, such as how long it took. */
+    meta?: ReactNode;
+    /** Shown when the line is opened. */
+    detail?: ReactNode;
+    /** Opened at the start. */
+    defaultOpen?: boolean;
+};
+/** Steps of a job or an agent run, in order, each with its state. */
+export declare function Trace({ label, steps, className }: {
+    label: string;
+    steps: TraceStep[];
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+## pagination
+
+Page numbers.
+
+Install: `npx shadcn@latest add @alterbyte/pagination`
+
+### Pagination
+
+Page numbers for lists and cards.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Pagination } from "@/components/alterbyte/pagination";
+
+export default function Example() {
+  const [page, setPage] = useState(1);
+  return (
+    <div className="flex flex-col gap-ab-gap">
+      <Pagination page={page} pages={24} onPageChange={setPage} />
+      <span role="status">Page {page} of 24</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/pagination
+
+```ts
+export type PaginationProps = {
+    /** Page shown, from 1. */
+    page: number;
+    /** Number of pages. */
+    pages: number;
+    onPageChange: (page: number) => void;
+    /** Pages shown on each side of the current one. */
+    siblings?: number;
+    label?: string;
+    className?: string;
+};
+/** Page numbers with previous and next. DataGrid has its own: use this for lists and cards. */
+export declare function Pagination({ page, pages, onPageChange, siblings, label, className }: PaginationProps): import("react").JSX.Element;
+```
+
+## resizable
+
+Two panes with a divider to drag.
+
+Install: `npx shadcn@latest add @alterbyte/resizable`
+
+### Resizable panes
+
+Panes with dividers to drag.
+
+- Give the area around it a height.
+
+Keyboard: Arrow keys: Move the divider; Home, End: Smallest or largest.
+
+Example:
+
+```tsx
+import { Resizable } from "@/components/alterbyte/resizable";
+
+export default function Example() {
+  return (
+    <div className="h-56">
+      <Resizable label="Width of the list" defaultSize={30}>
+        <div className="p-ab-pad">Tables</div>
+        <Resizable label="Height of the editor" direction="vertical" defaultSize={60}>
+          <div className="p-ab-pad">Query</div>
+          <div className="p-ab-pad">Result</div>
+        </Resizable>
+      </Resizable>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/resizable
+
+```ts
+import { type ReactNode } from "react";
+export type ResizableProps = {
+    /** Name of the divider, read by screen readers. */
+    label: string;
+    /** Exactly two panes. */
+    children: [ReactNode, ReactNode];
+    /** "horizontal": side by side. "vertical": one above the other. */
+    direction?: "horizontal" | "vertical";
+    /** Size of the first pane at the start, in percent. */
+    defaultSize?: number;
+    min?: number;
+    max?: number;
+    onSizeChange?: (size: number) => void;
+    className?: string;
+};
+/** Two panes with a divider to drag, or to move with the arrow keys. Nest it for more panes. */
+export declare function Resizable({ label, children, direction, defaultSize, min, max, onSizeChange, className }: ResizableProps): import("react").JSX.Element;
+```
+
+## carousel
+
+Slides to swipe through.
+
+Install: `npx shadcn@latest add @alterbyte/carousel`
+
+### Carousel
+
+Slides to swipe through.
+
+Example:
+
+```tsx
+import { Card } from "@/components/alterbyte/card";
+import { Carousel } from "@/components/alterbyte/carousel";
+
+export default function Example() {
+  return (
+    <Carousel label="Sites" className="max-w-sm">
+      {["Jakarta", "Surabaya", "Medan"].map((site) => <Card key={site} title={site}>All services normal.</Card>)}
+    </Carousel>
+  );
+}
+```
+
+### Types: @/components/alterbyte/carousel
+
+```ts
+import { type ReactNode } from "react";
+export type CarouselProps = {
+    label: string;
+    /** One element per slide. */
+    children: ReactNode;
+    className?: string;
+};
+/** Slides side by side, moved by swiping, scrolling or the buttons. It never moves on its own. */
+export declare function Carousel({ label, children, className }: CarouselProps): import("react").JSX.Element;
+```
+
+## chat
+
+Message, Bubble, MessageScroller and Attachment.
+
+Install: `npx shadcn@latest add @alterbyte/chat`
+
+### Chat
+
+Messages, a scroller that follows them, and attachments.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Avatar } from "@/components/alterbyte/avatar";
+import { Button } from "@/components/alterbyte/button";
+import { Attachment, Message, MessageScroller } from "@/components/alterbyte/chat";
+import { InputGroup } from "@/components/alterbyte/form";
+import { Marker } from "@/components/alterbyte/item-list";
+
+export default function Example() {
+  const [sent, setSent] = useState<string[]>([]);
+  return (
+    <div className="flex h-96 flex-col gap-ab-gap">
+      <MessageScroller label="Incident 42" className="border border-ab-line">
+        <Marker variant="separator">Today</Marker>
+        <Message author="Budi" time="09:12" avatar={<Avatar name="Budi Santoso" />}>db-02 stopped answering. The log is attached.</Message>
+        <Attachment name="db-02.log" size="24 KB" />
+        <Message author="You" time="09:14" own>Looking at it now.</Message>
+        {sent.map((text, i) => <Message key={i} author="You" own>{text}</Message>)}
+      </MessageScroller>
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        const field = e.currentTarget.elements.namedItem("text") as HTMLInputElement;
+        if (field.value.trim()) setSent([...sent, field.value]);
+        field.value = "";
+      }}>
+        <InputGroup name="text" aria-label="Message" placeholder="Write a message" autoComplete="off" end={<Button type="submit" variant="primary">Send</Button>} />
+      </form>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/chat
+
+```ts
+import { type ComponentProps, type ReactNode } from "react";
+export type BubbleProps = ComponentProps<"div"> & {
+    tone?: "default" | "own" | "critical";
+};
+/** The colored box around what was said. */
+export declare function Bubble({ tone, className, ...props }: BubbleProps): import("react").JSX.Element;
+export type MessageProps = Omit<ComponentProps<"article">, "title"> & {
+    author: string;
+    /** When it was sent, already written out. */
+    time?: string;
+    /** Usually an Avatar. */
+    avatar?: ReactNode;
+    /** Written by the reader: shown at the other side. */
+    own?: boolean;
+    /** Under the text, such as Copy or Retry buttons. */
+    actions?: ReactNode;
+};
+/** One message: who, when and the text in a Bubble. */
+export declare function Message({ author, time, avatar, own, actions, className, children, ...props }: MessageProps): import("react").JSX.Element;
+/** Scrolls a conversation or a log. It follows new lines while you are at the bottom, and stays put while you read back. */
+export declare function MessageScroller({ label, className, children }: {
+    label: string;
+    className?: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export type AttachmentProps = {
+    name: string;
+    /** Already written out, such as "24 KB". */
+    size?: string;
+    /** Makes the name a download link. */
+    href?: string;
+    /** 0 to 100 while it is uploading. */
+    progress?: number;
+    error?: string;
+    onRemove?: () => void;
+    className?: string;
+};
+/** A file that is attached or on its way. */
+export declare function Attachment({ name, size, href, progress, error, onRemove, className }: AttachmentProps): import("react").JSX.Element;
+```
+
+## questionnaire
+
+Questions one at a time.
+
+Install: `npx shadcn@latest add @alterbyte/questionnaire`
+
+### Questionnaire
+
+Questions one at a time, with progress.
+
+Example:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Questionnaire, type Answers, type Question } from "@/components/alterbyte/questionnaire";
+
+const QUESTIONS: Question[] = [
+  { name: "env", prompt: "Where does it run?", choices: [{ value: "prod", label: "Production" }, { value: "test", label: "Testing" }] },
+  { name: "symptom", prompt: "What do you see?", multiple: true, choices: [{ value: "slow", label: "Slow" }, { value: "errors", label: "Errors" }] },
+  { name: "note", prompt: "Anything else?", optional: true },
+];
+
+export default function Example() {
+  const [answers, setAnswers] = useState<Answers>();
+  return (
+    <div className="flex max-w-md flex-col gap-ab-gap">
+      <Questionnaire label="Report a problem" questions={QUESTIONS} onSubmit={setAnswers} />
+      <span role="status">{answers ? `Sent: ${JSON.stringify(answers)}` : ""}</span>
+    </div>
+  );
+}
+```
+
+### Types: @/components/alterbyte/questionnaire
+
+```ts
+export type Question = {
+    name: string;
+    prompt: string;
+    description?: string;
+    /** Leave out for a free text answer. */
+    choices?: {
+        value: string;
+        label: string;
+        description?: string;
+    }[];
+    /** More than one choice may be picked. */
+    multiple?: boolean;
+    /** Can be left empty with Skip. */
+    optional?: boolean;
+};
+export type Answers = Record<string, string[]>;
+export type QuestionnaireProps = {
+    label: string;
+    questions: Question[];
+    onSubmit: (answers: Answers) => void;
+    className?: string;
+};
+/** Questions one at a time, with progress, back and skip. A free text answer is an array with one string. */
+export declare function Questionnaire({ label, questions, onSubmit, className }: QuestionnaireProps): import("react").JSX.Element;
 ```
 
 ## Reference screen

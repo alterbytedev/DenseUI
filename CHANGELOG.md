@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.9.0] - 2026-12-30
+
+### Added
+
+- Dates: `Calendar`, `DatePicker`, `DateRangePicker` with shortcuts, `DateTimePicker` and `TimeInput`. The calendar uses react-day-picker.
+- Forms: `Textarea`, `Label`, `RadioGroup`, `InputGroup`, `FileInput`, `ListSelect`, `Combobox`, `MultiCombobox`, `Slider`, `NumberField`, `InputOTP`, `Toggle`, `ToggleGroup`, `ButtonGroup`.
+- Overlays and navigation: `Popover`, `Tooltip`, `HoverCard`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Pagination`.
+- Layout and data: `Accordion`, `Collapsible`, `Card`, `Resizable`, `Carousel`, `Alert`, `Avatar`, `ItemList`, `Item`, `Marker`, `CodeBlock`, `Kbd`, `Separator`, `Skeleton`, `Spinner`, `AspectRatio`, `ScrollArea`, `Typography`.
+- Chat and jobs: `Message`, `Bubble`, `MessageScroller`, `Attachment`, `Trace`, `Questionnaire`.
+
 ## [0.8.0] - 2026-12-30
 
 ### Added

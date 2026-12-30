@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Alterbyte UI avatar",
+  "description": "Avatar and AvatarGroup.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/avatar.tsx",
+      "content": "\"use client\";\nimport type { ComponentProps } from \"react\";\nimport { Avatar as Base } from \"@base-ui/react/avatar\";\nimport { cx } from \"./cx\";\n\nexport type AvatarProps = {\n  /** Person or thing shown. Also gives the initials. */\n  name: string;\n  /** Picture. The initials show until it loads, and if it fails. */\n  src?: string;\n  className?: string;\n};\n\nexport function Avatar({ name, src, className }: AvatarProps) {\n  const initials = name.split(/\\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join(\"\").toUpperCase();\n  return (\n    <Base.Root role=\"img\" aria-label={name} title={name} className={cx(\"ab-avatar\", className)}>\n      {src ? <Base.Image src={src} alt=\"\" /> : null}\n      <Base.Fallback>{initials}</Base.Fallback>\n    </Base.Root>\n  );\n}\n\n/** Avatars overlapping in a row. */\nexport function AvatarGroup({ className, ...props }: ComponentProps<\"div\">) {\n  return <div role=\"group\" className={cx(\"ab-avatars\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/avatar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

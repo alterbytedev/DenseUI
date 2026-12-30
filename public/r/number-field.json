@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "title": "Alterbyte UI number field",
+  "description": "A number with minus and plus.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/number-field.tsx",
+      "content": "\"use client\";\nimport { NumberField as Base } from \"@base-ui/react/number-field\";\nimport { cx } from \"./cx\";\n\nexport type NumberFieldProps = Omit<Base.Root.Props, \"className\" | \"children\"> & {\n  /** Name of the control, read by screen readers. */\n  label: string;\n  className?: string;\n};\n\n/** A number with minus and plus buttons. Arrow keys step, `min` and `max` limit, `format` takes Intl options. */\nexport function NumberField({ label, className, ...props }: NumberFieldProps) {\n  return (\n    <Base.Root className={cx(\"ab-number\", className)} {...props}>\n      <Base.Group className=\"ab-input-group\">\n        <Base.Decrement className=\"ab-btn\" aria-label={`Lower ${label}`}>−</Base.Decrement>\n        <Base.Input className=\"ab-input\" aria-label={label} />\n        <Base.Increment className=\"ab-btn\" aria-label={`Raise ${label}`}>+</Base.Increment>\n      </Base.Group>\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/number-field.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

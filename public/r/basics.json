@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "basics",
+  "title": "Alterbyte UI basics",
+  "description": "Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/basics.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cx } from \"./cx\";\n\n/** A key on the keyboard. */\nexport function Kbd({ className, ...props }: ComponentProps<\"kbd\">) {\n  return <kbd className={cx(\"ab-kbd\", className)} {...props} />;\n}\n\nexport function Separator({ orientation = \"horizontal\", className, ...props }: ComponentProps<\"div\"> & { orientation?: \"horizontal\" | \"vertical\" }) {\n  return <div role=\"separator\" aria-orientation={orientation} className={cx(\"ab-separator\", className)} {...props} />;\n}\n\n/** Grey bar where content is loading. Give it the size of what will come. Set aria-busy on the area around it. */\nexport function Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return <div aria-hidden=\"true\" className={cx(\"ab-skeleton\", className)} {...props} />;\n}\n\n/** Something is happening and the end is not known. With a known amount use Progress. */\nexport function Spinner({ label = \"Loading\", className, ...props }: ComponentProps<\"span\"> & { label?: string }) {\n  return <span role=\"status\" aria-label={label} className={cx(\"ab-spinner\", className)} {...props} />;\n}\n\n/** Keeps its content at one width to height, such as 16 / 9. */\nexport function AspectRatio({ ratio = 16 / 9, className, style, ...props }: ComponentProps<\"div\"> & { ratio?: number }) {\n  return <div className={cx(\"ab-ratio\", className)} style={{ aspectRatio: ratio, ...style }} {...props} />;\n}\n\n/** A box that scrolls, with thin scrollbars and keyboard scrolling. Give it a height and an aria-label. */\nexport function ScrollArea({ className, ...props }: ComponentProps<\"div\">) {\n  return <div role=\"region\" tabIndex={0} className={cx(\"ab-scroll-area\", className)} {...props} />;\n}\n\n/** Styles running text: headings, lists, tables, links and code from plain HTML or Markdown. */\nexport function Typography({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cx(\"ab-prose\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/basics.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

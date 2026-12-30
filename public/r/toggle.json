@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Alterbyte UI toggle",
+  "description": "Toggle and ToggleGroup.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/toggle.tsx",
+      "content": "\"use client\";\nimport { Toggle as Base } from \"@base-ui/react/toggle\";\nimport { ToggleGroup as Group } from \"@base-ui/react/toggle-group\";\nimport { cx } from \"./cx\";\n\ntype Plain<P> = Omit<P, \"className\"> & { className?: string };\n\n/** A button that stays pressed. Its name should not change when pressed. */\nexport function Toggle({ className, ...props }: Plain<Base.Props>) {\n  return <Base className={cx(\"ab-btn ab-toggle\", className)} {...props} />;\n}\n\n/** Toggles joined into one bar, arrow keys move between them. `multiple` lets more than one be pressed. Needs an aria-label. */\nexport function ToggleGroup({ className, ...props }: Plain<Group.Props>) {\n  return <Group className={cx(\"ab-btn-group\", className)} {...props} />;\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/toggle.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

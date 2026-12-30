@@ -1,4 +1,124 @@
 {
+ "accordion": [
+  {
+   "name": "Accordion",
+   "kind": "function",
+   "doc": "Sections that open and close. `multiple` lets several stay open.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "AccordionItem",
+   "kind": "function",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be opened."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Collapsible",
+   "kind": "function",
+   "doc": "One section that opens and closes.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "doc": "Open at the start, when you do not control `open`."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "doc": "Called when it opens or closes."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "alert": [
+  {
+   "name": "Alert",
+   "kind": "function",
+   "doc": "A message that stays on the page. For one that appears after an action, set `role=\"alert\"`, or use a toast.",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"info\" | \"ok\" | \"warning\" | \"critical\"",
+     "required": false,
+     "default": "\"info\"",
+     "doc": "How serious it is. Sets the color and shape."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Buttons or links at the end."
+    }
+   ],
+   "more": true
+  }
+ ],
  "app-shell": [
   {
    "name": "AppShell",
@@ -40,6 +160,40 @@
   {
    "name": "StatusBar",
    "kind": "function",
+   "props": [],
+   "more": true
+  }
+ ],
+ "avatar": [
+  {
+   "name": "Avatar",
+   "kind": "function",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "doc": "Person or thing shown. Also gives the initials."
+    },
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "doc": "Picture. The initials show until it loads, and if it fails."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "AvatarGroup",
+   "kind": "function",
+   "doc": "Avatars overlapping in a row.",
    "props": [],
    "more": true
   }
@@ -187,6 +341,80 @@
    "more": true
   }
  ],
+ "basics": [
+  {
+   "name": "Kbd",
+   "kind": "function",
+   "doc": "A key on the keyboard.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Separator",
+   "kind": "function",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "default": "\"horizontal\"",
+     "doc": "A line across, or down."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Skeleton",
+   "kind": "function",
+   "doc": "Grey bar where content is loading. Give it the size of what will come. Set aria-busy on the area around it.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Spinner",
+   "kind": "function",
+   "doc": "Something is happening and the end is not known. With a known amount use Progress.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "\"Loading\"",
+     "doc": "Name of the control, shown or read by screen readers."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "AspectRatio",
+   "kind": "function",
+   "doc": "Keeps its content at one width to height, such as 16 / 9.",
+   "props": [
+    {
+     "name": "ratio",
+     "type": "number",
+     "required": false,
+     "default": "16 / 9",
+     "doc": "Width divided by height."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "ScrollArea",
+   "kind": "function",
+   "doc": "A box that scrolls, with thin scrollbars and keyboard scrolling. Give it a height and an aria-label.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Typography",
+   "kind": "function",
+   "doc": "Styles running text: headings, lists, tables, links and code from plain HTML or Markdown.",
+   "props": [],
+   "more": true
+  }
+ ],
  "breadcrumb": [
   {
    "name": "Breadcrumb",
@@ -242,6 +470,84 @@
     }
    ],
    "more": true
+  },
+  {
+   "name": "ButtonGroup",
+   "kind": "function",
+   "doc": "Buttons that belong together, joined into one bar. Needs an aria-label.",
+   "props": [],
+   "more": true
+  }
+ ],
+ "calendar": [
+  {
+   "name": "Calendar",
+   "kind": "function",
+   "doc": "A month grid, built on react-day-picker, so all its props work: `mode` (\"single\", \"range\" or \"multiple\"), `selected`, `onSelect`, `disabled`, `numberOfMonths`, `captionLayout=\"dropdown\"`, `showWeekNumber`, `locale`. Weeks start on Monday. It is drawn in the browser only: \"today\" is not known when a page is built.",
+   "props": [],
+   "more": true
+  }
+ ],
+ "card": [
+  {
+   "name": "Card",
+   "kind": "function",
+   "doc": "A box of related content outside a PanelGrid. Cards side by side in a grid end on the same line.",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Heading text."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Line under the title that says more."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Buttons in the title bar."
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Bar at the bottom."
+    }
+   ],
+   "more": true
+  }
+ ],
+ "carousel": [
+  {
+   "name": "Carousel",
+   "kind": "function",
+   "doc": "Slides side by side, moved by swiping, scrolling or the buttons. It never moves on its own.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "One element per slide."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
   }
  ],
  "chart-parts": [
@@ -266,6 +572,363 @@
      "type": "string",
      "required": false,
      "doc": "Default: the next --ab-series color. Set it to keep a series on its color when others are hidden."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "chat": [
+  {
+   "name": "Bubble",
+   "kind": "function",
+   "doc": "The colored box around what was said.",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"own\" | \"critical\"",
+     "required": false,
+     "default": "\"default\"",
+     "doc": "How serious it is. Sets the color and shape."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Message",
+   "kind": "function",
+   "doc": "One message: who, when and the text in a Bubble.",
+   "props": [
+    {
+     "name": "author",
+     "type": "string",
+     "required": true,
+     "doc": "Who wrote it."
+    },
+    {
+     "name": "time",
+     "type": "string",
+     "required": false,
+     "doc": "When it was sent, already written out."
+    },
+    {
+     "name": "avatar",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Usually an Avatar."
+    },
+    {
+     "name": "own",
+     "type": "boolean",
+     "required": false,
+     "doc": "Written by the reader: shown at the other side."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Under the text, such as Copy or Retry buttons."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "MessageScroller",
+   "kind": "function",
+   "doc": "Scrolls a conversation or a log. It follows new lines while you are at the bottom, and stays put while you read back.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Attachment",
+   "kind": "function",
+   "doc": "A file that is attached or on its way.",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "doc": "File name."
+    },
+    {
+     "name": "size",
+     "type": "string",
+     "required": false,
+     "doc": "Already written out, such as \"24 KB\"."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "doc": "Makes the name a download link."
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "doc": "0 to 100 while it is uploading."
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "required": false,
+     "doc": "Why it failed. Shown instead of the size."
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "required": false,
+     "doc": "Adds a remove button and is called by it."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "code-block": [
+  {
+   "name": "CodeBlock",
+   "kind": "function",
+   "doc": "Code, terminal output, logs or a diff, with a copy button.",
+   "props": [
+    {
+     "name": "code",
+     "type": "string",
+     "required": true,
+     "doc": "The text shown and copied."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "doc": "Name in the title bar, such as a file name. Also read as the name of the block."
+    },
+    {
+     "name": "lineNumbers",
+     "type": "boolean",
+     "required": false,
+     "doc": "Numbers beside the lines."
+    },
+    {
+     "name": "startLine",
+     "type": "number",
+     "required": false,
+     "default": "1",
+     "doc": "Number of the first line."
+    },
+    {
+     "name": "highlight",
+     "type": "number[]",
+     "required": false,
+     "doc": "Line numbers, counted as shown, to mark."
+    },
+    {
+     "name": "diff",
+     "type": "boolean",
+     "required": false,
+     "doc": "Shows lines starting with + and - as added and removed."
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "doc": "Wraps long lines instead of scrolling sideways."
+    },
+    {
+     "name": "renderLine",
+     "type": "(line: string) => ReactNode",
+     "required": false,
+     "doc": "Your highlighter: gets one line and returns it colored."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "combobox": [
+  {
+   "name": "Combobox",
+   "kind": "function",
+   "doc": "Type to find one option in a long list.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "options",
+     "type": "ComboboxOption[]",
+     "required": true,
+     "doc": "What can be picked."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Type to search\"",
+     "doc": "Hint while nothing is chosen."
+    },
+    {
+     "name": "empty",
+     "type": "string",
+     "required": false,
+     "default": "\"Nothing matches\"",
+     "doc": "Shown when nothing matches what was typed."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "value",
+     "type": "string | null",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string | null) => void",
+     "required": false,
+     "doc": "Called with the new choice."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "MultiCombobox",
+   "kind": "function",
+   "doc": "Pick several options; each one becomes a chip that can be removed.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "options",
+     "type": "ComboboxOption[]",
+     "required": true,
+     "doc": "What can be picked."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Type to add\"",
+     "doc": "Hint while nothing is chosen."
+    },
+    {
+     "name": "empty",
+     "type": "string",
+     "required": false,
+     "default": "\"Nothing matches\"",
+     "doc": "Shown when nothing matches what was typed."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string[]) => void",
+     "required": false,
+     "doc": "Called with the new choice."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "ComboboxOption",
+   "kind": "type",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
     }
    ],
    "more": false
@@ -377,6 +1040,28 @@
      "type": "Command[]",
      "required": true,
      "doc": "Commands in the group."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "context-menu": [
+  {
+   "name": "ContextMenu",
+   "kind": "function",
+   "doc": "Commands for the thing under the pointer. Offer the same commands somewhere visible too.",
+   "props": [
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": true,
+     "doc": "Area that opens the menu: right click, long press, or the menu key on a focused element in it."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "MenuItem, MenuSeparator and the other parts from menu."
     }
    ],
    "more": false
@@ -766,6 +1451,322 @@
    "more": false
   }
  ],
+ "date-picker": [
+  {
+   "name": "DatePicker",
+   "kind": "function",
+   "doc": "One day.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "doc": "Shown while nothing is chosen."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "doc": "Language and order of the date shown, such as \"id-ID\"."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "disabledDays",
+     "type": "CalendarProps[\"disabled\"]",
+     "required": false,
+     "doc": "Days that cannot be picked: the same values as Calendar's `disabled`."
+    },
+    {
+     "name": "startMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "First and last month offered in the month and year lists."
+    },
+    {
+     "name": "endMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "Last month offered in the month and year lists."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "ComponentProps<\"button\">[\"aria-invalid\"]",
+     "required": false,
+     "doc": "Marks the value as wrong."
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "doc": "Id of a hint or error."
+    },
+    {
+     "name": "value",
+     "type": "Date",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: Date | undefined) => void",
+     "required": false,
+     "doc": "Called with the day, or undefined when it is cleared."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "DateRangePicker",
+   "kind": "function",
+   "doc": "A first and last day, both counted. The first click starts, the second ends.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "doc": "Shown while nothing is chosen."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "doc": "Language and order of the date shown, such as \"id-ID\"."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "disabledDays",
+     "type": "CalendarProps[\"disabled\"]",
+     "required": false,
+     "doc": "Days that cannot be picked: the same values as Calendar's `disabled`."
+    },
+    {
+     "name": "startMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "First and last month offered in the month and year lists."
+    },
+    {
+     "name": "endMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "Last month offered in the month and year lists."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "ComponentProps<\"button\">[\"aria-invalid\"]",
+     "required": false,
+     "doc": "Marks the value as wrong."
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "doc": "Id of a hint or error."
+    },
+    {
+     "name": "value",
+     "type": "DateRange",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "DateRange",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: DateRange | undefined) => void",
+     "required": false,
+     "doc": "Called with the range, or undefined when it is cleared."
+    },
+    {
+     "name": "presets",
+     "type": "DatePreset[]",
+     "required": false,
+     "doc": "Shortcuts beside the calendar. An empty list hides them."
+    },
+    {
+     "name": "numberOfMonths",
+     "type": "number",
+     "required": false,
+     "doc": "Months side by side."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "TimeInput",
+   "kind": "function",
+   "doc": "Hours and minutes, with the browser's own time field. The value is \"HH:mm\".",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "DateTimePicker",
+   "kind": "function",
+   "doc": "A day and a time of day in one Date, in the browser's time zone.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "doc": "Shown while nothing is chosen."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "doc": "Language and order of the date shown, such as \"id-ID\"."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "disabledDays",
+     "type": "CalendarProps[\"disabled\"]",
+     "required": false,
+     "doc": "Days that cannot be picked: the same values as Calendar's `disabled`."
+    },
+    {
+     "name": "startMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "First and last month offered in the month and year lists."
+    },
+    {
+     "name": "endMonth",
+     "type": "Date",
+     "required": false,
+     "doc": "Last month offered in the month and year lists."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "ComponentProps<\"button\">[\"aria-invalid\"]",
+     "required": false,
+     "doc": "Marks the value as wrong."
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "doc": "Id of a hint or error."
+    },
+    {
+     "name": "value",
+     "type": "Date",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: Date | undefined) => void",
+     "required": false,
+     "doc": "Called with the day, or undefined when it is cleared."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "DatePreset",
+   "kind": "type",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "range",
+     "type": "() => DateRange",
+     "required": true,
+     "doc": "Returns the range when the shortcut is pressed."
+    }
+   ],
+   "more": false
+  }
+ ],
  "density": [
   {
    "name": "DensityProvider",
@@ -1015,16 +2016,16 @@
    "doc": "Panel from the side, for details of one item. Closes with Escape, a click outside or a swipe.",
    "props": [
     {
-     "name": "title",
-     "type": "string",
-     "required": true,
-     "doc": "Heading text."
-    },
-    {
      "name": "className",
      "type": "string",
      "required": false,
      "doc": "Extra CSS classes."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "children",
@@ -1182,6 +2183,191 @@
     }
    ],
    "more": false
+  },
+  {
+   "name": "Textarea",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Label",
+   "kind": "function",
+   "doc": "A label on its own. Field already brings one.",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "RadioGroup",
+   "kind": "function",
+   "doc": "One choice out of a few, all visible. Arrow keys move between them.",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Question the choices answer."
+    },
+    {
+     "name": "options",
+     "type": "{ value: string; label: ReactNode; disabled?: boolean }[]",
+     "required": true,
+     "doc": "The choices."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "doc": "Chosen value. Set it to control that yourself."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "doc": "Called with the chosen value."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "doc": "Name in a form. Default: a unique one."
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "doc": "Choices side by side."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "InputGroup",
+   "kind": "function",
+   "doc": "An input with text or buttons joined to it.",
+   "props": [
+    {
+     "name": "start",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Text or control joined to the start, such as https://"
+    },
+    {
+     "name": "end",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Text or control joined to the end, such as a unit or a Button."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "FileInput",
+   "kind": "function",
+   "doc": "The browser's own file picker, in the kit's look.",
+   "props": [],
+   "more": true
+  }
+ ],
+ "input-otp": [
+  {
+   "name": "InputOTP",
+   "kind": "function",
+   "doc": "A one-time code, one box per character. Pasting fills all boxes. `onValueComplete` runs when it is full.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  }
+ ],
+ "item-list": [
+  {
+   "name": "ItemList",
+   "kind": "function",
+   "props": [],
+   "more": true
+  },
+  {
+   "name": "Item",
+   "kind": "function",
+   "doc": "A row of an ItemList: picture, name, one line about it, and what can be done.",
+   "props": [
+    {
+     "name": "media",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Icon, avatar or picture before the text."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Line under the title that says more."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Buttons at the end."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "doc": "Makes the title a link."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "Marker",
+   "kind": "function",
+   "doc": "A short note inside a list or a conversation: a status, or a labelled dividing line.",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"plain\" | \"border\" | \"separator\"",
+     "required": false,
+     "default": "\"plain\"",
+     "doc": "Look of the button."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Small mark before the text."
+    }
+   ],
+   "more": true
   }
  ],
  "login-screen": [
@@ -1424,6 +2610,22 @@
    "more": true
   }
  ],
+ "menubar": [
+  {
+   "name": "Menubar",
+   "kind": "function",
+   "doc": "A row of menus, like a desktop app: put Menu parts from menu inside. Arrow keys move between them. Needs an aria-label.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  }
+ ],
  "meter": [
   {
    "name": "Meter",
@@ -1505,6 +2707,87 @@
    "more": false
   }
  ],
+ "navigation-menu": [
+  {
+   "name": "NavigationMenu",
+   "kind": "function",
+   "doc": "Site navigation with panels of links. For commands use Menu instead.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "items",
+     "type": "NavItem[]",
+     "required": true,
+     "doc": "Links and groups of links, left to right."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "NavLink",
+   "kind": "type",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": true,
+     "doc": "Address of the link."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "doc": "Line under the title that says more."
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "doc": "This is the page on screen."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "number-field": [
+  {
+   "name": "NumberField",
+   "kind": "function",
+   "doc": "A number with minus and plus buttons. Arrow keys step, `min` and `max` limit, `format` takes Intl options.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  }
+ ],
  "object-header": [
   {
    "name": "ObjectHeader",
@@ -1553,6 +2836,54 @@
    "more": false
   }
  ],
+ "pagination": [
+  {
+   "name": "Pagination",
+   "kind": "function",
+   "doc": "Page numbers with previous and next. DataGrid has its own: use this for lists and cards.",
+   "props": [
+    {
+     "name": "page",
+     "type": "number",
+     "required": true,
+     "doc": "Page shown, from 1."
+    },
+    {
+     "name": "pages",
+     "type": "number",
+     "required": true,
+     "doc": "Number of pages."
+    },
+    {
+     "name": "onPageChange",
+     "type": "(page: number) => void",
+     "required": true,
+     "doc": "Called with the page asked for."
+    },
+    {
+     "name": "siblings",
+     "type": "number",
+     "required": false,
+     "default": "1",
+     "doc": "Pages shown on each side of the current one."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "\"Pagination\"",
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  }
+ ],
  "panel": [
   {
    "name": "PanelGrid",
@@ -1594,6 +2925,132 @@
    "more": true
   }
  ],
+ "popover": [
+  {
+   "name": "Popover",
+   "kind": "function",
+   "doc": "A small panel beside its trigger, for a short form or details.",
+   "props": [
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": true,
+     "doc": "Element that opens it, usually a Button."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "doc": "Heading inside, also read as its name."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "doc": "Open at the start, when you do not control `open`."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "doc": "Called when it opens or closes."
+    },
+    {
+     "name": "side",
+     "type": "Side",
+     "required": false,
+     "default": "\"bottom\"",
+     "doc": "Side of the trigger it opens on."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "required": false,
+     "default": "\"start\"",
+     "doc": "Edge of the trigger it lines up with."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Tooltip",
+   "kind": "function",
+   "doc": "Short hint on hover and keyboard focus. Never the only place for something important: touch screens do not show it.",
+   "props": [
+    {
+     "name": "text",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Shown instead of the percentage."
+    },
+    {
+     "name": "side",
+     "type": "Side",
+     "required": false,
+     "default": "\"top\"",
+     "doc": "Side it appears on."
+    },
+    {
+     "name": "children",
+     "type": "ReactElement",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "HoverCard",
+   "kind": "function",
+   "doc": "A preview of where a link goes, on hover and keyboard focus.",
+   "props": [
+    {
+     "name": "trigger",
+     "type": "ReactElement",
+     "required": true,
+     "doc": "Element that opens it."
+    },
+    {
+     "name": "side",
+     "type": "Side",
+     "required": false,
+     "default": "\"bottom\"",
+     "doc": "Side it appears on."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "PopoverClose",
+   "kind": "part",
+   "props": [],
+   "more": true
+  }
+ ],
  "progress": [
   {
    "name": "Progress",
@@ -1630,6 +3087,253 @@
      "type": "string",
      "required": false,
      "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "questionnaire": [
+  {
+   "name": "Questionnaire",
+   "kind": "function",
+   "doc": "Questions one at a time, with progress, back and skip. A free text answer is an array with one string.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "questions",
+     "type": "Question[]",
+     "required": true,
+     "doc": "Questions in the order asked."
+    },
+    {
+     "name": "onSubmit",
+     "type": "(answers: Answers) => void",
+     "required": true,
+     "doc": "Called with all answers after the last question."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Question",
+   "kind": "type",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "doc": "Key of the answer."
+    },
+    {
+     "name": "prompt",
+     "type": "string",
+     "required": true,
+     "doc": "The question itself."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "doc": "Line under the title that says more."
+    },
+    {
+     "name": "choices",
+     "type": "{ value: string; label: string; description?: string }[]",
+     "required": false,
+     "doc": "Leave out for a free text answer."
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "required": false,
+     "doc": "More than one choice may be picked."
+    },
+    {
+     "name": "optional",
+     "type": "boolean",
+     "required": false,
+     "doc": "Can be left empty with Skip."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "Answers",
+   "kind": "type",
+   "props": [],
+   "more": false
+  }
+ ],
+ "resizable": [
+  {
+   "name": "Resizable",
+   "kind": "function",
+   "doc": "Two panes with a divider to drag, or to move with the arrow keys. Nest it for more panes.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the divider, read by screen readers."
+    },
+    {
+     "name": "children",
+     "type": "[ReactNode, ReactNode]",
+     "required": true,
+     "doc": "Exactly two panes."
+    },
+    {
+     "name": "direction",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "default": "\"horizontal\"",
+     "doc": "\"horizontal\": side by side. \"vertical\": one above the other."
+    },
+    {
+     "name": "defaultSize",
+     "type": "number",
+     "required": false,
+     "default": "50",
+     "doc": "Size of the first pane at the start, in percent."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "default": "10",
+     "doc": "Smallest size of the first pane, in percent."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "default": "90",
+     "doc": "Value that counts as full."
+    },
+    {
+     "name": "onSizeChange",
+     "type": "(size: number) => void",
+     "required": false,
+     "doc": "Called with the new size in percent."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "select": [
+  {
+   "name": "ListSelect",
+   "kind": "function",
+   "doc": "A list in the kit's look, with icons in the options. For plain text on forms, `Select` from form is lighter.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, read by screen readers."
+    },
+    {
+     "name": "options",
+     "type": "SelectOption[]",
+     "required": true,
+     "doc": "What can be picked."
+    },
+    {
+     "name": "value",
+     "type": "string | null",
+     "required": false,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "doc": "Chosen at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string | null) => void",
+     "required": false,
+     "doc": "Called with the new choice."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "default": "\"Pick one\"",
+     "doc": "Hint while nothing is chosen."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "doc": "Name in a form."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "doc": "Unique key."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "SelectOption",
+   "kind": "type",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "doc": "The number or text shown."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be picked."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Mark before the label."
     }
    ],
    "more": false
@@ -1782,6 +3486,80 @@
      "required": false,
      "default": "0",
      "doc": "Decimals shown in values."
+    }
+   ],
+   "more": false
+  }
+ ],
+ "slider": [
+  {
+   "name": "Slider",
+   "kind": "function",
+   "doc": "A number or range picked by dragging or with the arrow keys. The value is always written.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "value",
+     "type": "number | number[]",
+     "required": false,
+     "doc": "A number, or two for a range."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number | number[]",
+     "required": false,
+     "doc": "Value at the start, when you do not control `value`."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number | number[]) => void",
+     "required": false,
+     "doc": "Called while it moves."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "default": "0",
+     "doc": "Smallest value."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "default": "100",
+     "doc": "Value that counts as full."
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "default": "1",
+     "doc": "Size of one move."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "required": false,
+     "default": "\"\"",
+     "doc": "Written after the value."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "doc": "Cannot be used."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -2328,6 +4106,36 @@
    "more": false
   }
  ],
+ "toggle": [
+  {
+   "name": "Toggle",
+   "kind": "function",
+   "doc": "A button that stays pressed. Its name should not change when pressed.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  },
+  {
+   "name": "ToggleGroup",
+   "kind": "function",
+   "doc": "Toggles joined into one bar, arrow keys move between them. `multiple` lets more than one be pressed. Needs an aria-label.",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": true
+  }
+ ],
  "toolbar": [
   {
    "name": "Toolbar",
@@ -2400,6 +4208,83 @@
     }
    ],
    "more": true
+  }
+ ],
+ "trace": [
+  {
+   "name": "Trace",
+   "kind": "function",
+   "doc": "Steps of a job or an agent run, in order, each with its state.",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
+    },
+    {
+     "name": "steps",
+     "type": "TraceStep[]",
+     "required": true,
+     "doc": "Steps in order."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "TraceStep",
+   "kind": "type",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "doc": "Unique key."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Line under the title that says more."
+    },
+    {
+     "name": "status",
+     "type": "\"done\" | \"running\" | \"error\" | \"pending\"",
+     "required": false,
+     "doc": "State of the step. Default: done."
+    },
+    {
+     "name": "meta",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "At the end of the line, such as how long it took."
+    },
+    {
+     "name": "detail",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Shown when the line is opened."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "doc": "Opened at the start."
+    }
+   ],
+   "more": false
   }
  ],
  "tree": [

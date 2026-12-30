@@ -179,7 +179,7 @@ function UseWithAi() {
       <p>Then tell the agent to read <code>alterbyte-ui.txt</code>. Download it again after an update.</p>
       <h2>The files</h2>
       <Cards items={[
-        { href: "llms-full.txt", title: "llms-full.txt", text: "Everything, about 100 KB. Give this one to agents that write code." },
+        { href: "llms-full.txt", title: "llms-full.txt", text: "Everything, about 150 KB. Give this one to agents that write code." },
         { href: "llms.txt", title: "llms.txt", text: "Rules, install steps and the list of parts." },
       ]} />
       <h2>What to check</h2>

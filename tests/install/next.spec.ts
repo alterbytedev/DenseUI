@@ -89,3 +89,17 @@ test("a server grid keeps its query in the address", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   expect(problems).toEqual([]);
 });
+
+test("dates and lists work in a fresh Next.js app", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (e) => problems.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+  await page.goto("/more");
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("button", { name: /^Period/ }).click();
+  await page.getByRole("button", { name: "Last 7 days" }).click();
+  await expect(page.getByRole("button", { name: /^Period: .+ – .+/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Start/ }).click();
+  await expect(page.locator(".ab-picker-popup .rdp-day_button").first()).toHaveCSS("width", "24px");
+  expect(problems).toEqual([]);
+});

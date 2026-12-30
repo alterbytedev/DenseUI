@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "title": "Alterbyte UI navigation menu",
+  "description": "Site navigation with panels of links.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/navigation-menu.tsx",
+      "content": "\"use client\";\nimport { NavigationMenu as Base } from \"@base-ui/react/navigation-menu\";\nimport { cx } from \"./cx\";\nimport { usePlace } from \"./density\";\n\nexport type NavLink = { label: string; href: string; description?: string; current?: boolean };\n/** A link, or a heading that opens a panel of links. */\nexport type NavItem = NavLink | { label: string; links: NavLink[] };\n\nconst Link = ({ link }: { link: NavLink }) => (\n  <Base.Link href={link.href} active={link.current} className=\"ab-nav-link\">\n    {link.label}{link.description ? <small>{link.description}</small> : null}\n  </Base.Link>\n);\n\n/** Site navigation with panels of links. For commands use Menu instead. */\nexport function NavigationMenu({ label, items, className }: { label: string; items: NavItem[]; className?: string }) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Base.Root aria-label={label} className={cx(\"ab-nav\", className)}>\n        <Base.List className=\"ab-nav-list\">\n          {items.map((item) => (\n            <Base.Item key={item.label}>\n              {\"links\" in item ? (\n                <>\n                  <Base.Trigger className=\"ab-nav-link\">{item.label}<Base.Icon aria-hidden=\"true\">▾</Base.Icon></Base.Trigger>\n                  <Base.Content className=\"ab-nav-panel\">{item.links.map((l) => <Link key={l.href} link={l} />)}</Base.Content>\n                </>\n              ) : <Link link={item} />}\n            </Base.Item>\n          ))}\n        </Base.List>\n        <Base.Portal>\n          <Base.Positioner sideOffset={2} align=\"start\" className=\"ab-positioner\">\n            <Base.Popup ref={adopt} className=\"ab-popup\"><Base.Viewport /></Base.Popup>\n          </Base.Positioner>\n        </Base.Portal>\n      </Base.Root>\n    </>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/navigation-menu.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

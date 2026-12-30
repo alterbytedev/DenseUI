@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Alterbyte UI card",
+  "description": "A box of related content.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/card.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\nexport type CardProps = Omit<ComponentProps<\"section\">, \"title\"> & {\n  title?: ReactNode;\n  description?: ReactNode;\n  /** Buttons in the title bar. */\n  actions?: ReactNode;\n  /** Bar at the bottom. */\n  footer?: ReactNode;\n};\n\n/** A box of related content outside a PanelGrid. Cards side by side in a grid end on the same line. */\nexport function Card({ title, description, actions, footer, className, children, ...props }: CardProps) {\n  return (\n    <section className={cx(\"ab-frame ab-card\", className)} {...props}>\n      {title || actions ? <div className=\"ab-frame-head\">{title ? <h2>{title}</h2> : null}{actions ? <div className=\"ab-frame-actions\">{actions}</div> : null}</div> : null}\n      <div className=\"ab-card-body\">{description ? <p className=\"ab-hint\">{description}</p> : null}{children}</div>\n      {footer ? <div className=\"ab-overlay-foot\">{footer}</div> : null}\n    </section>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/card.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

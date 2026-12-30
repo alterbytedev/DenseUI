@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Alterbyte UI context menu",
+  "description": "Right-click menu, using the menu parts.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/menu"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/context-menu.tsx",
+      "content": "\"use client\";\nimport type { ReactElement, ReactNode } from \"react\";\nimport { ContextMenu as Base } from \"@base-ui/react/context-menu\";\nimport { usePlace } from \"./density\";\n\nexport type ContextMenuProps = {\n  /** Area that opens the menu: right click, long press, or the menu key on a focused element in it. */\n  trigger: ReactElement;\n  /** MenuItem, MenuSeparator and the other parts from menu. */\n  children: ReactNode;\n};\n\n/** Commands for the thing under the pointer. Offer the same commands somewhere visible too. */\nexport function ContextMenu({ trigger, children }: ContextMenuProps) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Base.Root>\n        <Base.Trigger render={trigger} />\n        <Base.Portal>\n          <Base.Positioner className=\"ab-positioner\">\n            <Base.Popup ref={adopt} className=\"ab-popup\">{children}</Base.Popup>\n          </Base.Positioner>\n        </Base.Portal>\n      </Base.Root>\n    </>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/context-menu.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

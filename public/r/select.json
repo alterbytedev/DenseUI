@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "title": "Alterbyte UI list select",
+  "description": "ListSelect: a select with a styled list and icons.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/select.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Select as Base } from \"@base-ui/react/select\";\nimport { cx } from \"./cx\";\nimport { usePlace } from \"./density\";\n\nexport type SelectOption = { value: string; label: string; disabled?: boolean; /** Extra mark before the label, such as a StatusDot. */ icon?: ReactNode };\n\nexport type ListSelectProps = {\n  /** Name of the control, read by screen readers. */\n  label: string;\n  options: SelectOption[];\n  value?: string | null;\n  defaultValue?: string;\n  onValueChange?: (value: string | null) => void;\n  placeholder?: string;\n  disabled?: boolean;\n  /** Name in a form. */\n  name?: string;\n  id?: string;\n  className?: string;\n};\n\n/** A list in the kit's look, with icons in the options. For plain text on forms, `Select` from form is lighter. */\nexport function ListSelect({ label, options, value, defaultValue, onValueChange, placeholder = \"Pick one\", disabled, name, id, className }: ListSelectProps) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Base.Root items={options} value={value} defaultValue={defaultValue} onValueChange={(next) => onValueChange?.(next as string | null)} disabled={disabled} name={name} modal={false}>\n        <Base.Trigger id={id} aria-label={label} className={cx(\"ab-btn ab-picker\", className)}>\n          <Base.Value placeholder={placeholder} />\n          <Base.Icon aria-hidden=\"true\">▾</Base.Icon>\n        </Base.Trigger>\n        <Base.Portal>\n          <Base.Positioner sideOffset={2} alignItemWithTrigger={false} className=\"ab-positioner\">\n            <Base.Popup ref={adopt} className=\"ab-popup ab-listbox\">\n              <Base.List>\n                {options.map((o) => (\n                  <Base.Item key={o.value} value={o.value} disabled={o.disabled} className=\"ab-menu-item\">\n                    <span className=\"ab-menu-check\"><Base.ItemIndicator>✓</Base.ItemIndicator></span>{o.icon}<Base.ItemText>{o.label}</Base.ItemText>\n                  </Base.Item>\n                ))}\n              </Base.List>\n            </Base.Popup>\n          </Base.Positioner>\n        </Base.Portal>\n      </Base.Root>\n    </>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/select.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

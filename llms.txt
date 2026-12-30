@@ -1,4 +1,4 @@
-# Alterbyte UI 0.8.0
+# Alterbyte UI 0.9.0
 
 > Very dense React 19 components for ops consoles and admin apps. MIT. Installed with the shadcn CLI.
 
@@ -69,3 +69,31 @@ Theme: `data-theme="light"` (default), `"dark"` or `"system"`.
 - Switch (`@alterbyte/switch`): On or off.
 - Sign-in screen (`@alterbyte/login-screen`): A sign-in form that fills the window. It checks that both fields are filled: authentication is yours.
 - Settings (`@alterbyte/settings`): Sections on the left, rows of settings on the right, a save bar at the bottom. Saving is yours.
+- Textarea (`@alterbyte/foundation`): Several lines of text.
+- Radio group (`@alterbyte/foundation`): One choice out of a few.
+- Input group and file (`@alterbyte/foundation`): An input with text or buttons joined to it, a label and a file field.
+- Date picker (`@alterbyte/date-picker`): A day, a range with shortcuts, a day with time, or a time.
+- Calendar (`@alterbyte/calendar`): A month grid for one day, a range or several days.
+- List select (`@alterbyte/select`): A select with a styled list and icons.
+- Combobox (`@alterbyte/combobox`): Type to find one or several options.
+- Slider (`@alterbyte/slider`): A number or a range.
+- Number field (`@alterbyte/number-field`): A number with minus and plus.
+- One-time code (`@alterbyte/input-otp`): A code, one box per character.
+- Toggle and button group (`@alterbyte/toggle`): Buttons that stay pressed, and buttons joined into a bar.
+- Popover and tooltip (`@alterbyte/popover`): Small panels beside their trigger: Popover, Tooltip and HoverCard.
+- Context menu (`@alterbyte/context-menu`): Commands for the thing under the pointer.
+- Menubar (`@alterbyte/menubar`): A row of menus, like a desktop app.
+- Navigation menu (`@alterbyte/navigation-menu`): Site navigation with panels of links.
+- Pagination (`@alterbyte/pagination`): Page numbers for lists and cards.
+- Accordion (`@alterbyte/accordion`): Sections that open and close.
+- Card (`@alterbyte/card`): A box of related content.
+- Resizable panes (`@alterbyte/resizable`): Panes with dividers to drag.
+- Carousel (`@alterbyte/carousel`): Slides to swipe through.
+- Basics (`@alterbyte/basics`): Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.
+- Alert (`@alterbyte/alert`): A message that stays on the page.
+- Avatar (`@alterbyte/avatar`): A person or thing, by picture or initials.
+- Item list and marker (`@alterbyte/item-list`): Rows with a picture, text and actions.
+- Code block (`@alterbyte/code-block`): Code, logs and diffs with a copy button.
+- Trace (`@alterbyte/trace`): Steps of a job or an agent run.
+- Chat (`@alterbyte/chat`): Messages, a scroller that follows them, and attachments.
+- Questionnaire (`@alterbyte/questionnaire`): Questions one at a time, with progress.

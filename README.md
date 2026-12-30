@@ -2,7 +2,7 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Version 0.5.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
+Version 0.9.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
 
 - Docs and live demo: `npm run build:docs`, then `npx vite preview docs` (or put `docs/dist/` on any web server)
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
@@ -74,7 +74,7 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 
 | Install | Gives you |
 | --- | --- |
-| `foundation` | Button, Input, Select, Checkbox, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar |
+| `foundation` | Button, ButtonGroup, Input, Textarea, Select, Checkbox, RadioGroup, Label, InputGroup, FileInput, Field, Badge, DensityProvider, DensitySwitch, AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar |
 | `data-grid` | DataGrid: sort, filter, select (Shift for a range), pages, show and hide columns |
 | `data-table` | DataTable: read-only, with the densest rows |
 | `tree` | Tree: levels, filter, full keyboard support |
@@ -99,6 +99,15 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `login-screen` | LoginScreen: the screen only, authentication is yours |
 | `settings` | SettingsLayout, SettingsGroup, SettingRow |
 | `desktop-only` | DesktopOnly: a message on screens too narrow for a dense page |
+| `popover` | Popover, Tooltip, HoverCard |
+| `calendar`, `date-picker` | Calendar, DatePicker, DateRangePicker with shortcuts, DateTimePicker, TimeInput |
+| `select`, `combobox` | ListSelect, Combobox, MultiCombobox |
+| `slider`, `number-field`, `input-otp`, `toggle` | Slider, NumberField, InputOTP, Toggle, ToggleGroup |
+| `context-menu`, `menubar`, `navigation-menu`, `pagination` | ContextMenu, Menubar, NavigationMenu, Pagination |
+| `accordion`, `card`, `resizable`, `carousel` | Accordion, Collapsible, Card, Resizable, Carousel |
+| `alert`, `avatar`, `item-list`, `code-block` | Alert, Avatar, AvatarGroup, ItemList, Item, Marker, CodeBlock |
+| `basics` | Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea, Typography |
+| `chat`, `trace`, `questionnaire` | Message, Bubble, MessageScroller, Attachment, Trace, Questionnaire |
 
 On phones (up to 640 px) the sidebar goes on top and panels go under each other. Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
 

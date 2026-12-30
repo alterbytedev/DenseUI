@@ -2,7 +2,7 @@
 export type Page = {
   id: string;
   title: string;
-  group: "Foundation" | "Layout" | "Data" | "Navigation" | "Charts" | "Overlays" | "Forms and screens";
+  group: "Foundation" | "Layout" | "Data" | "Navigation" | "Charts" | "Overlays" | "Forms and screens" | "Chat and jobs";
   /** Registry item that installs it. */
   item: string;
   /** Sections of api.json to show. Default: the page id. */
@@ -52,4 +52,32 @@ export const PAGES: Page[] = [
   { id: "switch", tryIt: "Click to turn it on and off.", title: "Switch", group: "Forms and screens", item: "switch", summary: "On or off.", keys: [["Space or Enter", "Toggle"]] },
   { id: "login-screen", title: "Sign-in screen", group: "Forms and screens", item: "login-screen", demo: "#login", summary: "A sign-in form that fills the window. It checks that both fields are filled: authentication is yours." },
   { id: "settings", title: "Settings", group: "Forms and screens", item: "settings", demo: "#settings", summary: "Sections on the left, rows of settings on the right, a save bar at the bottom. Saving is yours." },
+  { id: "textarea", title: "Textarea", group: "Forms and screens", item: "foundation", summary: "Several lines of text.", tryIt: "Type and drag the corner.", api: ["form"] },
+  { id: "radio-group", title: "Radio group", group: "Forms and screens", item: "foundation", summary: "One choice out of a few.", tryIt: "Move with the arrow keys.", api: ["form"], keys: [["Arrow keys", "Choose"]] },
+  { id: "input-group", title: "Input group and file", group: "Forms and screens", item: "foundation", summary: "An input with text or buttons joined to it, a label and a file field.", tryIt: "Four fields.", api: ["form"] },
+  { id: "date-picker", title: "Date picker", group: "Forms and screens", item: "date-picker", summary: "A day, a range with shortcuts, a day with time, or a time.", tryIt: "Pick a period with a shortcut or two clicks.", api: ["date-picker"], keys: [["Enter or Space", "Open, and pick a day"], ["Arrow keys", "Move between days"], ["Page up, Page down", "Previous or next month"], ["Escape", "Close"]], notes: ["Dates are `Date` objects in the browser's time zone. A range counts both ends.", "Pass `locale=\"id-ID\"` for Indonesian dates on the buttons. The calendar itself takes a react-day-picker locale."] },
+  { id: "calendar", title: "Calendar", group: "Forms and screens", item: "calendar", summary: "A month grid for one day, a range or several days.", tryIt: "Pick a day, or a range.", keys: [["Arrow keys", "Move between days"], ["Page up, Page down", "Previous or next month"], ["Enter or Space", "Pick"]], notes: ["All react-day-picker props work."] },
+  { id: "select", title: "List select", group: "Forms and screens", item: "select", summary: "A select with a styled list and icons.", tryIt: "Open it and pick.", keys: [["Enter or Space", "Open and pick"], ["Arrow up, down", "Move"], ["Escape", "Close"]], notes: ["For plain text on a form, `Select` under Form fields is lighter."] },
+  { id: "combobox", title: "Combobox", group: "Forms and screens", item: "combobox", summary: "Type to find one or several options.", tryIt: "Type db.", keys: [["Arrow up, down", "Move"], ["Enter", "Pick"], ["Escape", "Close"], ["Backspace", "Remove the last chip"]] },
+  { id: "slider", title: "Slider", group: "Forms and screens", item: "slider", summary: "A number or a range.", tryIt: "Drag, or use the arrow keys.", keys: [["Arrow keys", "One step"], ["Home, End", "Smallest or largest"]] },
+  { id: "number-field", title: "Number field", group: "Forms and screens", item: "number-field", summary: "A number with minus and plus.", tryIt: "Press the buttons or the arrow keys.", keys: [["Arrow up, down", "One step"]] },
+  { id: "input-otp", title: "One-time code", group: "Forms and screens", item: "input-otp", summary: "A code, one box per character.", tryIt: "Type or paste 6 digits." },
+  { id: "toggle", title: "Toggle and button group", group: "Forms and screens", item: "toggle", summary: "Buttons that stay pressed, and buttons joined into a bar.", tryIt: "Press them.", api: ["toggle"] },
+  { id: "popover", title: "Popover and tooltip", group: "Overlays", item: "popover", summary: "Small panels beside their trigger: Popover, Tooltip and HoverCard.", tryIt: "Press, hover or focus.", keys: [["Escape", "Close"]] },
+  { id: "context-menu", title: "Context menu", group: "Overlays", item: "context-menu", summary: "Commands for the thing under the pointer.", tryIt: "Right-click the box." },
+  { id: "menubar", title: "Menubar", group: "Navigation", item: "menubar", summary: "A row of menus, like a desktop app.", tryIt: "Open File, then press the right arrow.", keys: [["Arrow left, right", "Move between menus"], ["Enter or Arrow down", "Open"], ["Escape", "Close"]] },
+  { id: "navigation-menu", title: "Navigation menu", group: "Navigation", item: "navigation-menu", summary: "Site navigation with panels of links.", tryIt: "Open Databases." },
+  { id: "pagination", title: "Pagination", group: "Navigation", item: "pagination", summary: "Page numbers for lists and cards.", tryIt: "Jump around." },
+  { id: "accordion", title: "Accordion", group: "Layout", item: "accordion", summary: "Sections that open and close.", tryIt: "Open and close them.", keys: [["Enter or Space", "Open or close"]] },
+  { id: "card", title: "Card", group: "Layout", item: "card", summary: "A box of related content.", tryIt: "Two cards ending on the same line." },
+  { id: "resizable", title: "Resizable panes", group: "Layout", item: "resizable", summary: "Panes with dividers to drag.", tryIt: "Drag a divider.", keys: [["Arrow keys", "Move the divider"], ["Home, End", "Smallest or largest"]], notes: ["Give the area around it a height."] },
+  { id: "carousel", title: "Carousel", group: "Layout", item: "carousel", summary: "Slides to swipe through.", tryIt: "Press the arrows." },
+  { id: "basics", title: "Basics", group: "Layout", item: "basics", summary: "Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.", tryIt: "The small parts." },
+  { id: "alert", title: "Alert", group: "Data", item: "alert", summary: "A message that stays on the page.", tryIt: "Four tones." },
+  { id: "avatar", title: "Avatar", group: "Data", item: "avatar", summary: "A person or thing, by picture or initials.", tryIt: "One, and a group." },
+  { id: "item-list", title: "Item list and marker", group: "Data", item: "item-list", summary: "Rows with a picture, text and actions.", tryIt: "A short team list." },
+  { id: "code-block", title: "Code block", group: "Data", item: "code-block", summary: "Code, logs and diffs with a copy button.", tryIt: "Copy one.", notes: ["Coloring is yours: pass `renderLine`."] },
+  { id: "trace", title: "Trace", group: "Chat and jobs", item: "trace", summary: "Steps of a job or an agent run.", tryIt: "Open a step." },
+  { id: "chat", title: "Chat", group: "Chat and jobs", item: "chat", summary: "Messages, a scroller that follows them, and attachments.", tryIt: "Send a message." },
+  { id: "questionnaire", title: "Questionnaire", group: "Chat and jobs", item: "questionnaire", summary: "Questions one at a time, with progress.", tryIt: "Answer them." },
 ];

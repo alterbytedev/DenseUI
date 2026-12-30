@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Alterbyte UI popover",
+  "description": "Popover, Tooltip and HoverCard. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/popover.tsx",
+      "content": "\"use client\";\nimport type { ReactElement, ReactNode } from \"react\";\nimport { Popover as Base } from \"@base-ui/react/popover\";\nimport { PreviewCard } from \"@base-ui/react/preview-card\";\nimport { Tooltip as Tip } from \"@base-ui/react/tooltip\";\nimport { cx } from \"./cx\";\nimport { usePlace } from \"./density\";\n\ntype Side = \"top\" | \"bottom\" | \"left\" | \"right\";\n\nexport type PopoverProps = {\n  /** Element that opens it, usually a Button. */\n  trigger: ReactElement;\n  children: ReactNode;\n  /** Heading inside, also read as its name. */\n  title?: string;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  side?: Side;\n  align?: \"start\" | \"center\" | \"end\";\n  className?: string;\n};\n\n/** A small panel beside its trigger, for a short form or details. */\nexport function Popover({ trigger, children, title, open, defaultOpen, onOpenChange, side = \"bottom\", align = \"start\", className }: PopoverProps) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={(next) => onOpenChange?.(next)}>\n        <Base.Trigger render={trigger} />\n        <Base.Portal>\n          <Base.Positioner side={side} align={align} sideOffset={2} className=\"ab-positioner\">\n            <Base.Popup ref={adopt} className={cx(\"ab-popup ab-popover\", className)}>\n              {title ? <Base.Title className=\"ab-popover-title\">{title}</Base.Title> : null}\n              {children}\n            </Base.Popup>\n          </Base.Positioner>\n        </Base.Portal>\n      </Base.Root>\n    </>\n  );\n}\n\nexport const PopoverClose = Base.Close;\n\n/** Short hint on hover and keyboard focus. Never the only place for something important: touch screens do not show it. */\nexport function Tooltip({ text, side = \"top\", children }: { text: ReactNode; side?: Side; children: ReactElement }) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Tip.Root>\n        <Tip.Trigger render={children} delay={300} />\n        <Tip.Portal>\n          <Tip.Positioner side={side} sideOffset={4} className=\"ab-positioner\">\n            <Tip.Popup ref={adopt} className=\"ab-popup ab-tooltip\">{text}</Tip.Popup>\n          </Tip.Positioner>\n        </Tip.Portal>\n      </Tip.Root>\n    </>\n  );\n}\n\n/** A preview of where a link goes, on hover and keyboard focus. */\nexport function HoverCard({ trigger, side = \"bottom\", children }: { trigger: ReactElement; side?: Side; children: ReactNode }) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <PreviewCard.Root>\n        <PreviewCard.Trigger render={trigger} delay={300} />\n        <PreviewCard.Portal>\n          <PreviewCard.Positioner side={side} sideOffset={4} className=\"ab-positioner\">\n            <PreviewCard.Popup ref={adopt} className=\"ab-popup ab-popover\">{children}</PreviewCard.Popup>\n          </PreviewCard.Positioner>\n        </PreviewCard.Portal>\n      </PreviewCard.Root>\n    </>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/popover.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

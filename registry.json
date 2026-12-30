@@ -548,6 +548,452 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:block",
+      "title": "Alterbyte UI popover",
+      "description": "Popover, Tooltip and HoverCard. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/popover.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:block",
+      "title": "Alterbyte UI calendar",
+      "description": "Month grid for one day, a range or several days. Built on react-day-picker.",
+      "dependencies": [
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/calendar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:block",
+      "title": "Alterbyte UI date picker",
+      "description": "DatePicker, DateRangePicker with shortcuts, DateTimePicker and TimeInput.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/calendar"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/date-picker.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:block",
+      "title": "Alterbyte UI list select",
+      "description": "ListSelect: a select with a styled list and icons.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/select.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:block",
+      "title": "Alterbyte UI combobox",
+      "description": "Combobox and MultiCombobox: type to find.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/combobox.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:block",
+      "title": "Alterbyte UI slider",
+      "description": "A number or a range.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/slider.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:block",
+      "title": "Alterbyte UI number field",
+      "description": "A number with minus and plus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/number-field.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:block",
+      "title": "Alterbyte UI one-time code",
+      "description": "InputOTP, one box per character.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/input-otp.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:block",
+      "title": "Alterbyte UI toggle",
+      "description": "Toggle and ToggleGroup.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/toggle.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:block",
+      "title": "Alterbyte UI accordion",
+      "description": "Accordion and Collapsible.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/accordion.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:block",
+      "title": "Alterbyte UI context menu",
+      "description": "Right-click menu, using the menu parts.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/context-menu.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:block",
+      "title": "Alterbyte UI menubar",
+      "description": "A row of menus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/menubar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "Alterbyte UI navigation menu",
+      "description": "Site navigation with panels of links.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/navigation-menu.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:block",
+      "title": "Alterbyte UI alert",
+      "description": "A message that stays on the page.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/status"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/alert.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:block",
+      "title": "Alterbyte UI card",
+      "description": "A box of related content.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/card.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:block",
+      "title": "Alterbyte UI avatar",
+      "description": "Avatar and AvatarGroup.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/avatar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basics",
+      "type": "registry:block",
+      "title": "Alterbyte UI basics",
+      "description": "Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/basics.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/basics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item-list",
+      "type": "registry:block",
+      "title": "Alterbyte UI items",
+      "description": "ItemList, Item and Marker.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/item-list.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/item-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:block",
+      "title": "Alterbyte UI code block",
+      "description": "Code, logs and diffs with a copy button.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/code-block.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:block",
+      "title": "Alterbyte UI trace",
+      "description": "Steps of a job or an agent run.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/trace.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:block",
+      "title": "Alterbyte UI pagination",
+      "description": "Page numbers.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/pagination.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:block",
+      "title": "Alterbyte UI resizable",
+      "description": "Two panes with a divider to drag.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/resizable.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:block",
+      "title": "Alterbyte UI carousel",
+      "description": "Slides to swipe through.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/carousel.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "Alterbyte UI chat",
+      "description": "Message, Bubble, MessageScroller and Attachment.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/chat.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Alterbyte UI questionnaire",
+      "description": "Questions one at a time.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/questionnaire.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/questionnaire.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:block",
       "title": "Alterbyte UI, everything",
@@ -579,7 +1025,32 @@
         "@alterbyte/switch",
         "@alterbyte/login-screen",
         "@alterbyte/settings",
-        "@alterbyte/desktop-only"
+        "@alterbyte/desktop-only",
+        "@alterbyte/popover",
+        "@alterbyte/calendar",
+        "@alterbyte/date-picker",
+        "@alterbyte/select",
+        "@alterbyte/combobox",
+        "@alterbyte/slider",
+        "@alterbyte/number-field",
+        "@alterbyte/input-otp",
+        "@alterbyte/toggle",
+        "@alterbyte/accordion",
+        "@alterbyte/context-menu",
+        "@alterbyte/menubar",
+        "@alterbyte/navigation-menu",
+        "@alterbyte/alert",
+        "@alterbyte/card",
+        "@alterbyte/avatar",
+        "@alterbyte/basics",
+        "@alterbyte/item-list",
+        "@alterbyte/code-block",
+        "@alterbyte/trace",
+        "@alterbyte/pagination",
+        "@alterbyte/resizable",
+        "@alterbyte/carousel",
+        "@alterbyte/chat",
+        "@alterbyte/questionnaire"
       ]
     }
   ]

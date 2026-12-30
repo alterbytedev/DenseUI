@@ -19,6 +19,7 @@ npm run docs                      # docs site
 - Sizes and colors come from tokens in `registry/alterbyte/alterbyte.css`. No pixel heights, font sizes or colors in component rules.
 - Rows you can click use `--ab-row`. Read-only rows use `--ab-data-row`.
 - Click targets are at least 24 by 24 px.
+- Check it on a phone (360 px wide) and a tablet. A screen that cannot work there uses `DesktopOnly`.
 - Everything works with the keyboard, in all three densities and both themes.
 - A new color needs a dark value and a line in the contrast test.
 - A new dependency needs an MIT-compatible license. Run `npm run licenses -- --write` and commit `THIRD_PARTY.md`.

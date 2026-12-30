@@ -665,6 +665,58 @@
    "more": false
   }
  ],
+ "desktop-only": [
+  {
+   "name": "DesktopOnly",
+   "kind": "function",
+   "doc": "For screens too dense for a phone: shows a message instead. It follows the window, so turning a tablet sideways brings the screen back. The server renders the screen; a narrow browser swaps it after loading.",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "The screen that needs the room. It is not rendered at all on a narrower window."
+    },
+    {
+     "name": "minWidth",
+     "type": "number",
+     "required": false,
+     "default": "1024",
+     "doc": "In CSS pixels. 1024 lets a tablet held sideways in."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "default": "\"Desktop only\""
+    },
+    {
+     "name": "message",
+     "type": "ReactNode",
+     "required": false,
+     "default": "\"This page is only available on desktop (wide screen). It is not supported on mobile devices.\""
+    },
+    {
+     "name": "header",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Dark bar above the message, for example your app name and menu."
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Under the message, for example a link to a page that does work on a phone."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "more": false
+  }
+ ],
  "dialog": [
   {
    "name": "Dialog",

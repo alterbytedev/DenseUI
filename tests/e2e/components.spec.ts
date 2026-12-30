@@ -148,8 +148,12 @@ test("menu, submenu, toast and command palette work with the keyboard only", asy
   const preview = page.locator(".doc-preview");
   await preview.getByRole("button", { name: "Actions" }).focus();
   await page.keyboard.press("Enter");
+  // Wait for focus at each step: keys pressed before the menu is ready are lost.
+  await expect(page.getByRole("menuitem", { name: /Refresh/ })).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitemcheckbox")).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: /Export/ })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("menuitem", { name: "CSV" })).toBeFocused();
   await page.keyboard.press("Enter");

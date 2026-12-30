@@ -94,8 +94,9 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `switch` | Switch |
 | `login-screen` | LoginScreen: the screen only, authentication is yours |
 | `settings` | SettingsLayout, SettingsGroup, SettingRow |
+| `desktop-only` | DesktopOnly: a message on screens too narrow for a dense page |
 
-Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
+On phones (up to 640 px) the sidebar goes on top and panels go under each other. Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
 
 ### Build a console
 

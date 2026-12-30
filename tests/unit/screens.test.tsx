@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { BarChart } from "../../registry/alterbyte/bar-chart";
+import { DesktopOnly } from "../../registry/alterbyte/desktop-only";
 import { Input } from "../../registry/alterbyte/form";
 import { LoginScreen } from "../../registry/alterbyte/login-screen";
 import { SettingRow } from "../../registry/alterbyte/settings";
@@ -58,4 +59,15 @@ it("sets the theme on a wrapper and remembers it", async () => {
   await userEvent.selectOptions(screen.getByLabelText("Theme"), "dark");
   expect(container.querySelector("[data-theme]")!.getAttribute("data-theme")).toBe("dark");
   expect(localStorage.getItem("ab-theme")).toBe("dark");
+});
+
+it("shows the screen on a wide window and a message on a narrow one", () => {
+  for (const wide of [true, false]) {
+    vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener() {}, removeEventListener() {} }));
+    const { unmount } = render(<DesktopOnly><p>Console</p></DesktopOnly>);
+    expect(screen.queryByText("Console") !== null).toBe(wide);
+    expect(screen.queryByRole("alert") !== null).toBe(!wide);
+    unmount();
+    vi.unstubAllGlobals();
+  }
 });

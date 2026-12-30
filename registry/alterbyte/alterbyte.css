@@ -61,7 +61,7 @@
   .ab-root { background: var(--ab-bg); color: var(--ab-text); font: var(--ab-font)/1.3 Inter, "Segoe UI", system-ui, sans-serif; }
   .ab-root *, .ab-root *::before, .ab-root *::after { box-sizing: border-box; }
   /* Components also work on their own, outside AppShell. */
-  :where(.ab-btn, .ab-input, .ab-panel, .ab-badge, .ab-frame, .ab-grid, .ab-tree, .ab-stats, .ab-object, .ab-popup, .ab-toolbar, .ab-overlay, .ab-toast, .ab-progress, .ab-blank, .ab-share, .ab-switch-track, .ab-settings, .ab-settings *, .ab-login, .ab-login *) { box-sizing: border-box; }
+  :where(.ab-btn, .ab-input, .ab-panel, .ab-badge, .ab-frame, .ab-grid, .ab-tree, .ab-stats, .ab-object, .ab-popup, .ab-toolbar, .ab-overlay, .ab-toast, .ab-progress, .ab-blank, .ab-share, .ab-switch-track, .ab-settings, .ab-settings *, .ab-login, .ab-login *, .ab-narrow) { box-sizing: border-box; }
   .ab-root :focus-visible, .ab-btn:focus-visible, .ab-input:focus-visible, .ab-check :focus-visible { outline: 2px solid var(--ab-focus); outline-offset: 1px; }
 
   .ab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--ab-row); min-width: var(--ab-row); margin: 0; padding: 0 var(--ab-pad); border: 1px solid var(--ab-control-line); border-radius: 0; background: var(--ab-control); color: var(--ab-text); font: inherit; font-size: var(--ab-font); white-space: nowrap; cursor: pointer; }
@@ -294,6 +294,20 @@
   .ab-setting > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .ab-settings-foot { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ab-gap); padding: var(--ab-gap) var(--ab-pad); background: var(--ab-surface); border: 1px solid var(--ab-line); }
   .ab-settings-foot [role="status"] { margin-right: auto; color: var(--ab-muted); font-size: var(--ab-data-font); }
+  /* Screen too small for a page: see DesktopOnly. */
+  .ab-narrow { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--ab-pad); min-height: 0; padding: 16px; overflow: auto; text-align: center; }
+  .ab-narrow h1 { margin: 0 0 var(--ab-gap); font-size: 1.4em; font-weight: 700; } .ab-narrow p { max-width: 36ch; margin: 0 auto; }
+
+  /* Phones: one column. The sidebar goes on top, panels go under each other and the page scrolls. */
+  @media (max-width: 640px) {
+    .ab-body { flex-direction: column; overflow: auto; }
+    .ab-body > .ab-sidebar { width: auto; max-height: 35dvh; }
+    .ab-body > .ab-main { flex: none; overflow: visible; }
+    .ab-panel-grid { grid-auto-rows: minmax(220px, auto); grid-template-columns: minmax(0, 1fr); grid-template-rows: none !important; flex: none; height: auto; }
+    .ab-panel-grid > * { grid-column: 1 / -1 !important; }
+  }
+  /* Phones zoom into a field whose text is under 16px, and stay zoomed. */
+  @media (max-width: 640px) and (pointer: coarse) { .ab-input { font-size: max(16px, var(--ab-font)); } }
   @media (max-width: 640px) {
     .ab-settings { flex-direction: column; } .ab-settings-nav { flex-direction: row; width: auto; } .ab-setting { grid-template-columns: minmax(0, 1fr); }
   }

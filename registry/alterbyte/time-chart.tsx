@@ -31,6 +31,8 @@ const TABLE_ROWS = 30;
 export function TimeChart({ label, series, times, unit = "", digits = 0, stacked, limit, table, formatTick = (t) => t }: TimeChartProps) {
   const last = times.length - 1;
   const lines = colored(series);
+  // Fewer time labels in a narrow chart, so they do not run into each other.
+  const [width, setWidth] = useState(600);
   const data = useMemo(() => times.map((time, i) => ({ i, time, ...Object.fromEntries(series.map((s, k) => [`s${k}`, s.values[i]])) })), [times, series]);
 
   if (table) {
@@ -44,7 +46,8 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
 
   const tops = stacked ? times.map((_, i) => lines.reduce((sum, s) => sum + s.values[i], 0)) : lines.flatMap((s) => s.values);
   const max = niceMax(tops.reduce((a, b) => Math.max(a, b), limit?.value ?? 0) * 1.03);
-  const ticks = [...new Set([0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * last)))];
+  const shares = width < 180 ? [0, 1] : width < 320 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+  const ticks = [...new Set(shares.map((f) => Math.round(f * last)))];
 
   return (
     <div className="ab-chart">
@@ -52,7 +55,7 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
         {lines.map((s) => <li key={s.key}><i data-kind={stacked ? "area" : "line"} style={{ background: s.color }} />{s.name} <b>{last >= 0 ? number(s.values[last], digits) : ""}</b></li>)}
       </ul>
       <div className="ab-plot">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" onResize={setWidth}>
           <ComposedChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: 0 }} title={`${label}. Use the left and right arrow keys to read values.`} accessibilityLayer>
             <CartesianGrid vertical={false} stroke="var(--ab-grid)" />
             <XAxis dataKey="i" type="number" domain={[0, Math.max(1, last)]} ticks={ticks} interval={0} height={17} tickLine={false} axisLine={{ stroke: "var(--ab-frame)" }}

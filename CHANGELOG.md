@@ -18,3 +18,4 @@ First version.
 - Overlays and feedback: Dialog, ConfirmDialog, Drawer, Menu, Toast, command palette, Progress and EmptyState.
 - Screens: sign-in and settings, with a Switch.
 - Docs site and a demo operations console.
+- Phone and tablet layout: the app shell and panel grid stack on phones. `DesktopOnly` for screens too dense for them.

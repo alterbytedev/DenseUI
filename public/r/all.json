@@ -29,7 +29,8 @@
     "@alterbyte/share-bar",
     "@alterbyte/switch",
     "@alterbyte/login-screen",
-    "@alterbyte/settings"
+    "@alterbyte/settings",
+    "@alterbyte/desktop-only"
   ],
   "type": "registry:block"
 }

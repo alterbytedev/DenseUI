@@ -24,6 +24,6 @@
     "*.config.ts"
   ],
   "exclude": [
-    "tests/install/page.tsx", "tests/install/login.tsx"
+    "tests/install/page.tsx", "tests/install/login.tsx", "tests/install/server-table"
   ]
 }

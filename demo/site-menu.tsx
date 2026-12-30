@@ -11,6 +11,7 @@ const GROUPS = [
   ] },
   { group: "Working with data", items: [
     { hash: "#list", label: "List and detail" },
+    { hash: "#server", label: "Server table, 100,000 rows" },
     { hash: "#form", label: "Long form" },
     { hash: "#explorer", label: "Explorer" },
     { hash: "#logs", label: "Log viewer" },

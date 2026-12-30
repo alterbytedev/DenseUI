@@ -421,7 +421,7 @@
      "name": "actions",
      "type": "(selected: T[], clear: () => void) => ReactNode",
      "required": false,
-     "doc": "Buttons for the selected rows. Rows hidden by a filter are never included."
+     "doc": "Buttons for the selected rows. Rows hidden by a filter, or on another server page, are never included."
     },
     {
      "name": "searchable",
@@ -462,6 +462,12 @@
      "type": "{ id: string; desc?: boolean }",
      "required": false,
      "doc": "Column sorted at the start, and its direction."
+    },
+    {
+     "name": "server",
+     "type": "GridServer",
+     "required": false,
+     "doc": "Sorting, filtering and pages are done by you: `rows` is one page. `pageSize` and `defaultSort` then come from `server.query`."
     },
     {
      "name": "empty",
@@ -560,6 +566,93 @@
      "type": "boolean",
      "required": false,
      "doc": "False keeps it out of the Columns menu, so it is always visible."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "GridQuery",
+   "kind": "type",
+   "doc": "What a server-side grid asks for.",
+   "props": [
+    {
+     "name": "page",
+     "type": "number",
+     "required": true,
+     "doc": "Starts at 1."
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "required": true,
+     "doc": "Rows per page."
+    },
+    {
+     "name": "sort",
+     "type": "{ id: string; desc: boolean }",
+     "required": false,
+     "doc": "Column to sort by, and its direction."
+    },
+    {
+     "name": "search",
+     "type": "string",
+     "required": true,
+     "doc": "Text in the search box."
+    },
+    {
+     "name": "filters",
+     "type": "Record<string, string>",
+     "required": true,
+     "doc": "Column id to the chosen value. Columns with no choice are left out."
+    }
+   ],
+   "more": false
+  },
+  {
+   "name": "GridServer",
+   "kind": "type",
+   "props": [
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "doc": "Rows that match the query, on all pages."
+    },
+    {
+     "name": "query",
+     "type": "GridQuery",
+     "required": true,
+     "doc": "What is shown now: page, sort, search and filters."
+    },
+    {
+     "name": "onQueryChange",
+     "type": "(query: GridQuery) => void",
+     "required": true,
+     "doc": "Fetch the rows for this query, then pass them back with it."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "doc": "Dims the rows while new ones are on the way."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Why the last fetch failed. The rows from before stay."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "required": false,
+     "doc": "Adds a Retry button beside the error."
+    },
+    {
+     "name": "filterOptions",
+     "type": "Record<string, string[]>",
+     "required": false,
+     "doc": "Choices for columns with `filter`: the grid only has one page to read them from."
     }
    ],
    "more": false

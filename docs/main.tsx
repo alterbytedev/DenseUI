@@ -17,6 +17,8 @@ import { destinations, SiteMenu } from "../demo/site-menu";
 const examples = import.meta.glob<ComponentType>("./examples/*.tsx", { eager: true, import: "default" });
 const sources = import.meta.glob<string>("./examples/*.tsx", { eager: true, import: "default", query: "?raw" });
 
+const files = import.meta.glob<string>("../tests/install/server-table/*", { eager: true, import: "default", query: "?raw" });
+
 type Prop = { name: string; type: string; required: boolean; default?: string; doc?: string };
 type Entry = { name: string; kind: string; doc?: string; props: Prop[]; more: boolean };
 
@@ -100,8 +102,9 @@ function Component({ page }: { page: Page }) {
       <Code label="Install command">{`npx shadcn@latest add @alterbyte/${page.item}`}</Code>
       <p><b>2.</b> Copy this code. It is exactly what runs above.</p>
       <Code label="Example code">{code}</Code>
+      {page.files ? <><h2>In Next.js, with the query in the address</h2>{page.files.map((name) => <Code key={name} label={name}>{files[`../tests/install/${name}`]}</Code>)}</> : null}
       {page.keys ? <><h2>Keyboard</h2><table className="ab-table doc-keys"><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>{page.keys.map(([key, does]) => <tr key={key}><td><kbd>{key}</kbd></td><td>{does}</td></tr>)}</tbody></table></> : null}
-      {page.notes ? <><h2>Good to know</h2><ul>{page.notes.map((n) => <li key={n}>{n}</li>)}</ul></> : null}
+      {page.notes ? <><h2>Good to know</h2><ul>{page.notes.map((n) => <li key={n}>{inline(n)}</li>)}</ul></> : null}
       <h2>All options</h2>
       <p>Every setting you can pass. <b>*</b> means required.</p>
       {entries.map((e) => <Props key={e.name} entry={e} />)}
@@ -118,6 +121,7 @@ const SCREENS = [
   { href: "demo/index.html#sample-medium", title: "Medium density, 2 columns", text: "A network overview." },
   { href: "demo/index.html#sample-high", title: "High density, 4 columns", text: "An operations wall with many panels." },
   { href: "demo/index.html#list", title: "List and detail", text: "Search, filter, add and remove, with details from the side." },
+  { href: "demo/index.html#server", title: "Server table", text: "100,000 orders, sorted and paged by a pretend server." },
   { href: "demo/index.html#form", title: "Long form", text: "Sections of fields, checks and a summary." },
   { href: "demo/index.html#explorer", title: "Explorer", text: "Folder tree, contents and properties." },
   { href: "demo/index.html#logs", title: "Log viewer", text: "Many lines with filters and a count per hour." },

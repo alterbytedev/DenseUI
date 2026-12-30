@@ -143,7 +143,7 @@ test("the name of an open submenu stays readable", async ({ page }) => {
   await expect(demo).not.toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
-for (const screen of ["list", "form", "explorer", "logs"]) {
+for (const screen of ["list", "form", "explorer", "logs", "server"]) {
   test(`the ${screen} sample is accessible and does not scroll sideways`, async ({ page }) => {
     for (const width of [390, 1366, 1920]) {
       await page.setViewportSize({ width, height: 800 });
@@ -179,6 +179,22 @@ test("the form says what is missing, and the explorer and logs follow a choice",
   await page.goto("/#logs");
   await page.getByLabel("Level").selectOption("ERROR");
   await expect(page.locator(".ab-object")).not.toContainText("600 of 600");
+});
+
+test("the server table pages, searches, fails and recovers", async ({ page }) => {
+  await page.goto("/#server");
+  const count = page.locator(".ab-grid-end [role=status]");
+  await expect(count).toHaveText("0 selected, 100,000 rows");
+  await page.getByRole("button", { name: "Last page" }).click();
+  await expect(page.getByRole("cell", { name: "ORD-000001", exact: true })).toBeVisible();
+  await page.getByLabel("Filter Orders").fill("ORD-000123");
+  await expect(count).toHaveText("0 selected, 1 rows");
+  await page.getByLabel("Fail the next request").check();
+  await page.getByLabel("Filter Orders").fill("");
+  await expect(page.getByRole("alert")).toContainText("The server did not answer");
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(count).toHaveText("0 selected, 100,000 rows");
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
 test("key figures are not cut off", async ({ page }) => {

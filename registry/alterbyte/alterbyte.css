@@ -207,6 +207,8 @@
 
   .ab-grid { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--ab-surface); font-size: var(--ab-data-font); }
   .ab-grid-bar, .ab-grid-pages { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: var(--ab-gap); padding: 2px 4px; border-bottom: 1px solid var(--ab-line); }
+  .ab-grid-error { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--ab-row); padding: 2px 8px; border-bottom: 1px solid var(--ab-line); background: var(--ab-bar-crit-track); color: var(--ab-crit-text); font-weight: 600; }
+  .ab-grid > .ab-scroll[aria-busy="true"] td:not(.ab-empty) { opacity: .55; }
   .ab-grid-pages { justify-content: flex-end; border-top: 1px solid var(--ab-line); border-bottom: 0; }
   .ab-grid-bar > input { width: 200px; } .ab-grid-bar > select, .ab-grid-pages > select { width: auto; }
   .ab-grid-end { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--ab-muted); }

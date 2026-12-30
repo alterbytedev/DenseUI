@@ -65,3 +65,27 @@ test("the kit works in a fresh Next.js app", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   expect(problems).toEqual([]);
 });
+
+test("a server grid keeps its query in the address", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (e) => problems.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+  await page.goto("/hosts");
+  const count = page.getByRole("status");
+  await expect(count).toHaveText("0 selected, 5,000 rows");
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.getByRole("cell", { name: "host-0026", exact: true })).toBeVisible();
+  await page.getByLabel("Site", { exact: true }).selectOption("Jakarta");
+  await expect(page).toHaveURL(/\/hosts\?site=Jakarta$/);
+  await expect(count).toHaveText("0 selected, 1,250 rows");
+  await page.getByRole("button", { name: "CPU %" }).click();
+  await expect(page).toHaveURL(/sort=cpu\.desc/);
+  await page.getByLabel("Filter Hosts").fill("host-00");
+  await expect(page).toHaveURL(/q=host-00/);
+  await page.reload();
+  await expect(page.getByLabel("Filter Hosts")).toHaveValue("host-00");
+  await expect(page.getByLabel("Site", { exact: true })).toHaveValue("Jakarta");
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+  expect(problems).toEqual([]);
+});

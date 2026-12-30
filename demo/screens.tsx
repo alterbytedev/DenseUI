@@ -14,7 +14,7 @@ export function Login() {
   return (
     <LoginScreen product={<>ALTERBYTE <span style={{ fontWeight: 400 }}>Database Operations</span></>} header={<><SiteMenu /><ThemeSwitch /><DensitySwitch /></>}
       description='Demo screen: any name and password works, and nothing is sent. Use the password "wrong" to see the error.'
-      footer={<><span>Simulated sign-in</span><span>v0.1</span></>}
+      footer={<><span>Simulated sign-in</span><span>v{__VERSION__}</span></>}
       onSubmit={async ({ password }) => {
         await new Promise((done) => setTimeout(done, 300));
         if (password === "wrong") return "Wrong user name or password";
@@ -39,9 +39,10 @@ const SETTINGS: { id: string; label: string; groups: { title: string; fields: Fi
   ] },
   { id: "security", label: "Security", groups: [
     { title: "Sessions", fields: [{ id: "timeout", label: "Sign out after, minutes", number: [5, 1440] }, { id: "mfa", label: "Require a second factor" }, { id: "confirm", label: "Ask before ending a session" }] },
+    { title: "Sign-in", fields: [{ id: "length", label: "Shortest password", number: [8, 128] }, { id: "attempts", label: "Lock after failed tries", number: [3, 20] }, { id: "sso", label: "Allow single sign-on" }] },
   ] },
 ];
-const START: Values = { name: "Database Operations", zone: "Asia/Jakarta", range: "1 hour", auto: true, every: "5", compactNumbers: true, cpu: "80", space: "90", lag: "60", email: true, address: "dba@example.com", quiet: false, timeout: "30", mfa: true, confirm: true };
+const START: Values = { name: "Database Operations", zone: "Asia/Jakarta", range: "1 hour", auto: true, every: "5", compactNumbers: true, cpu: "80", space: "90", lag: "60", email: true, address: "dba@example.com", quiet: false, timeout: "30", mfa: true, confirm: true, length: "12", attempts: "5", sso: false };
 const problem = (f: Field, value: string | boolean) => {
   if (!f.number) return undefined;
   const n = Number(value);

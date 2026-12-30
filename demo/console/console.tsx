@@ -209,7 +209,7 @@ export function Console() {
         <Stat label="Write" value={int(last(data.write))} unit="MB/s" trend={data.write.slice(-40)} />
         <Stat label="Cache hit" value="99.2" unit="%" />
         <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
-        <Stat label={`Fullest: ${fullest.name}`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
+        <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
         <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
         <Stat label="Last backup" value="4.7" unit="h ago" />
       </StatStrip>

@@ -51,12 +51,12 @@ function Props({ entry }: { entry: Entry }) {
   return (
     <section className="doc-api">
       <h3>{entry.name}{entry.kind === "type" ? <small> type</small> : null}</h3>
-      {entry.doc ? <p>{entry.doc}</p> : null}
+      {entry.doc ? <p>{inline(entry.doc)}</p> : null}
       {entry.props.length ? (
         <div className="doc-scroll" tabIndex={0} role="region" aria-label={`${entry.name} props`}>
           <table className="ab-table doc-props">
             <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
-            <tbody>{entry.props.map((p) => <tr key={p.name}><td className="ab-mono">{p.name}{p.required ? <b title="required">*</b> : null}</td><td className="ab-mono">{p.type}</td><td className="ab-mono">{p.default ?? ""}</td><td>{p.doc ?? ""}</td></tr>)}</tbody>
+            <tbody>{entry.props.map((p) => <tr key={p.name}><td className="ab-mono">{p.name}{p.required ? <b title="required">*</b> : null}</td><td className="ab-mono">{p.type}</td><td className="ab-mono">{p.default ?? ""}</td><td>{inline(p.doc ?? "")}</td></tr>)}</tbody>
           </table>
         </div>
       ) : null}
@@ -153,7 +153,7 @@ function Introduction() {
   );
 }
 
-/** Links and code spans inside a line of the changelog. */
+/** Links and code spans inside a line of text. */
 const inline = (text: string): ReactNode[] => text.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`)/).map((part, i) => {
   const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
   if (link) return <a key={i} href={link[2]}>{link[1]}</a>;

@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.5.1] - 2026-12-29
+
+### Fixed
+
+- On phones, panels given a height no longer spill over what is under them.
+- On phones, the header's fields fill their row, and the grid's page buttons stay together.
+- Settings groups reach the bottom of the screen, and fields are no wider than 360 px.
+- Docs pages are centred on wide screens, long code lines wrap, and code marks in descriptions show as code.
+- Demo: the fullest tablespace figure is no longer cut off, and the sign-in screen shows the current version.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added

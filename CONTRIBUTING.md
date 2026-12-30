@@ -19,6 +19,7 @@ npm run docs                      # docs site
 - Sizes and colors come from tokens in `registry/alterbyte/alterbyte.css`. No pixel heights, font sizes or colors in component rules.
 - Rows you can click use `--ab-row`. Read-only rows use `--ab-data-row`.
 - Click targets are at least 24 by 24 px.
+- Screens are tidy: boxes beside each other end on the same line, a page is centred or starts on the same edge as the others, a row of controls does not wrap one item on its own, and nothing spills out of its box. `tests/e2e/tidy.spec.ts` checks this; add to it when you find a new kind of mess.
 - Check it on a phone (360 px wide) and a tablet. A screen that cannot work there uses `DesktopOnly`.
 - Everything works with the keyboard, in all three densities and both themes.
 - A new color needs a dark value and a line in the contrast test.
@@ -53,6 +54,8 @@ Changes collect under `## [Unreleased]` at the top of `CHANGELOG.md`, in `### Ad
 
 To release:
 
-1. `npm run release -- 0.6.0` dates those changes and sets the number in `package.json` and the lock file.
+1. `npm run release` dates those changes and raises the number in `package.json` and the lock file: the patch number when there are only fixes, the minor number otherwise. `npm run release -- 1.0.0` asks for a new major number.
 2. Run `npm run check` and `npm run test:install`.
 3. Commit, then tag: `git tag -a v0.6.0 -m "v0.6.0"`.
+
+The unit tests fail while `registry/` or `registry.json` differ from the last tag and the number has not been raised.

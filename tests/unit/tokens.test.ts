@@ -23,7 +23,7 @@ describe("no hardcoded sizes or colors in component rules", () => {
   it("takes every height from a token", () => {
     const heights = [...rules.matchAll(/(?:^|[\s{;])(?:min-|max-)?height:\s*([^;]+);/g)].map((m) => m[1]);
     expect(heights.length).toBeGreaterThan(3);
-    expect(heights.filter((h) => !h.includes("var(--ab-") && h !== "0" && h !== "auto" && !/^\d+dvh$/.test(h) && h !== "var(--available-height)")).toEqual([]);
+    expect(heights.filter((h) => !h.includes("var(--ab-") && h !== "0" && !/^auto( !important)?$/.test(h) && !/^\d+dvh$/.test(h) && h !== "var(--available-height)")).toEqual([]);
   });
   it("takes every font size and color from a token", () => {
     expect(rules.match(/font-size:\s*[\d.]+px/g)).toBeNull();

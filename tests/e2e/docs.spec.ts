@@ -82,8 +82,6 @@ test("every part of the site is reached by clicking", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
   await pick("Sign-in screen");
   await expect(page.getByLabel("User name")).toBeVisible();
-  await pick("Component pages");
-  await expect(page.locator("aside")).toContainText("COMPONENTS");
   await pick("Documentation");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Introduction");
   // With the keyboard, and from the command palette.

@@ -4,7 +4,6 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../regi
 
 const DEMO = [
   { hash: "", label: "Demo console" },
-  { hash: "#components", label: "Component pages" },
   { hash: "#settings", label: "Settings screen" },
   { hash: "#login", label: "Sign-in screen" },
 ];

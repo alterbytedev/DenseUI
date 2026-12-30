@@ -10,7 +10,7 @@ Needs Node 22.12 or newer.
 ```bash
 npm install
 npx playwright install chromium   # once
-npm run dev                       # demo console and screens
+npm run dev                       # dashboards and screens
 npm run docs                      # docs site
 ```
 

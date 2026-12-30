@@ -105,34 +105,14 @@ test("every look of the key figures stays inside its box", async ({ page }) => {
   }
 });
 
-for (const sample of ["low", "medium", "high"]) {
-  test(`the ${sample} density sample does not scroll sideways or cut its figures`, async ({ page }) => {
-    for (const width of [390, 1366, 1920]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/#sample-${sample}`);
-      await expect(page.locator(".ab-stats")).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBeLessThanOrEqual(0);
-      expect(await page.locator(".ab-stats, .ab-stat, .ab-main").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length), `${width}`).toBe(0);
-    }
-  });
-
-  test(`the ${sample} density sample is accessible`, async ({ page }) => {
-    await page.goto(`/#sample-${sample}`);
-    await expect(page.locator(".ab-stats")).toBeVisible();
-    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
-  });
-}
-
-for (const hash of ["", "#sample-medium", "#sample-high"]) {
-  test(`key figures scroll away with the content: /${hash}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 500 });
-    await page.goto(`/${hash}`);
-    const stats = page.locator(".ab-main > .ab-stats");
-    const before = (await box(stats)).y;
-    await page.locator(".ab-main").evaluate((e) => e.scrollBy(0, 60));
-    expect(before - (await box(stats)).y).toBeCloseTo(60, 0);
-  });
-}
+test("key figures scroll away with the content", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 500 });
+  await page.goto("/");
+  const stats = page.locator(".ab-main > .ab-stats");
+  const before = (await box(stats)).y;
+  await page.locator(".ab-main").evaluate((e) => e.scrollBy(0, 60));
+  expect(before - (await box(stats)).y).toBeCloseTo(60, 0);
+});
 
 test("the name of an open submenu stays readable", async ({ page }) => {
   await page.goto("/");
@@ -143,7 +123,7 @@ test("the name of an open submenu stays readable", async ({ page }) => {
   await expect(demo).not.toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
-for (const screen of ["list", "form", "explorer", "logs", "server"]) {
+for (const screen of ["list", "form", "dashboard-2", "dashboard-2/logs", "dashboard-2/files", "dashboard-3", "dashboard-3/orders"]) {
   test(`the ${screen} sample is accessible and does not scroll sideways`, async ({ page }) => {
     for (const width of [390, 1366, 1920]) {
       await page.setViewportSize({ width, height: 800 });
@@ -169,20 +149,20 @@ test("the list adds, opens and removes a server", async ({ page }) => {
   await expect(page.getByRole("button", { name: "web-999", exact: true })).toHaveCount(0);
 });
 
-test("the form says what is missing, and the explorer and logs follow a choice", async ({ page }) => {
+test("the form says what is missing, and the files and logs follow a choice", async ({ page }) => {
   await page.goto("/#form");
   await page.getByRole("button", { name: "Create database" }).click();
   await expect(page.getByRole("alert")).toHaveText("2 field(s) need attention");
-  await page.goto("/#explorer");
+  await page.goto("/#dashboard-2/files");
   await page.getByRole("treeitem", { name: "infra" }).click();
   await expect(page.getByRole("button", { name: "runbook.md" })).toBeVisible();
-  await page.goto("/#logs");
-  await page.getByLabel("Level").selectOption("ERROR");
+  await page.goto("/#dashboard-2/logs");
+  await page.getByRole("button", { name: "ERROR", exact: true }).click();
   await expect(page.locator(".ab-object")).not.toContainText("600 of 600");
 });
 
 test("the server table pages, searches, fails and recovers", async ({ page }) => {
-  await page.goto("/#server");
+  await page.goto("/#dashboard-3/orders");
   const count = page.locator(".ab-grid-end [role=status]");
   await expect(count).toHaveText("0 selected, 100,000 rows");
   await page.getByRole("button", { name: "Last page" }).click();
@@ -202,4 +182,32 @@ test("key figures are not cut off", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".ab-stat dt").first()).toBeVisible();
   expect(await page.locator(".ab-stat dt").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent))).toEqual([]);
+});
+
+test("the new controls on the samples change what is shown", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 28));
+  await page.goto("/#dashboard-3/orders");
+  const count = page.locator(".ab-grid-end [role=status]");
+  await expect(count).toHaveText("0 selected, 100,000 rows");
+  await page.getByRole("button", { name: /^Period/ }).click();
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(count).not.toHaveText("0 selected, 100,000 rows");
+  await page.goto("/#dashboard-2");
+  await page.getByRole("textbox", { name: "Message" }).fill("Space is free again");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("log").getByText("Space is free again")).toBeInViewport();
+  await page.getByRole("button", { name: "Resolve" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Resolve" }).click();
+  await expect(page.locator(".ab-object")).toContainText("RESOLVED");
+});
+
+test("the sidebar menus of the dashboards change the view", async ({ page }) => {
+  await page.goto("/#dashboard-2");
+  await page.getByRole("treeitem", { name: "Files" }).click();
+  await expect(page.locator("h1")).toHaveText("Shared drive");
+  await page.goto("/#dashboard-3");
+  await page.getByRole("navigation", { name: "Sales" }).getByRole("link", { name: "Orders" }).click();
+  await expect(page.locator("h1")).toHaveText("Orders");
+  await page.getByRole("button", { name: "Hide menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Sales" })).toHaveCount(0);
 });

@@ -115,17 +115,13 @@ function Component({ page }: { page: Page }) {
 }
 
 const SCREENS = [
-  { href: "demo/index.html", title: "Demo console", text: "A database operations console with simulated data. Start here." },
+  { href: "demo/index.html", title: "Dashboard-1", text: "A dense database console with a resource tree. Start here." },
+  { href: "demo/index.html#dashboard-2", title: "Dashboard-2", text: "An operations desk with a sidebar menu: incident, logs and files." },
+  { href: "demo/index.html#dashboard-3", title: "Dashboard-3", text: "A sales dashboard with cards, charts and a large order table." },
+  { href: "demo/index.html#list", title: "List and detail", text: "Search, filter, add and remove, with details from the side." },
+  { href: "demo/index.html#form", title: "Long form", text: "Sections of fields, checks and a summary." },
   { href: "demo/index.html#settings", title: "Settings screen", text: "Change values, save and discard." },
   { href: "demo/index.html#login", title: "Sign-in screen", text: "Any name and password works." },
-  { href: "demo/index.html#sample-low", title: "Low density, 1 column", text: "A status page anyone can read." },
-  { href: "demo/index.html#sample-medium", title: "Medium density, 2 columns", text: "A network overview." },
-  { href: "demo/index.html#sample-high", title: "High density, 4 columns", text: "An operations wall with many panels." },
-  { href: "demo/index.html#list", title: "List and detail", text: "Search, filter, add and remove, with details from the side." },
-  { href: "demo/index.html#server", title: "Server table", text: "100,000 orders, sorted and paged by a pretend server." },
-  { href: "demo/index.html#form", title: "Long form", text: "Sections of fields, checks and a summary." },
-  { href: "demo/index.html#explorer", title: "Explorer", text: "Folder tree, contents and properties." },
-  { href: "demo/index.html#logs", title: "Log viewer", text: "Many lines with filters and a count per hour." },
 ];
 
 function Cards({ items }: { items: { href: string; title: string; text: string }[] }) {

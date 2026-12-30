@@ -77,7 +77,7 @@ test("every part of the site is reached by clicking", async ({ page }) => {
     await page.getByRole("menuitem", { name }).click();
   };
   await page.goto(SITE);
-  await pick("Demo console");
+  await pick("Dashboard-1");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ERP-PROD-01");
   await pick("Settings screen");
   await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
@@ -91,7 +91,7 @@ test("every part of the site is reached by clicking", async ({ page }) => {
   await expect(page.getByRole("menuitem").first()).toBeVisible();
   await page.keyboard.press("Escape");
   await page.keyboard.press("Control+k");
-  await page.keyboard.type("demo console");
+  await page.keyboard.type("dashboard-1");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/demo\/index\.html$/);
 });

@@ -3,20 +3,14 @@ import { Button } from "../registry/alterbyte/button";
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuTrigger, SubMenu } from "../registry/alterbyte/menu";
 
 const GROUPS = [
-  { group: "Monitoring", items: [
-    { hash: "", label: "Demo console" },
-    { hash: "#sample-low", label: "Sample: low density, 1 column" },
-    { hash: "#sample-medium", label: "Sample: medium density, 2 columns" },
-    { hash: "#sample-high", label: "Sample: high density, 4 columns" },
+  { group: "Dashboards", items: [
+    { hash: "", label: "Dashboard-1" },
+    { hash: "#dashboard-2", label: "Dashboard-2" },
+    { hash: "#dashboard-3", label: "Dashboard-3" },
   ] },
-  { group: "Working with data", items: [
+  { group: "Pages", items: [
     { hash: "#list", label: "List and detail" },
-    { hash: "#server", label: "Server table, 100,000 rows" },
     { hash: "#form", label: "Long form" },
-    { hash: "#explorer", label: "Explorer" },
-    { hash: "#logs", label: "Log viewer" },
-  ] },
-  { group: "Account", items: [
     { hash: "#settings", label: "Settings screen" },
     { hash: "#login", label: "Sign-in screen" },
   ] },
@@ -32,7 +26,7 @@ const openDocs = () => (inDocs() ? (location.hash = "/introduction") : location.
 /** Everything the menu can open, for the command palette too. */
 export const destinations = () => [
   ...(hasDocs() ? [{ label: "Documentation", here: inDocs(), open: openDocs }] : []),
-  ...DEMO.map((d) => ({ label: d.label, here: !inDocs() && location.hash === d.hash, open: () => openDemo(d.hash) })),
+  ...DEMO.map((d) => ({ label: d.label, here: !inDocs() && location.hash.split("/")[0] === d.hash, open: () => openDemo(d.hash) })),
 ];
 
 function Items() {

@@ -12,18 +12,6 @@
 .ab-main > .ab-stats { border: 1px solid var(--ab-frame); }
 
 /* Sample screens. */
-.sample-column { display: flex; flex-direction: column; gap: var(--ab-gap); width: 100%; max-width: 880px; margin-inline: auto; }
-.sample-column > * { flex: none; }
-.sample-tall { max-height: 420px; }
-.sample-medium { flex: 1 0 484px; grid-template-rows: repeat(2, minmax(240px, 1fr)); }
-.sample-high { flex: 1 0 578px; grid-template-rows: repeat(3, minmax(190px, 1fr)); }
-.sample-share { flex: none; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); }
-/* Four columns need room: two on a narrower screen. A phone gets one, from the kit. */
-@media (min-width: 640px) and (max-width: 1199px) {
-  .sample-high { flex: none; grid-template-rows: none; grid-auto-rows: 220px; }
-  .sample-high > * { grid-column: span 6 !important; }
-}
-
 /* Screens for working with data. */
 .sample-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }
 .sample-facts { margin: 0; font-size: var(--ab-data-font); } .sample-facts > div { display: flex; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--ab-hair); }
@@ -36,4 +24,36 @@
 .sample-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ab-gap); margin-top: auto; }
 .sample-fill { flex: 1 0 240px; grid-template-rows: minmax(0, 1fr); }
 .sample-logs { flex: 1; grid-template-rows: 160px minmax(240px, 1fr); }
+.sample-own > :not(.ab-label, .ab-error) { align-self: flex-start; }
+.sample-own > :is(.ab-number, .ab-chips) { align-self: stretch; }
+.sample-incident { flex: 1; grid-template-rows: minmax(0, 1fr); }
+.sample-side { grid-column: span 3; min-height: 0; } .sample-rest { flex: 1; min-height: 140px; } .sample-side { overflow: auto; } .sample-side > * { flex-shrink: 0; } .sample-side .ab-items { border: 0; }
+.sample-send { flex: none; padding: var(--ab-pad); border-top: 1px solid var(--ab-line); }
+@media (min-width: 640px) and (max-width: 1279px) { .sample-incident { flex: none; grid-template-rows: none; grid-auto-rows: 460px; } .sample-incident > * { grid-column: 1 / -1 !important; } }
+@media (max-width: 639px) { .sample-incident > .ab-frame { height: 420px; } .sample-rest { height: 200px; flex: none; } }
+.sample-context { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .sample-level { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Dashboard-2: the files view fills the screen; its panes go under each other on a phone. */
+.desk-files { display: flex; flex: 1 0 320px; flex-direction: column; min-height: 0; }
+.desk-files .ab-split > div > .ab-frame { flex: 1; border: 0; }
+@media (max-width: 639px) {
+  .desk-files { flex: none; }
+  .desk-files .ab-split { flex-direction: column; height: auto; }
+  .desk-files .ab-split > div:not([role="separator"]) { flex: none !important; max-height: 280px; }
+  .desk-files .ab-split > div:has(> .ab-split) { max-height: none !important; }
+  .desk-files .ab-split > [role="separator"] { display: none; }
+}
+
+/* Dashboard-3 */
+.sales-side nav a { display: flex; align-items: center; min-height: max(var(--ab-target), var(--ab-row)); padding: 0 var(--ab-pad); color: var(--ab-text); text-decoration: none; }
+.sales-side nav a:hover { background: var(--ab-hover); }
+.sales-side nav a[aria-current] { background: var(--ab-selected); box-shadow: inset 3px 0 var(--ab-primary); font-weight: 650; }
+.sales-side .ab-accordion { border-width: 0 0 1px; } .sales-side .ab-fold-body { padding: 0; }
+.sales-user { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: var(--ab-pad); border-top: 1px solid var(--ab-line); }
+.sales-cards { display: grid; flex: none; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 4px; }
+.sales-figure { display: flex; align-items: center; gap: 8px; } .sales-figure b { font-size: 1.8em; font-variant-numeric: tabular-nums; } .sales-figure > :last-child { margin-left: auto; }
+.sales-grid { flex: 1 0 auto; grid-template-rows: minmax(240px, 1fr) auto; }
+.sales-pad { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; overflow: auto; padding: var(--ab-pad); }
+.sales-link { display: inline-flex; align-items: center; min-height: var(--ab-target); color: var(--ab-link); font-weight: 650; }
+@media (min-width: 640px) and (max-width: 1199px) { .sales-grid { flex: none; grid-template-rows: none; grid-auto-rows: 280px; } .sales-grid > * { grid-column: span 6 !important; } }

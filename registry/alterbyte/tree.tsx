@@ -25,10 +25,24 @@ export type TreeProps = {
   /** Shows a filter box above the tree. */
   searchable?: boolean;
   searchPlaceholder?: string;
+  /** Lines that show what belongs to what: one per level (indent), or joined to each row (connectors). Default: none. */
+  guides?: "indent" | "connectors";
+  /** Draws a folder for a node with children (also an empty list), open or closed, and a file for the rest. A node's own icon wins. */
+  folders?: boolean;
   className?: string;
 };
 
-type Row = { node: TreeNode; level: number; parent?: string; index: number; count: number; open?: boolean; indent: boolean };
+/** trail has one entry per level above the row: true where that level still has rows further down. */
+type Row = { node: TreeNode; level: number; parent?: string; index: number; count: number; open?: boolean; indent: boolean; trail: boolean[] };
+
+const ICONS = {
+  closed: "M1.5 3h4.8l1.5 1.8h6.7V13h-13z",
+  open: "M1.5 13V3h4.8l1.5 1.8h5.7v2M1.5 13l2.3-6.2h11.7L13.2 13z",
+  file: "M3.5 1.5h5.8l3.2 3.2v9.8h-9zM9 1.8V5h3.2",
+};
+const Icon = ({ kind }: { kind: keyof typeof ICONS }) => (
+  <svg aria-hidden="true" className="ab-tree-icon" data-kind={kind} viewBox="0 0 16 16"><path d={ICONS[kind]} /></svg>
+);
 
 const parentsOf = (nodes: TreeNode[]): string[] => nodes.flatMap((n) => (n.children?.length ? [n.id, ...parentsOf(n.children)] : []));
 const prune = (nodes: TreeNode[], text: string): TreeNode[] =>
@@ -39,7 +53,7 @@ const prune = (nodes: TreeNode[], text: string): TreeNode[] =>
   });
 
 /** Resource tree. Keys: arrows, Home, End, Enter or Space, and typing the first letters. */
-export function Tree({ label, nodes, selected, onSelect, defaultExpanded, searchable, searchPlaceholder = "Filter...", className }: TreeProps) {
+export function Tree({ label, nodes, selected, onSelect, defaultExpanded, searchable, searchPlaceholder = "Filter...", guides, folders, className }: TreeProps) {
   // Store what the user closed, so nodes that arrive later start open, like the rest.
   const [closed, setClosed] = useState<Set<string>>(() => new Set(defaultExpanded ? parentsOf(nodes).filter((id) => !defaultExpanded.includes(id)) : []));
   const [filter, setFilter] = useState("");
@@ -50,17 +64,18 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
   const text = filter.trim().toLowerCase();
   const rows = useMemo(() => {
     const out: Row[] = [];
-    const walk = (list: TreeNode[], level: number, parent?: string) => {
-      const indent = list.some((n) => n.children?.length);
+    const walk = (list: TreeNode[], level: number, parent?: string, trail: boolean[] = []) => {
+      // With lines, every row keeps the twisty's room, so the lines meet the same spot.
+      const indent = !!guides || list.some((n) => n.children?.length);
       list.forEach((node, i) => {
         const open = node.children?.length ? !!text || !closed.has(node.id) : undefined;
-        out.push({ node, level, parent, index: i + 1, count: list.length, open, indent });
-        if (open) walk(node.children!, level + 1, node.id);
+        out.push({ node, level, parent, index: i + 1, count: list.length, open, indent, trail: level > 1 ? [...trail, i < list.length - 1] : trail });
+        if (open) walk(node.children!, level + 1, node.id, level > 1 ? [...trail, i < list.length - 1] : trail);
       });
     };
     walk(text ? prune(nodes, text) : nodes, 1);
     return out;
-  }, [nodes, text, closed]);
+  }, [nodes, text, closed, guides]);
 
   const has = (id?: string) => id !== undefined && rows.some((r) => r.node.id === id);
   const tabStop = has(focused) ? focused : has(selected) ? selected : rows[0]?.node.id;
@@ -101,13 +116,18 @@ export function Tree({ label, nodes, selected, onSelect, defaultExpanded, search
       {searchable ? <Input type="search" aria-label={`Filter ${label}`} placeholder={searchPlaceholder} value={filter} onChange={(e) => setFilter(e.target.value)} /> : null}
       <div ref={root} role="tree" aria-label={label} className="ab-tree-rows" onKeyDown={onKeyDown}>
         {rows.map((row) => {
-          const { node, level, open } = row;
+          const { node, level, open, trail } = row;
           return (
             <div key={node.id} role="treeitem" data-id={node.id} tabIndex={node.id === tabStop ? 0 : -1} aria-level={level} aria-setsize={row.count} aria-posinset={row.index} aria-expanded={open}
-              aria-selected={node.selectable === false ? undefined : node.id === selected} data-group={node.selectable === false || undefined} className="ab-tree-row" style={{ paddingLeft: (level - 1) * 12 + (row.indent ? 0 : 8) }}
+              aria-selected={node.selectable === false ? undefined : node.id === selected} data-group={node.selectable === false || undefined} className="ab-tree-row" style={{ paddingLeft: guides ? 0 : (level - 1) * 12 + (row.indent ? 0 : 8) }}
               onFocus={() => setFocused(node.id)} onClick={() => activate(row)}>
+              {guides && level > 1 ? (
+                <span aria-hidden="true" className="ab-tree-guides" data-guides={guides} data-leaf={open === undefined || undefined}>
+                  {trail.map((more, i) => <span key={i} data-line={guides === "indent" ? "through" : i === trail.length - 1 ? (more ? "branch" : "end") : more ? "through" : undefined} />)}
+                </span>
+              ) : null}
               {row.indent ? <span aria-hidden="true" className="ab-tree-twisty" onClick={open === undefined ? undefined : (e) => { e.stopPropagation(); if (!text) toggle(node.id); }}>{open === undefined ? "" : open ? "▾" : "▸"}</span> : null}
-              {node.icon}
+              {node.icon ?? (folders ? <Icon kind={node.children ? (open ? "open" : "closed") : "file"} /> : null)}
               <span className="ab-tree-label">{node.label}</span>
               {node.note !== undefined ? <span className="ab-tree-note">{node.note}</span> : null}
             </div>

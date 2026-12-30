@@ -190,6 +190,17 @@
   .ab-tree-row[aria-selected="true"]:focus-visible { outline-color: var(--ab-on-dark); box-shadow: inset 0 0 0 3px var(--ab-head); }
   .ab-tree-twisty { flex: none; display: grid; place-items: center; width: var(--ab-target); align-self: stretch; margin-right: -5px; }
   .ab-tree-label { overflow: hidden; text-overflow: ellipsis; } .ab-tree-note { margin-left: auto; color: var(--ab-muted); font-weight: 400; } [aria-selected="true"] > .ab-tree-note { color: inherit; }
+  /* One 16px cell per level. Its line at 12px falls under the middle of the parent's twisty. */
+  .ab-tree-guides { flex: none; display: flex; align-self: stretch; margin-right: -5px; }
+  .ab-tree-guides > span { position: relative; width: 16px; }
+  .ab-tree-guides > [data-line]::before { content: ""; position: absolute; top: 0; bottom: 0; left: 12px; border-left: 1px solid var(--ab-control-line); }
+  .ab-tree-guides > [data-line="end"]::before { bottom: calc(50% - 1px); }
+  .ab-tree-guides > :is([data-line="branch"], [data-line="end"])::after { content: ""; position: absolute; top: 50%; left: 12px; width: 10px; border-top: 1px solid var(--ab-control-line); }
+  .ab-tree-guides[data-leaf] > :is([data-line="branch"], [data-line="end"])::after { width: 22px; }
+  .ab-tree-icon { flex: none; width: var(--ab-icon); height: var(--ab-icon); fill: none; stroke: var(--ab-muted); stroke-width: 1.3; stroke-linejoin: round; }
+  .ab-tree-icon:not([data-kind="file"]) { stroke: var(--ab-bar-warn); fill: var(--ab-bar-warn-track); }
+  [aria-selected="true"] > .ab-tree-icon { stroke: currentColor; fill: none; }
+  [aria-selected="true"] > .ab-tree-guides > span::before, [aria-selected="true"] > .ab-tree-guides > span::after { border-color: currentColor; }
 
   .ab-tabs { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .ab-tablist { display: flex; flex: none; overflow-x: auto; background: linear-gradient(var(--ab-title-from), var(--ab-title-to)); border-bottom: 1px solid var(--ab-frame); }

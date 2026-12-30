@@ -76,6 +76,16 @@ test("docs text is centred on a wide screen", async ({ page }) => {
   expect(Math.abs((article.x - main.x) - (main.x + main.width - article.x - article.width))).toBeLessThanOrEqual(16);
 });
 
+test("trees beside each other end on the same line, and their rows stay inside", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(`${DOCS}/#/tree`);
+  const trees = page.locator(".doc-preview figure");
+  await expect(trees).toHaveCount(4);
+  expect(await bottom(trees.nth(0))).toBeCloseTo(await bottom(trees.nth(1)), 0);
+  expect(await bottom(trees.nth(2))).toBeCloseTo(await bottom(trees.nth(3)), 0);
+  expect(await page.locator(".doc-preview .ab-tree-rows").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0);
+});
+
 test("key figures are not cut off", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/");

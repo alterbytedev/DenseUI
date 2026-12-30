@@ -4,6 +4,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+- Tree: `guides` draws indent or connector lines, and `folders` draws folder and file icons. The docs page shows four styles with deeply nested folders.
+
 ## [0.5.2] - 2026-12-29
 
 ### Fixed

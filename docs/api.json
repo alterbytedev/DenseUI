@@ -2319,6 +2319,18 @@
      "doc": "Hint in the empty filter box."
     },
     {
+     "name": "guides",
+     "type": "\"indent\" | \"connectors\"",
+     "required": false,
+     "doc": "Lines that show what belongs to what: one per level (indent), or joined to each row (connectors). Default: none."
+    },
+    {
+     "name": "folders",
+     "type": "boolean",
+     "required": false,
+     "doc": "Draws a folder for a node with children (also an empty list), open or closed, and a file for the rest. A node's own icon wins."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,

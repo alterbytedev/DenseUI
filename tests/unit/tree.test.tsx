@@ -45,6 +45,19 @@ describe("Tree", () => {
     expect(focused()).toBe("dev");
   });
 
+  it("draws connectors that stop at the last child, and folders", () => {
+    const deep: TreeNode[] = [{ id: "r", label: "root", children: [{ id: "a", label: "a", children: [{ id: "a1", label: "a1" }] }, { id: "b", label: "b", children: [] }] }];
+    render(<Tree label="Files" nodes={deep} guides="connectors" folders />);
+    const row = (name: string) => screen.getByRole("treeitem", { name });
+    const lines = (name: string) => Array.from(row(name).querySelectorAll(".ab-tree-guides > span")).map((s) => s.getAttribute("data-line"));
+    expect(lines("root")).toEqual([]);
+    expect(lines("a")).toEqual(["branch"]);
+    expect(lines("a1")).toEqual(["through", "end"]);
+    expect(lines("b")).toEqual(["end"]);
+    const icon = (name: string) => row(name).querySelector(".ab-tree-icon")!.getAttribute("data-kind");
+    expect([icon("root"), icon("a1"), icon("b")]).toEqual(["open", "file", "closed"]);
+  });
+
   it("filters, keeps the parents, and recovers", async () => {
     render(<Tree label="Resources" nodes={nodes} searchable defaultExpanded={[]} />);
     expect(labels()).toEqual(["Production", "Development"]);

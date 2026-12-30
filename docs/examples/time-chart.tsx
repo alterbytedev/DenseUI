@@ -11,8 +11,9 @@ const series = [
 
 export default function Example() {
   return (
-    <PanelGrid className="h-60">
+    <PanelGrid className="grid-rows-[240px_240px]">
       <TimeChartPanel span={12} title="Traffic" note="Mbit/s" unit=" Mbit/s" times={times} series={series} limit={{ value: 700, name: "Line rate" }} />
+      <TimeChartPanel span={12} title="Traffic, total" note="Mbit/s" unit=" Mbit/s" times={times} series={series} stacked />
     </PanelGrid>
   );
 }

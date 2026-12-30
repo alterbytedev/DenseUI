@@ -65,6 +65,18 @@ function Props({ entry }: { entry: Entry }) {
   );
 }
 
+function Pager({ id }: { id: string }) {
+  const at = PAGES.findIndex((p) => p.id === id);
+  const previous = PAGES[at - 1];
+  const next = PAGES[at + 1];
+  return (
+    <nav className="doc-pager" aria-label="Previous and next">
+      {previous ? <a href={`#/${previous.id}`}>← {previous.title}</a> : <span />}
+      {next ? <a href={`#/${next.id}`}>{next.title} →</a> : <span />}
+    </nav>
+  );
+}
+
 function Component({ page }: { page: Page }) {
   const file = `./examples/${page.id}.tsx`;
   const Example = examples[file];
@@ -73,38 +85,70 @@ function Component({ page }: { page: Page }) {
     ;
   return (
     <>
-      <p>{page.summary}</p>
-      <h2>Install</h2>
+      <p className="doc-lead">{page.summary}</p>
+      <h2>Try it</h2>
+      {page.demo === undefined ? (
+        <>
+          <p>{page.tryIt} Change <b>Theme</b> and <b>Density</b> at the top to see it in every style.</p>
+          <div className="doc-preview"><Example /></div>
+        </>
+      ) : (
+        <p><a className="doc-open" href={`demo/index.html${page.demo}`}>Open the full screen</a> It fills the whole window, so it is shown in the demo. Use <b>Menu</b> there to come back.</p>
+      )}
+      <h2>Use it in your app</h2>
+      <p><b>1.</b> Install it (first time: see <a href="#/introduction">the introduction</a>).</p>
       <Code label="Install command">{`npx shadcn@latest add @alterbyte/${page.item}`}</Code>
-      <h2>Example</h2>
-      {page.demo === undefined
-        ? <div className="doc-preview"><Example /></div>
-        : <p>It fills the whole window. <a href={`demo/index.html${page.demo}`}>Open it in the live demo</a>.</p>}
+      <p><b>2.</b> Copy this code. It is exactly what runs above.</p>
       <Code label="Example code">{code}</Code>
       {page.keys ? <><h2>Keyboard</h2><table className="ab-table doc-keys"><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>{page.keys.map(([key, does]) => <tr key={key}><td><kbd>{key}</kbd></td><td>{does}</td></tr>)}</tbody></table></> : null}
       {page.notes ? <><h2>Good to know</h2><ul>{page.notes.map((n) => <li key={n}>{n}</li>)}</ul></> : null}
-      <h2>API</h2>
+      <h2>All options</h2>
+      <p>Every setting you can pass. <b>*</b> means required.</p>
       {entries.map((e) => <Props key={e.name} entry={e} />)}
+      <Pager id={page.id} />
     </>
+  );
+}
+
+const SCREENS = [
+  { href: "demo/index.html", title: "Demo console", text: "A database operations console with simulated data. Start here." },
+  { href: "demo/index.html#settings", title: "Settings screen", text: "Change values, save and discard." },
+  { href: "demo/index.html#login", title: "Sign-in screen", text: "Any name and password works." },
+];
+
+function Cards({ items }: { items: { href: string; title: string; text: string }[] }) {
+  return (
+    <ul className="doc-cards">
+      {items.map((c) => <li key={c.href}><a href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>)}
+    </ul>
   );
 }
 
 function Introduction() {
   return (
     <>
-      <p>Dense React components for ops consoles and enterprise admin apps: dark header, toolbar, resource tree, breadcrumb, stat strip, tabs, data grid, status bar. React 19 and TypeScript, styled by density tokens, with Tailwind CSS v4 support. Free, MIT license.</p>
-      <p><a href="demo/index.html">Open the live demo</a>: a database operations console built only from these parts, with simulated data.</p>
-      <h2>Install</h2>
-      <p>In a Next.js app with shadcn set up (<code>npx shadcn@latest init</code>), add the registry that is served next to these pages:</p>
+      <p className="doc-lead">Ready-made React parts for building dense admin screens, like monitoring and operations consoles. Free, MIT license.</p>
+      <h2>1. See what you can build</h2>
+      <Cards items={SCREENS} />
+      <h2>2. Pick a component</h2>
+      <p>Click one to try it, copy its code and read its options.</p>
+      {GROUPS.map((group) => (
+        <section key={group} className="doc-group" aria-label={group}>
+          <h3>{group}</h3>
+          <Cards items={PAGES.filter((p) => p.group === group).map((p) => ({ href: `#/${p.id}`, title: p.title, text: p.summary }))} />
+        </section>
+      ))}
+      <h2>3. Use it in your app</h2>
+      <p><b>Once:</b> in a Next.js app with shadcn set up (<code>npx shadcn@latest init</code>), connect it to this site.</p>
       <Code label="Add the registry">{`npx shadcn@latest registry add @alterbyte=${registryUrl()}`}</Code>
+      <p><b>Then</b> install everything, or one component with the command on its page.</p>
       <Code label="Install everything">npx shadcn@latest add @alterbyte/all</Code>
-      <p>Then add one line to your global stylesheet:</p>
+      <p><b>Last,</b> add the second line to your global stylesheet.</p>
       <Code label="Stylesheet">{`@import "tailwindcss";\n@import "../components/alterbyte/tailwind.css";`}</Code>
-      <h2>Density and theme</h2>
+      <p>To let people switch theme and density, wrap your app in the two providers. See <a href="#/theme">Theme</a> and <a href="#/density">Density</a>.</p>
       <Code label="Providers">{`<ThemeProvider defaultTheme="light">\n  <DensityProvider defaultDensity="compact">{children}</DensityProvider>\n</ThemeProvider>`}</Code>
-      <p>See <a href="#/density">Density</a> and <a href="#/theme">Theme</a>. Every component reads the same tokens, and every click target is at least 24 px.</p>
       <h2>Accessibility</h2>
-      <p>Every component can be used with the keyboard, and browser tests run automated accessibility checks in all densities and both themes. It has not been tested with real screen readers, in Firefox or Safari, or on real phones.</p>
+      <p>Every component can be used with the keyboard, and every click target is at least 24 px. Browser tests run automated accessibility checks in all densities and both themes. It has not been tested with real screen readers, in Firefox or Safari, or on real phones.</p>
     </>
   );
 }

@@ -10,7 +10,7 @@ Needs Node 22.12 or newer.
 ```bash
 npm install
 npx playwright install chromium   # once
-npm run dev                       # demo console and component pages
+npm run dev                       # demo console and screens
 npm run docs                      # docs site
 ```
 
@@ -28,7 +28,7 @@ npm run docs                      # docs site
 
 1. Write it in `registry/alterbyte/` and add its item to `registry.json`, also to `all`.
 2. Add `docs/examples/<name>.tsx` and an entry in `docs/pages.ts`.
-3. Add unit tests in `tests/unit/` and browser tests in `tests/e2e/`.
+3. Add unit tests in `tests/unit/` and browser tests in `tests/e2e/`. Component tests run on the docs example.
 4. Add a line to `CHANGELOG.md`.
 
 ## Before you send a change

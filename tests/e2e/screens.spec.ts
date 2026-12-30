@@ -43,21 +43,17 @@ for (const theme of ["light", "dark"]) {
   }
 }
 
-test("dark theme: the console and every component page are accessible", async ({ page }) => {
-  test.setTimeout(90_000);
+test("dark theme: the console is accessible, also its chart text", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ab-theme", "dark"));
   await page.goto("/");
   await expect(page.locator(".ab-root")).toHaveCSS("background-color", "rgb(14, 18, 26)");
   expect(await violations(page)).toEqual([]);
   expect(await strayChartText(page)).toEqual([]);
-  await page.goto("/#components");
-  for (const name of ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts", "Overlays"]) {
-    await page.locator("aside").getByRole("button", { name, exact: true }).click();
-    expect(await violations(page), name).toEqual([]);
-    if (name === "Charts") {
-      expect(await page.locator(".ab-plot text").count()).toBeGreaterThan(20);
-      expect(await strayChartText(page)).toEqual([]);
-    }
+  // The chart pages of the docs, which have bar charts too.
+  for (const id of ["time-chart", "bar-chart"]) {
+    await page.goto(`http://localhost:4174/#/${id}`);
+    await expect(page.locator(".ab-plot text").first()).toBeVisible();
+    expect(await strayChartText(page)).toEqual([]);
   }
 });
 

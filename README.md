@@ -163,7 +163,7 @@ Needs Node 22.12 or newer.
 ```bash
 npm install
 npx playwright install chromium   # once
-npm run dev                       # demo: operations console; add #components for the single components
+npm run dev                       # demo: operations console, settings and sign-in screens
 npm run docs                      # docs site
 npm run check                     # types, unit tests, licenses, generated files, browser and accessibility tests
 npm run test:install              # installs the kit into a fresh Next.js app; needs network

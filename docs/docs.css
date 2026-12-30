@@ -8,7 +8,14 @@
   .doc > h1 { margin: 0; font-size: 1.6em; font-weight: 700; }
   .doc > h2 { margin: 20px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--ab-line); font-size: 1.2em; font-weight: 650; }
   .doc-api > h3 { margin: 12px 0 4px; font-weight: 650; } .doc-api > h3 small { color: var(--ab-muted); font-weight: 400; }
-  .doc > h3 { margin: 12px 0 4px; font-weight: 650; }
+  .doc > h3, .doc-group > h3 { margin: 12px 0 4px; font-weight: 650; }
+  .doc > .doc-lead { font-size: 1.15em; }
+  .doc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
+  .doc-cards a { display: flex; flex-direction: column; height: 100%; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); color: var(--ab-text); text-decoration: none; }
+  .doc-cards a:hover { background: var(--ab-hover); } .doc-cards a b { color: var(--ab-link); } .doc-cards a span { color: var(--ab-muted); font-size: var(--ab-data-font); line-height: 1.35; }
+  .doc > p > a.doc-open { display: inline-flex; align-items: center; min-height: max(var(--ab-target), var(--ab-row)); margin-right: 8px; padding: 0 var(--ab-pad); background: var(--ab-primary); color: var(--ab-on-dark); font-weight: 650; text-decoration: none; }
+  .doc-pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 24px; border-top: 1px solid var(--ab-line); padding-top: 8px; }
+  .doc-pager a { display: inline-flex; align-items: center; min-height: var(--ab-target); color: var(--ab-link); }
   .doc > p, .doc-api > p { margin: 6px 0; } .doc > ul { margin: 6px 0; padding-left: 20px; list-style: disc; }
   .doc > p a, .doc > ul a { color: var(--ab-link); text-decoration: underline; }
   .doc > p code { background: var(--ab-subtle); padding: 0 3px; }

@@ -4,6 +4,13 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.14.1] - 2026-12-30
+
+### Fixed
+
+- Focus ring: a combobox, a number field and a field with text or a button beside it are ringed as one control, and joined buttons ring inside their own edge.
+- Combobox: the list is as wide as the whole control, not only the field, also with several choices.
+
 ## [0.14.0] - 2026-12-30
 
 ### Changed

@@ -413,6 +413,12 @@
   .ab-addon { display: flex; flex: none; align-items: center; height: var(--ab-row); border: 1px solid var(--ab-control-line); background: var(--ab-subtle); color: var(--ab-muted); padding-inline: var(--ab-pad); white-space: nowrap; }
   .ab-addon:has(> .ab-btn) { padding: 0; border: 0; }
   .ab-file { padding: 0; line-height: calc(var(--ab-row) - 2px); } .ab-file::file-selector-button { height: 100%; margin-inline-end: var(--ab-pad); border: 0; border-inline-end: 1px solid var(--ab-control-line); background: var(--ab-control); color: var(--ab-text); font: inherit; cursor: pointer; }
+  /* A field with parts joined to it is one control: the focus ring goes around all of it, and the list opens
+     under all of it. A joined button rings inside its own edge, so it does not cross its neighbour. */
+  :is(.ab-combobox, .ab-input-group):has(> .ab-input:focus-visible) { outline: 2px solid var(--ab-focus); outline-offset: 1px; }
+  :is(.ab-combobox, .ab-input-group) > .ab-input:focus-visible { outline: 0; }
+  :is(.ab-combobox, .ab-input-group, .ab-addon, .ab-btn-group, .ab-menubar, .ab-sidebar-bar) > .ab-btn:focus-visible { outline-offset: -2px; }
+  :is(.ab-combobox, .ab-input-group, .ab-addon, .ab-btn-group, .ab-menubar, .ab-sidebar-bar) > .ab-btn:is([data-variant="primary"], [data-variant="danger"]):focus-visible { outline-color: var(--ab-on-dark); outline-offset: -3px; }
   .ab-number .ab-input { width: 130px; text-align: end; font-variant-numeric: tabular-nums; }
   .ab-otp { display: flex; gap: var(--ab-gap); } .ab-otp > .ab-input { width: max(var(--ab-target), var(--ab-row)); padding: 0; text-align: center; font-weight: 650; }
   .ab-slider { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font-size: var(--ab-data-font); }

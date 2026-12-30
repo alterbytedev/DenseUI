@@ -1,5 +1,6 @@
 "use client";
 import { Combobox as Base } from "@base-ui/react/combobox";
+import { useRef, type RefObject } from "react";
 import { cx } from "./cx";
 import { usePlace } from "./density";
 import { useText } from "./locale";
@@ -21,11 +22,11 @@ type Shared = {
 // Options may be new objects on every render: the value decides, not the object.
 const same = (a: ComboboxOption, b: ComboboxOption) => a.value === b.value;
 
-function List({ adopt, empty }: { adopt: (el: HTMLElement | null) => void; empty: string }) {
+function List({ adopt, empty, anchor }: { adopt: (el: HTMLElement | null) => void; empty: string; anchor?: RefObject<HTMLElement | null> }) {
   const { t } = useText();
   return (
     <Base.Portal>
-      <Base.Positioner sideOffset={2} className="ab-positioner">
+      <Base.Positioner anchor={anchor} sideOffset={4} className="ab-positioner">
         <Base.Popup ref={adopt} className="ab-popup ab-listbox">
           <Base.Empty className="ab-listbox-empty">{t(empty)}</Base.Empty>
           <Base.List>
@@ -51,18 +52,19 @@ export type ComboboxProps = Shared & {
 export function Combobox({ label, options, value, defaultValue, onValueChange, placeholder = "Type to search", empty = "Nothing matches", disabled, id, className }: ComboboxProps) {
   const { t } = useText();
   const { marker, adopt } = usePlace();
+  const box = useRef<HTMLSpanElement>(null);
   const find = (v: string | null | undefined) => options.find((o) => o.value === v) ?? null;
   return (
     <>
       {marker}
       <Base.Root items={options} isItemEqualToValue={same} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue) } : { value: find(value) })}
         onValueChange={(next: ComboboxOption | null) => onValueChange?.(next?.value ?? null)}>
-        <span className={cx("ab-combobox", className)}>
+        <span ref={box} className={cx("ab-combobox", className)}>
           <Base.Input id={id} aria-label={label} placeholder={t(placeholder)} className="ab-input" />
           <Base.Clear className="ab-btn" aria-label={t("Clear {label}", { label })}>×</Base.Clear>
           <Base.Trigger className="ab-btn" aria-label={t("Show {label}", { label })}>▾</Base.Trigger>
         </span>
-        <List adopt={adopt} empty={empty} />
+        <List adopt={adopt} empty={empty} anchor={box} />
       </Base.Root>
     </>
   );
@@ -78,6 +80,7 @@ export type MultiComboboxProps = Shared & {
 export function MultiCombobox({ label, options, value, defaultValue, onValueChange, placeholder = "Type to add", empty = "Nothing matches", disabled, id, className }: MultiComboboxProps) {
   const { t } = useText();
   const { marker, adopt } = usePlace();
+  const box = useRef<HTMLDivElement>(null);
   // In the order they were picked.
   const find = (values: string[]) => values.flatMap((v) => options.find((o) => o.value === v) ?? []);
   return (
@@ -85,7 +88,7 @@ export function MultiCombobox({ label, options, value, defaultValue, onValueChan
       {marker}
       <Base.Root multiple items={options} isItemEqualToValue={same} disabled={disabled} {...(value === undefined ? { defaultValue: find(defaultValue ?? []) } : { value: find(value) })}
         onValueChange={(next: ComboboxOption[]) => onValueChange?.(next.map((o) => o.value))}>
-        <Base.Chips className={cx("ab-chips", className)} data-disabled={disabled || undefined}>
+        <Base.Chips ref={box} className={cx("ab-chips", className)} data-disabled={disabled || undefined}>
           <Base.Value>
             {(chosen: ComboboxOption[]) => (
               <>
@@ -99,7 +102,7 @@ export function MultiCombobox({ label, options, value, defaultValue, onValueChan
             )}
           </Base.Value>
         </Base.Chips>
-        <List adopt={adopt} empty={empty} />
+        <List adopt={adopt} empty={empty} anchor={box} />
       </Base.Root>
     </>
   );

@@ -265,3 +265,38 @@ for (const [name, width, allowed] of [["phone", 390, [9, 13, 14, 16, 17]], ["des
     }
   });
 }
+
+// A focus ring never crosses a part joined to the focused one, and no box cuts it off.
+for (const id of ["combobox", "number-field", "input-group", "toggle", "menubar", "sidebar"]) {
+  test(`focus rings stay tidy: ${id}`, async ({ page }) => {
+    await page.goto(`${DOCS}/#/${id}`);
+    await expect(page.locator(".doc-preview")).toBeVisible();
+    await page.keyboard.press("Tab"); // Focus set by script now counts as keyboard focus.
+    const bad = await page.locator(".doc-preview").evaluate((preview) => {
+      const out: string[] = [];
+      for (const el of Array.from(preview.querySelectorAll<HTMLElement>("button, input, select, textarea, a[href]"))) {
+        el.focus();
+        if (document.activeElement !== el) continue;
+        let ringed: HTMLElement | null = el;
+        while (ringed && ringed !== preview && getComputedStyle(ringed).outlineStyle === "none") ringed = ringed.parentElement;
+        if (!ringed || ringed === preview) continue;
+        const style = getComputedStyle(ringed);
+        const reach = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        if (reach <= 0) continue;
+        const r = ringed.getBoundingClientRect();
+        for (const other of Array.from(ringed.parentElement!.children)) {
+          const q = other.getBoundingClientRect();
+          if (other !== ringed && q.width > 1 && parseFloat(getComputedStyle(other).borderTopWidth) && Math.max(q.left - r.right, r.left - q.right, q.top - r.bottom, r.top - q.bottom) <= 0.5) out.push(`crosses: ${ringed.outerHTML.slice(0, 80)}`);
+        }
+        for (let box = ringed.parentElement; box && box !== preview; box = box.parentElement) {
+          if (getComputedStyle(box).overflow === "visible") continue;
+          const q = box.getBoundingClientRect();
+          if (r.left - reach < q.left - 0.5 || r.top - reach < q.top - 0.5 || r.right + reach > q.right + 0.5 || r.bottom + reach > q.bottom + 0.5) out.push(`cut off: ${ringed.outerHTML.slice(0, 80)}`);
+          break;
+        }
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
+  });
+}

@@ -16,8 +16,8 @@
   .doc > p > a.doc-open { display: inline-flex; align-items: center; min-height: max(var(--ab-target), var(--ab-row)); margin-right: 8px; padding: 0 var(--ab-pad); background: var(--ab-primary); color: var(--ab-on-dark); font-weight: 650; text-decoration: none; }
   .doc-pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 24px; border-top: 1px solid var(--ab-line); padding-top: 8px; }
   .doc-pager a { display: inline-flex; align-items: center; min-height: var(--ab-target); color: var(--ab-link); }
-  .doc > p, .doc-api > p { margin: 6px 0; } .doc > ul { margin: 6px 0; padding-left: 20px; list-style: disc; }
-  .doc > p a, .doc > ul a { color: var(--ab-link); text-decoration: underline; }
+  .doc > p, .doc-api > p { margin: 6px 0; } .doc > ul:not(.doc-cards) { margin: 6px 0; padding-left: 20px; list-style: disc; }
+  .doc > p a, .doc > ul:not(.doc-cards) a { color: var(--ab-link); text-decoration: underline; }
   .doc > p code { background: var(--ab-subtle); padding: 0 3px; }
   .doc-preview { line-height: 1.3; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-bg); }
   .doc-code { position: relative; margin: 6px 0; }

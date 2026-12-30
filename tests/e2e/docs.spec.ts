@@ -101,3 +101,11 @@ test("the demo on its own offers no link to docs it does not have", async ({ pag
   await expect(page.getByRole("menuitem", { name: "Settings screen" })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Documentation" })).toHaveCount(0);
 });
+
+test("the introduction's cards are plain cards that open their page", async ({ page }) => {
+  await page.goto(SITE);
+  for (const list of await page.locator(".doc-cards").all()) await expect(list).toHaveCSS("list-style-type", "none");
+  await expect(page.locator(".doc-cards a").first()).toHaveCSS("text-decoration-line", "none");
+  await page.locator(".doc-cards a", { hasText: "Data grid" }).click();
+  await expect(page.locator(".doc > h1")).toHaveText("Data grid");
+});

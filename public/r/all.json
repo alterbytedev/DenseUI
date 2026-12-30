@@ -16,7 +16,14 @@
     "@alterbyte/tree",
     "@alterbyte/tabs",
     "@alterbyte/toolbar",
-    "@alterbyte/time-chart"
+    "@alterbyte/time-chart",
+    "@alterbyte/menu",
+    "@alterbyte/dialog",
+    "@alterbyte/drawer",
+    "@alterbyte/toast",
+    "@alterbyte/command-palette",
+    "@alterbyte/progress",
+    "@alterbyte/empty-state"
   ],
   "type": "registry:block"
 }

@@ -192,7 +192,8 @@
       ],
       "registryDependencies": [
         "@alterbyte/foundation",
-        "@alterbyte/data-table"
+        "@alterbyte/data-table",
+        "@alterbyte/menu"
       ],
       "files": [
         {
@@ -279,6 +280,138 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:block",
+      "title": "Alterbyte UI menu",
+      "description": "Dropdown menu with groups, check and radio items and submenus. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/menu.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:block",
+      "title": "Alterbyte UI dialog",
+      "description": "Dialog and ConfirmDialog. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/dialog.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:block",
+      "title": "Alterbyte UI drawer",
+      "description": "Side panel for details. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/drawer.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:block",
+      "title": "Alterbyte UI toast",
+      "description": "Short messages, callable from anywhere. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/status"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/toast.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Alterbyte UI command palette",
+      "description": "Ctrl+K search over commands. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/command-palette.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:block",
+      "title": "Alterbyte UI progress",
+      "description": "Progress bar, also for tasks of unknown length. Built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/progress.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Alterbyte UI empty state",
+      "description": "Message for a place with nothing to show.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/empty-state.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:block",
       "title": "Alterbyte UI, everything",
@@ -296,7 +429,14 @@
         "@alterbyte/tree",
         "@alterbyte/tabs",
         "@alterbyte/toolbar",
-        "@alterbyte/time-chart"
+        "@alterbyte/time-chart",
+        "@alterbyte/menu",
+        "@alterbyte/dialog",
+        "@alterbyte/drawer",
+        "@alterbyte/toast",
+        "@alterbyte/command-palette",
+        "@alterbyte/progress",
+        "@alterbyte/empty-state"
       ]
     }
   ]

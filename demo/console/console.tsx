@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
 import { Badge } from "../../registry/alterbyte/badge";
 import { Button } from "../../registry/alterbyte/button";
+import { CommandPalette, type CommandGroup } from "../../registry/alterbyte/command-palette";
+import { ConfirmDialog } from "../../registry/alterbyte/dialog";
+import { Drawer } from "../../registry/alterbyte/drawer";
+import { EmptyState } from "../../registry/alterbyte/empty-state";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../../registry/alterbyte/menu";
+import { Progress } from "../../registry/alterbyte/progress";
+import { Toaster, toast } from "../../registry/alterbyte/toast";
 import { DataGrid, type GridColumn } from "../../registry/alterbyte/data-grid";
 import { DataTable, type Column } from "../../registry/alterbyte/data-table";
 import { DensitySwitch } from "../../registry/alterbyte/density";
@@ -92,11 +99,31 @@ const START = 9 * 3600 + 42 * 60;
 const clock = (s: number) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
 const last = (v: number[]) => v[v.length - 1];
 
+function EndSessions({ rows, onDone }: { rows: Row<"sessions">[]; onDone: () => void }) {
+  return (
+    <ConfirmDialog danger title={rows.length === 1 ? "End 1 session?" : `End ${rows.length} sessions?`} confirmLabel="End"
+      description={`SID ${rows.map((r) => r.sid).join(", ")}. Work that is not committed is rolled back. This is a demo: nothing happens.`}
+      trigger={<Button disabled={!rows.length}>End session</Button>}
+      onConfirm={() => { toast({ title: `End session: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); onDone(); }} />
+  );
+}
+
 export function Console() {
   const [target, setTarget] = useState("ERP-PROD-01");
   const [range, setRange] = useState<keyof typeof RANGES>("1 hour");
   const [tick, setTick] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [session, setSession] = useState<Row<"sessions">>();
+  const [sessionOpen, setSessionOpen] = useState(false);
+  const [backup, setBackup] = useState<number>();
+  useEffect(() => {
+    if (backup === undefined) return;
+    const timer = setTimeout(() => {
+      if (backup >= 100) { setBackup(undefined); toast({ title: "Backup finished (demo only)", tone: "ok" }); }
+      else setBackup(backup + 10);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [backup]);
   const [message, setMessage] = useState("Ready");
   useEffect(() => {
     if (!auto) return;
@@ -130,10 +157,23 @@ export function Console() {
     { id: "text", header: "Statement", value: (q) => q.text, mono: true, truncate: true },
   ];
 
+  const sessionColumns = useMemo(() => SESSIONS.map((c) => (c.id === "sid" ? { ...c, cell: (row: Row<"sessions">) => <button type="button" className="console-link" aria-label={`Details of session ${row.sid}`} onClick={() => { setSession(row); setSessionOpen(true); }}>{row.sid}</button> } : c)), []);
+  const open = (name: string) => { setTarget(name); setMessage(`Opened ${name}`); };
+  const refresh = () => { setTick(tick + 1); setMessage("Refreshed"); };
+  const commands: CommandGroup[] = [
+    { label: "Actions", items: [
+      { id: "refresh", label: "Refresh now", run: refresh },
+      { id: "pause", label: auto ? "Pause updates" : "Resume updates", run: () => setAuto(!auto) },
+      { id: "backup", label: "Start backup", run: () => setBackup((b) => b ?? 0) },
+    ] },
+    { label: "Open database", items: TREE.flatMap((g) => g.items.map((i) => ({ id: i.name, label: i.name, keywords: g.group, hint: g.group, run: () => open(i.name) }))) },
+  ];
+
   return (
     <AppShell>
       <AppHeader>
         <span><b>ALTERBYTE</b> Database Operations</span>
+        <CommandPalette groups={commands} trigger={<Button variant="ghost">Search <kbd>Ctrl K</kbd></Button>} />
         <span style={{ marginLeft: "auto" }}>Signed in as <b>dba.ops</b></span>
         <DensitySwitch />
         <Button variant="ghost" onClick={() => { location.hash = "components"; }}>Components</Button>
@@ -142,7 +182,17 @@ export function Console() {
         facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }, { label: "Alerts", value: `${count("critical")} critical, ${count("warning")} warning` }]}>
         <Select aria-label="Time range" value={range} onChange={(e) => setRange(e.target.value as keyof typeof RANGES)}>{Object.keys(RANGES).map((r) => <option key={r} value={r}>Last {r}</option>)}</Select>
         <Button onClick={() => setAuto(!auto)}>{auto ? "Pause" : "Resume"}</Button>
-        <Button onClick={() => { setTick(tick + 1); setMessage("Refreshed"); }}>Refresh</Button>
+        <Button onClick={refresh}>Refresh</Button>
+        <Menu>
+          <MenuTrigger>Actions</MenuTrigger>
+          <MenuContent align="end">
+            <MenuItem disabled={backup !== undefined} onClick={() => setBackup(0)}>Start backup</MenuItem>
+            <MenuItem onClick={() => toast({ title: "Statistics job queued (demo only)" })}>Gather statistics</MenuItem>
+            <MenuSeparator />
+            <MenuItem danger onClick={() => toast({ title: "Shutdown is blocked in this demo", tone: "critical" })}>Shut down</MenuItem>
+          </MenuContent>
+        </Menu>
+        {backup !== undefined && <Progress className="console-progress" label="Backup" value={backup} />}
       </ObjectHeader>
       <StatStrip>
         <Stat label="CPU" value={cpu.toFixed(0)} unit="%" trend={data.cpu.slice(-40)} tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
@@ -160,7 +210,7 @@ export function Console() {
         <Stat label="Last backup" value="4.7" unit="h ago" />
       </StatStrip>
       <AppBody>
-        <Sidebar aria-label="Databases"><Tree label="Databases" nodes={NODES} selected={target} searchable searchPlaceholder="Filter databases..." onSelect={(t) => { setTarget(t); setMessage(`Opened ${t}`); }} /></Sidebar>
+        <Sidebar aria-label="Databases"><Tree label="Databases" nodes={NODES} selected={target} searchable searchPlaceholder="Filter databases..." onSelect={open} /></Sidebar>
         <Main>
           <PanelGrid className="console">
             <TimeChartPanel span={6} title="Active sessions" note="average, by wait class" stacked digits={1} times={times} series={data.activity} limit={{ value: CORES, name: "CPU cores" }} formatTick={(t) => t.slice(0, 5)} />
@@ -179,10 +229,15 @@ export function Console() {
                 <Tab value="sessions">Sessions ({data.sessions.length})</Tab><Tab value="locks">Lock waits ({blocked.length})</Tab><Tab value="parameters">Parameters</Tab>
               </TabList>
               <TabPanel value="sessions">
-                <DataGrid label="Sessions" columns={SESSIONS} rows={data.sessions} rowId={(s) => String(s.sid)} selectable defaultSort={{ id: "cpu", desc: true }} searchPlaceholder="Filter: SID, user, SQL ID, wait..."
-                  actions={(rows, clear) => ["Trace", "End session"].map((name) => <Button key={name} disabled={!rows.length} onClick={() => { setMessage(`${name}: ${rows.map((r) => r.sid).join(", ")} (demo only)`); clear(); }}>{name}</Button>)} />
+                <DataGrid label="Sessions" columns={sessionColumns} rows={data.sessions} rowId={(s) => String(s.sid)} selectable defaultSort={{ id: "cpu", desc: true }} searchPlaceholder="Filter: SID, user, SQL ID, wait..."
+                  actions={(rows, clear) => (
+                    <>
+                      <Button disabled={!rows.length} onClick={() => { toast({ title: `Trace: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); clear(); }}>Trace</Button>
+                      <EndSessions rows={rows} onDone={clear} />
+                    </>
+                  )} />
               </TabPanel>
-              <TabPanel value="locks"><DataTable label="Lock waits" columns={locks} rows={blocked} rowId={(s) => String(s.sid)} empty="No session is waiting for a lock." /></TabPanel>
+              <TabPanel value="locks">{blocked.length ? <DataTable label="Lock waits" columns={locks} rows={blocked} rowId={(s) => String(s.sid)} /> : <EmptyState title="No lock waits">No session is waiting for a lock.</EmptyState>}</TabPanel>
               <TabPanel value="parameters"><DataTable label="Parameters" columns={PARAMS} rows={PARAMETERS} rowId={(p) => p[0]} /></TabPanel>
             </Tabs>
 
@@ -194,6 +249,12 @@ export function Console() {
           </PanelGrid>
         </Main>
       </AppBody>
+      <Drawer open={sessionOpen} onOpenChange={setSessionOpen} title={session ? `Session ${session.sid}` : "Session"} description={session ? `${session.user} on ${session.machine}, ${session.program}` : undefined}
+        footer={<Button onClick={() => { toast({ title: `Trace: ${session?.sid} (demo only)`, tone: "ok" }); setSessionOpen(false); }}>Trace session</Button>}>
+        {session && <DataTable label="Session figures" rowId={(r) => r[0]} columns={[{ id: "n", header: "Figure", value: (r: string[]) => r[0] }, { id: "v", header: "Value", value: (r: string[]) => r[1] }]}
+          rows={[["Status", session.status], ["Module", session.module], ["SQL ID", session.sql || "none"], ["Wait event", session.wait], ["Seconds", int(session.secs)], ["CPU %", session.cpu.toFixed(1)], ["Logical reads", int(session.reads)], ["Memory, MB", session.mem.toFixed(1)]]} />}
+      </Drawer>
+      <Toaster />
       <StatusBar><span role="status">{message}</span><span>Simulated data</span><span style={{ marginLeft: "auto" }}>{auto ? `Updates every ${SAMPLE_SECONDS} s` : "Paused"}</span><span>Last sample {clock(now)}</span></StatusBar>
     </AppShell>
   );

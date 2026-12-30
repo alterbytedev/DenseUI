@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette",
+  "title": "Alterbyte UI command palette",
+  "description": "Ctrl+K search over commands. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/command-palette.tsx",
+      "content": "\"use client\";\nimport { useEffect, useState, type ReactElement } from \"react\";\nimport { Autocomplete } from \"@base-ui/react/autocomplete\";\nimport { Dialog } from \"@base-ui/react/dialog\";\nimport { usePlace } from \"./density\";\n\nexport type Command = {\n  id: string;\n  label: string;\n  /** Extra words that also find it. */\n  keywords?: string;\n  /** Short text at the right, such as a type or a key. */\n  hint?: string;\n  run: () => void;\n};\nexport type CommandGroup = { label: string; items: Command[] };\n\nexport type CommandPaletteProps = {\n  groups: CommandGroup[];\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  trigger?: ReactElement;\n  /** Ctrl+K or Cmd+K opens it. */\n  hotkey?: boolean;\n  placeholder?: string;\n  label?: string;\n};\n\nconst matches = (command: Command, query: string) => {\n  const text = `${command.label} ${command.keywords ?? \"\"}`.toLowerCase();\n  return query.toLowerCase().split(/\\s+/).every((word) => text.includes(word));\n};\n\n/** Search box for everything the app can do. Arrows move, Enter runs, Escape closes. */\nexport function CommandPalette({ groups, open: controlled, onOpenChange, trigger, hotkey = true, placeholder = \"Type a command or a name...\", label = \"Command palette\" }: CommandPaletteProps) {\n  const { marker, adopt } = usePlace();\n  const [own, setOwn] = useState(false);\n  const open = controlled ?? own;\n  const setOpen = (next: boolean) => {\n    setOwn(next);\n    onOpenChange?.(next);\n  };\n\n  useEffect(() => {\n    if (!hotkey) return;\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key.toLowerCase() !== \"k\" || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;\n      e.preventDefault();\n      setOwn(true);\n      onOpenChange?.(true);\n    };\n    window.addEventListener(\"keydown\", onKey);\n    return () => window.removeEventListener(\"keydown\", onKey);\n  }, [hotkey, onOpenChange]);\n\n  return (\n    <>\n      {marker}\n      <Dialog.Root open={open} onOpenChange={setOpen}>\n        {trigger ? <Dialog.Trigger render={trigger} /> : null}\n        <Dialog.Portal>\n          <Dialog.Backdrop className=\"ab-backdrop\" />\n          <Dialog.Popup ref={adopt} className=\"ab-overlay ab-palette\" aria-label={label}>\n            <Autocomplete.Root inline open items={groups} autoHighlight=\"always\" keepHighlight itemToStringValue={(c: Command) => c.label} filter={matches}>\n              <Autocomplete.Input className=\"ab-input\" aria-label={label} placeholder={placeholder} />\n              <Autocomplete.Empty className=\"ab-palette-empty\">Nothing matches</Autocomplete.Empty>\n              <Autocomplete.List className=\"ab-palette-list\">\n                {(group: CommandGroup) => (\n                  <Autocomplete.Group key={group.label} items={group.items}>\n                    <Autocomplete.GroupLabel className=\"ab-menu-label\">{group.label}</Autocomplete.GroupLabel>\n                    <Autocomplete.Collection>\n                      {(command: Command) => (\n                        <Autocomplete.Item key={command.id} value={command} className=\"ab-menu-item\" onClick={() => { setOpen(false); command.run(); }}>\n                          {command.label}{command.hint ? <span className=\"ab-menu-end\">{command.hint}</span> : null}\n                        </Autocomplete.Item>\n                      )}\n                    </Autocomplete.Collection>\n                  </Autocomplete.Group>\n                )}\n              </Autocomplete.List>\n            </Autocomplete.Root>\n          </Dialog.Popup>\n        </Dialog.Portal>\n      </Dialog.Root>\n    </>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/command-palette.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

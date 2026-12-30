@@ -2,7 +2,7 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels and charts are done. Dialogs, menus, toasts and the dark theme come next.
+Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels, charts, dialogs, drawers, menus, toasts, the command palette, progress and empty states are done. Login and settings screens and the dark theme come next.
 
 ## Densities
 
@@ -77,6 +77,13 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `panel` | Panel, PanelGrid (12 columns) |
 | `time-chart` | TimeChart, TimeChartPanel: lines or stacked areas, limit line, table view |
 | `meter`, `sparkline`, `status` | Meter, BarValue, Sparkline, StatusDot, StatusText |
+| `dialog` | Dialog, DialogClose, ConfirmDialog (stays open until the action ends) |
+| `drawer` | Drawer, DrawerClose: details from the left or right |
+| `menu` | Menu, MenuTrigger, MenuContent, items, checkbox and radio items, submenus |
+| `toast` | `toast()` and `<Toaster />`; critical messages stay until closed, F6 moves focus to them |
+| `command-palette` | CommandPalette: search and run commands with Ctrl K or Cmd K |
+| `progress` | Progress, with a value or without one |
+| `empty-state` | EmptyState: why a place is empty and what to do |
 
 Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
 

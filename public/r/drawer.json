@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Alterbyte UI drawer",
+  "description": "Side panel for details. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/dialog"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/drawer.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Drawer as Base } from \"@base-ui/react/drawer\";\nimport { cx } from \"./cx\";\nimport { usePlace } from \"./density\";\nimport type { DialogProps } from \"./dialog\";\n\nexport type DrawerProps = Omit<DialogProps, \"size\" | \"footer\"> & { footer?: ReactNode; side?: \"right\" | \"left\" };\n\n/** Panel from the side, for details of one item. Closes with Escape, a click outside or a swipe. */\nexport function Drawer({ open, defaultOpen, onOpenChange, trigger, title, description, children, footer, side = \"right\", initialFocus, className }: DrawerProps) {\n  const { marker, adopt } = usePlace();\n  return (\n    <>\n      {marker}\n      <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={(next) => onOpenChange?.(next)} swipeDirection={side}>\n        {trigger ? <Base.Trigger render={trigger} /> : null}\n        <Base.Portal>\n          <Base.Backdrop className=\"ab-backdrop\" />\n          <Base.Viewport>\n            <Base.Popup ref={adopt} initialFocus={initialFocus} data-side={side} className={cx(\"ab-overlay ab-drawer\", className)}>\n              <div className=\"ab-overlay-head\">\n                <Base.Title>{title}</Base.Title>\n                <Base.Close className=\"ab-btn\" data-variant=\"ghost\" aria-label=\"Close\">×</Base.Close>\n              </div>\n              <Base.Content className=\"ab-overlay-body\">\n                {description ? <Base.Description>{description}</Base.Description> : null}\n                {children}\n              </Base.Content>\n              {footer ? <div className=\"ab-overlay-foot\">{footer}</div> : null}\n            </Base.Popup>\n          </Base.Viewport>\n        </Base.Portal>\n      </Base.Root>\n    </>\n  );\n}\n\nexport const DrawerClose = Base.Close;\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/drawer.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -60,7 +60,7 @@ test("sessions sort, filter and select", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Trace" })).toBeDisabled();
   await page.getByLabel("Select all rows").check();
   await page.getByRole("button", { name: "Trace" }).click();
-  await expect(page.locator("footer").getByRole("status")).toContainText("Trace:");
+  await expect(page.locator(".ab-toast")).toContainText("Trace:");
 });
 
 test("the numbers agree with each other", async ({ page }) => {
@@ -80,4 +80,46 @@ test("charts read out with the keyboard and as a table", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Active sessions" }).locator(".ab-tip")).toContainText(/08:42:\d\d/);
   await page.getByRole("button", { name: "Active sessions: show as table" }).click();
   await expect(page.getByRole("group", { name: "Active sessions, table" }).locator("tbody tr")).toHaveCount(30);
+});
+
+test("ending a session asks first", async ({ page }) => {
+  await page.getByRole("button", { name: "Pause" }).click();
+  await page.locator(".ab-table-grid tbody input").first().check();
+  await page.getByRole("button", { name: "End session" }).click();
+  const ask = page.getByRole("alertdialog", { name: "End 1 session?" });
+  await expect(ask).toBeVisible();
+  await ask.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByText("1 selected")).toBeVisible();
+  await page.getByRole("button", { name: "End session" }).click();
+  await ask.getByRole("button", { name: "End", exact: true }).click();
+  await expect(page.locator(".ab-toast")).toContainText("End session:");
+  await expect(page.getByText("0 selected")).toBeVisible();
+});
+
+test("Ctrl+K opens another database, and a SID opens the session", async ({ page }) => {
+  await page.keyboard.press("Control+k");
+  await page.keyboard.type("crm dr");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("CRM-DR-01");
+  await page.getByRole("button", { name: "Pause" }).click();
+  const sid = page.getByRole("button", { name: /^Details of session/ }).first();
+  const name = (await sid.getAttribute("aria-label"))!.replace("Details of session", "Session");
+  await sid.click();
+  await expect(page.getByRole("dialog", { name })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sid).toBeFocused();
+});
+
+test("a toast does not cover the buttons of a drawer", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Actions/ }).click();
+  await page.getByRole("menuitem", { name: "Shut down" }).click();
+  await expect(page.locator(".ab-toast")).toBeVisible();
+  await page.getByRole("button", { name: /^Details of session/ }).first().click();
+  await expect(page.getByRole("button", { name: "Trace session" })).toBeVisible();
+  await expect.poll(async () => {
+    const toast = (await page.locator(".ab-toast").boundingBox())!;
+    const foot = (await page.locator(".ab-drawer .ab-overlay-foot").boundingBox())!;
+    return foot.y - (toast.y + toast.height);
+  }).toBeGreaterThanOrEqual(0);
 });

@@ -3,6 +3,14 @@ import { Badge } from "../registry/alterbyte/badge";
 import { Breadcrumb, BreadcrumbItem } from "../registry/alterbyte/breadcrumb";
 import { Button } from "../registry/alterbyte/button";
 import { DataGrid, type GridColumn } from "../registry/alterbyte/data-grid";
+import { CommandPalette } from "../registry/alterbyte/command-palette";
+import { ConfirmDialog, Dialog, DialogClose } from "../registry/alterbyte/dialog";
+import { Drawer } from "../registry/alterbyte/drawer";
+import { EmptyState } from "../registry/alterbyte/empty-state";
+import { Field, Input } from "../registry/alterbyte/form";
+import { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuItem, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger, SubMenu } from "../registry/alterbyte/menu";
+import { Progress } from "../registry/alterbyte/progress";
+import { Toaster, toast } from "../registry/alterbyte/toast";
 import { DataTable } from "../registry/alterbyte/data-table";
 import { Meter } from "../registry/alterbyte/meter";
 import { ObjectHeader } from "../registry/alterbyte/object-header";
@@ -85,5 +93,42 @@ export function ChartPage() {
       <TimeChartPanel span={6} title="Traffic" note="Mbit/s" unit=" Mbit/s" times={TIMES} series={SERIES} limit={{ value: 700, name: "Line rate" }} />
       <TimeChartPanel span={6} title="Traffic, total" note="Mbit/s" unit=" Mbit/s" times={TIMES} series={SERIES} stacked />
     </PanelGrid>
+  );
+}
+
+export function OverlayPage() {
+  const [message, setMessage] = useState("Nothing done yet");
+  const [wrap, setWrap] = useState(true);
+  const [sort, setSort] = useState("name");
+  return (
+    <>
+      <div className="ab-panel flex flex-wrap items-center gap-ab-gap">
+        <Dialog title="Rename host" description="The new name is used everywhere." trigger={<Button>Dialog</Button>}
+          footer={<><DialogClose render={<Button>Cancel</Button>} /><DialogClose render={<Button variant="primary" onClick={() => setMessage("Renamed")}>Save</Button>} /></>}>
+          <Field label="New name"><Input /></Field>
+        </Dialog>
+        <ConfirmDialog danger title="Delete host?" description="This cannot be undone." confirmLabel="Delete" trigger={<Button>Confirm</Button>} onConfirm={() => setMessage("Deleted")} />
+        <Drawer title="Host details" description="alpha-01" trigger={<Button>Drawer</Button>}><p>Details of the host go here.</p></Drawer>
+        <Menu>
+          <MenuTrigger>Menu</MenuTrigger>
+          <MenuContent>
+            <MenuItem shortcut="R" onClick={() => setMessage("Restarted")}>Restart</MenuItem>
+            <SubMenu label="Move to"><MenuItem onClick={() => setMessage("Moved to Jakarta")}>Jakarta</MenuItem></SubMenu>
+            <MenuSeparator />
+            <MenuGroup label="View"><MenuCheckboxItem checked={wrap} onCheckedChange={setWrap}>Wrap lines</MenuCheckboxItem></MenuGroup>
+            <MenuRadioGroup value={sort} onValueChange={setSort}><MenuRadioItem value="name">By name</MenuRadioItem><MenuRadioItem value="size">By size</MenuRadioItem></MenuRadioGroup>
+            <MenuSeparator />
+            <MenuItem danger onClick={() => setMessage("Removed")}>Remove</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Button onClick={() => toast({ title: "Backup finished", description: "3 hosts, 12 GB", tone: "ok" })}>Toast</Button>
+        <Button onClick={() => toast({ title: "Disk almost full", tone: "critical", action: { label: "Open", onClick: () => setMessage("Opened disk") } })}>Critical toast</Button>
+        <CommandPalette groups={[{ label: "Commands", items: [{ id: "a", label: "Restart host", run: () => setMessage("Restarted") }, { id: "b", label: "Open logs", keywords: "journal", run: () => setMessage("Opened logs") }] }]} trigger={<Button>Command palette</Button>} />
+      </div>
+      <p className="ab-panel" data-testid="result">{message}</p>
+      <div className="ab-panel grid gap-ab-pad"><Progress label="Backup" value={64} /><Progress label="Checking" value={null} /></div>
+      <Panel title="Alerts"><EmptyState title="No alerts" action={<Button onClick={() => setMessage("Added a rule")}>Add a rule</Button>}>Everything is quiet. Add a rule to be told when it is not.</EmptyState></Panel>
+      <Toaster />
+    </>
   );
 }

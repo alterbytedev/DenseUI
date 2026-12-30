@@ -11,3 +11,6 @@
   .console-rail { grid-column: 1 / -1; grid-row: 4; grid-template: 1fr / repeat(3, minmax(0, 1fr)); }
   .console .wide { display: none; }
 }
+
+.console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.console-progress { width: 140px; }

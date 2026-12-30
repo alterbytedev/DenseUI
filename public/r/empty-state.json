@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Alterbyte UI empty state",
+  "description": "Message for a place with nothing to show.",
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/empty-state.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cx } from \"./cx\";\n\n/** For a place with nothing to show: say why, and what to do next. */\nexport function EmptyState({ title, children, action, className }: { title: string; children?: ReactNode; action?: ReactNode; className?: string }) {\n  return (\n    <div className={cx(\"ab-blank\", className)}>\n      <p className=\"ab-blank-title\">{title}</p>\n      {children ? <p>{children}</p> : null}\n      {action ? <div className=\"ab-blank-action\">{action}</div> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/empty-state.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

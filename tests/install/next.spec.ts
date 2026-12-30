@@ -29,6 +29,18 @@ test("the kit works in a fresh Next.js app", async ({ page }) => {
   await expect(page.locator(".recharts-area-area")).toHaveCount(2);
   await page.getByRole("tab", { name: "Notes" }).click();
   await expect(page.getByText("Nothing here")).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Backup" })).toHaveAttribute("aria-valuenow", "40");
+
+  // Overlays open, keep the density and close with Escape.
+  for (const [button, popup] of [["Dialog", ".ab-dialog"], ["Drawer", ".ab-drawer"], ["Menu", ".ab-popup"], ["Search", ".ab-palette"]]) {
+    await page.getByRole("button", { name: button }).click();
+    await expect(page.locator(popup)).toHaveAttribute("data-density", "comfortable");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(popup)).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "Confirm" }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.locator(".ab-toast")).toContainText("Host stopped");
 
   // Reload with a saved density that differs from the server's: no hydration error.
   await page.reload();

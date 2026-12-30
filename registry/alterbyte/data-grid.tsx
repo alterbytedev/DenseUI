@@ -1,6 +1,5 @@
 "use client";
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Menu } from "@base-ui/react/menu";
 import {
   columnFilteringFeature, columnVisibilityFeature, createFilteredRowModel, createPaginatedRowModel, createSortedRowModel, globalFilteringFeature,
   rowPaginationFeature, rowSelectionFeature, rowSortingFeature, tableFeatures, useTable, type ColumnDef,
@@ -8,8 +7,8 @@ import {
 import { Button } from "./button";
 import { cx } from "./cx";
 import { cellClass, cellTitle, type Column } from "./data-table";
-import { densityOf } from "./density";
 import { Input, Select } from "./form";
+import { Menu, MenuCheckboxItem, MenuContent, MenuTrigger } from "./menu";
 
 export type GridColumn<T> = Column<T> & {
   /** Adds a list above the grid to show only rows with one value. */
@@ -67,7 +66,6 @@ function moveFocus(e: KeyboardEvent<HTMLElement>) {
 
 export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, searchable = true, searchPlaceholder = "Filter rows...", columnMenu = true, pageSize, pageSizes = PAGE_SIZES, defaultSort, empty = "No rows match", className }: DataGridProps<T>) {
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: pageSize ?? Number.MAX_SAFE_INTEGER });
-  const [popupDensity, setPopupDensity] = useState<string>();
   const byId = useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns]);
   const defs = useMemo<ColumnDef<typeof features, T & object>[]>(() => columns.map((c) => ({
     id: c.id,
@@ -126,20 +124,14 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
         <span className="ab-grid-end">
           <span role="status">{selectable ? `${selected.length} selected, ` : ""}{total === rows.length ? `${total} rows` : `${total} of ${rows.length} rows`}</span>
           {columnMenu ? (
-            <Menu.Root modal={false}>
-              <Menu.Trigger className="ab-btn" onPointerDown={(e) => setPopupDensity(densityOf(e.currentTarget))} onFocus={(e) => setPopupDensity(densityOf(e.currentTarget))}>Columns <span aria-hidden="true">▾</span></Menu.Trigger>
-              <Menu.Portal>
-                <Menu.Positioner align="end" sideOffset={2} className="ab-positioner">
-                  <Menu.Popup data-density={popupDensity} className="ab-popup">
-                    {table.getAllLeafColumns().filter((c) => c.getCanHide()).map((c) => (
-                      <Menu.CheckboxItem key={c.id} className="ab-menu-item" checked={c.getIsVisible()} disabled={c.getIsVisible() && visible.length === 1} onCheckedChange={(on) => c.toggleVisibility(on)}>
-                        <span className="ab-menu-check"><Menu.CheckboxItemIndicator>✓</Menu.CheckboxItemIndicator></span>{byId.get(c.id)?.header}
-                      </Menu.CheckboxItem>
-                    ))}
-                  </Menu.Popup>
-                </Menu.Positioner>
-              </Menu.Portal>
-            </Menu.Root>
+            <Menu>
+              <MenuTrigger>Columns</MenuTrigger>
+              <MenuContent align="end">
+                {table.getAllLeafColumns().filter((c) => c.getCanHide()).map((c) => (
+                  <MenuCheckboxItem key={c.id} checked={c.getIsVisible()} disabled={c.getIsVisible() && visible.length === 1} onCheckedChange={(on) => c.toggleVisibility(on)}>{byId.get(c.id)?.header}</MenuCheckboxItem>
+                ))}
+              </MenuContent>
+            </Menu>
           ) : null}
         </span>
       </div>

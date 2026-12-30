@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
 import { AppShell, AppHeader, AppBody, Sidebar, Main, StatusBar } from "../registry/alterbyte/app-shell";
-import { ChartPage, GridPage, NavigationPage, TreePage } from "./gallery";
+import { ChartPage, GridPage, NavigationPage, TreePage, OverlayPage } from "./gallery";
 import { Toolbar, ToolbarButton } from "../registry/alterbyte/toolbar";
 import { Button } from "../registry/alterbyte/button";
 import { Badge } from "../registry/alterbyte/badge";
@@ -11,7 +11,7 @@ import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyt
 
 import { Console } from "./console/console";
 
-const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts"];
+const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts", "Overlays"];
 
 function Demo() {
   const { density } = useDensity();
@@ -88,6 +88,7 @@ function Demo() {
           {page === "Tree" && <TreePage />}
           {page === "Navigation" && <NavigationPage />}
           {page === "Charts" && <ChartPage />}
+          {page === "Overlays" && <OverlayPage />}
         </Main>
       </AppBody>
       <StatusBar><span role="status">{msg}</span><span>Density: {density}</span></StatusBar>

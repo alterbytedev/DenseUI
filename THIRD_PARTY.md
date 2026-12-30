@@ -8,7 +8,7 @@ Installed only with the components that need them. The rest needs only React 19.
 
 | Package | Version | License | Needed by |
 | --- | --- | --- | --- |
-| @base-ui/react | ^1.10.0 | MIT | data-grid, tabs, toolbar |
+| @base-ui/react | ^1.10.0 | MIT | data-grid, tabs, toolbar, menu, dialog, drawer, toast, command-palette, progress |
 | @tanstack/react-table | ^9.3.8 | MIT | data-grid |
 | react-is | ^19.0.0 | MIT | time-chart |
 | recharts | ^3.11.3 | MIT | time-chart |

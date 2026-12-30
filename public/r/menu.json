@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "title": "Alterbyte UI menu",
+  "description": "Dropdown menu with groups, check and radio items and submenus. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/menu.tsx",
+      "content": "\"use client\";\nimport { createContext, useContext, type ComponentProps, type ReactNode } from \"react\";\nimport { Menu as Base } from \"@base-ui/react/menu\";\nimport { cx } from \"./cx\";\nimport { usePlace } from \"./density\";\n\ntype Plain<P> = Omit<P, \"className\"> & { className?: string };\nconst Place = createContext<ReturnType<typeof usePlace>[\"adopt\"] | undefined>(undefined);\n\nexport function Menu({ modal = false, ...props }: ComponentProps<typeof Base.Root>) {\n  const place = usePlace();\n  return (\n    <Place.Provider value={place.adopt}>\n      {place.marker}\n      <Base.Root modal={modal} {...props} />\n    </Place.Provider>\n  );\n}\n\n/** A button by default. In a Toolbar use `<MenuTrigger render={<ToolbarButton />}>`. */\nexport function MenuTrigger({ className, render, children, ...props }: Plain<ComponentProps<typeof Base.Trigger>>) {\n  return <Base.Trigger render={render} className={cx(!render && \"ab-btn\", className)} {...props}>{children} <span aria-hidden=\"true\">▾</span></Base.Trigger>;\n}\n\nexport function MenuContent({ className, align = \"start\", side = \"bottom\", children }: { className?: string; align?: \"start\" | \"center\" | \"end\"; side?: \"top\" | \"bottom\" | \"left\" | \"right\"; children: ReactNode }) {\n  const adopt = useContext(Place);\n  return (\n    <Base.Portal>\n      <Base.Positioner align={align} side={side} sideOffset={2} className=\"ab-positioner\">\n        <Base.Popup ref={adopt} className={cx(\"ab-popup\", className)}>{children}</Base.Popup>\n      </Base.Positioner>\n    </Base.Portal>\n  );\n}\n\nexport function MenuItem({ className, shortcut, danger, children, ...props }: Plain<ComponentProps<typeof Base.Item>> & { shortcut?: string; danger?: boolean }) {\n  return (\n    <Base.Item className={cx(\"ab-menu-item\", className)} data-tone={danger ? \"danger\" : undefined} {...props}>\n      <span className=\"ab-menu-check\" />{children}{shortcut ? <kbd className=\"ab-menu-end\">{shortcut}</kbd> : null}\n    </Base.Item>\n  );\n}\n\nexport function MenuCheckboxItem({ className, children, ...props }: Plain<ComponentProps<typeof Base.CheckboxItem>>) {\n  return (\n    <Base.CheckboxItem className={cx(\"ab-menu-item\", className)} {...props}>\n      <span className=\"ab-menu-check\"><Base.CheckboxItemIndicator>✓</Base.CheckboxItemIndicator></span>{children}\n    </Base.CheckboxItem>\n  );\n}\n\nexport const MenuRadioGroup = Base.RadioGroup;\nexport function MenuRadioItem({ className, children, ...props }: Plain<ComponentProps<typeof Base.RadioItem>>) {\n  return (\n    <Base.RadioItem className={cx(\"ab-menu-item\", className)} {...props}>\n      <span className=\"ab-menu-check\"><Base.RadioItemIndicator>●</Base.RadioItemIndicator></span>{children}\n    </Base.RadioItem>\n  );\n}\n\nexport function MenuGroup({ label, children }: { label: string; children: ReactNode }) {\n  return <Base.Group><Base.GroupLabel className=\"ab-menu-label\">{label}</Base.GroupLabel>{children}</Base.Group>;\n}\n\nexport function MenuSeparator() {\n  return <Base.Separator className=\"ab-menu-line\" />;\n}\n\nexport function SubMenu({ label, children }: { label: ReactNode; children: ReactNode }) {\n  const adopt = useContext(Place);\n  return (\n    <Base.SubmenuRoot>\n      <Base.SubmenuTrigger className=\"ab-menu-item\"><span className=\"ab-menu-check\" />{label}<span aria-hidden=\"true\" className=\"ab-menu-end\">▸</span></Base.SubmenuTrigger>\n      <Base.Portal>\n        <Base.Positioner className=\"ab-positioner\" sideOffset={2}>\n          <Base.Popup ref={adopt} className=\"ab-popup\">{children}</Base.Popup>\n        </Base.Positioner>\n      </Base.Portal>\n    </Base.SubmenuRoot>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/menu.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

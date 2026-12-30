@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Alterbyte UI progress",
+  "description": "Progress bar, also for tasks of unknown length. Built on Base UI.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/progress.tsx",
+      "content": "\"use client\";\nimport { Progress as Base } from \"@base-ui/react/progress\";\nimport { cx } from \"./cx\";\n\n/** How far a task is. `value={null}` when that is not known. */\nexport function Progress({ label, value, max = 100, text, className }: { label: string; value: number | null; max?: number; text?: string; className?: string }) {\n  return (\n    <Base.Root value={value} max={max} aria-valuetext={text} className={cx(\"ab-progress\", className)}>\n      <Base.Label>{label}</Base.Label>\n      <span className=\"ab-progress-text\" aria-hidden=\"true\">{text ?? (value === null ? \"\" : `${Math.round((value / max) * 100)}%`)}</span>\n      <Base.Track className=\"ab-progress-track\"><Base.Indicator className=\"ab-progress-bar\" /></Base.Track>\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/progress.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

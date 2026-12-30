@@ -1,11 +1,24 @@
 "use client";
-import { createContext, useCallback, useContext, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useSyncExternalStore, type ReactNode } from "react";
 
 export type Density = "ultra" | "compact" | "comfortable";
 export const DENSITIES: Density[] = ["ultra", "compact", "comfortable"];
 
 /** Density where an element sits. Popups render outside that place, so they need to be told. */
 export const densityOf = (el: Element) => el.closest("[data-density]")?.getAttribute("data-density") ?? undefined;
+
+/**
+ * For popups: put `marker` where the popup belongs and `adopt` as the popup's ref, so it takes that density.
+ * Destructure the result: `place.marker` trips the react-hooks/refs lint rule in a Next.js app.
+ */
+export function usePlace() {
+  const at = useRef<HTMLSpanElement>(null);
+  const adopt = useCallback((popup: HTMLElement | null) => {
+    const density = at.current && densityOf(at.current);
+    if (popup && density) popup.setAttribute("data-density", density);
+  }, []);
+  return { marker: <span ref={at} hidden />, adopt };
+}
 
 const Ctx = createContext<{ density: Density; setDensity: (d: Density) => void } | null>(null);
 

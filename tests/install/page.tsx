@@ -4,16 +4,23 @@ import { useState } from "react";
 import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
 import { Badge } from "@/components/alterbyte/badge";
 import { Breadcrumb, BreadcrumbItem } from "@/components/alterbyte/breadcrumb";
+import { CommandPalette } from "@/components/alterbyte/command-palette";
 import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
 import { DensityProvider, DensitySwitch } from "@/components/alterbyte/density";
+import { ConfirmDialog, Dialog } from "@/components/alterbyte/dialog";
+import { Drawer } from "@/components/alterbyte/drawer";
+import { EmptyState } from "@/components/alterbyte/empty-state";
 import { Checkbox, Field, Input } from "@/components/alterbyte/form";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/alterbyte/menu";
 import { Meter } from "@/components/alterbyte/meter";
 import { ObjectHeader } from "@/components/alterbyte/object-header";
 import { Panel, PanelGrid } from "@/components/alterbyte/panel";
+import { Progress } from "@/components/alterbyte/progress";
 import { Stat, StatStrip } from "@/components/alterbyte/stat-strip";
 import { StatusDot } from "@/components/alterbyte/status";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/alterbyte/tabs";
 import { TimeChartPanel } from "@/components/alterbyte/time-chart";
+import { toast, Toaster } from "@/components/alterbyte/toast";
 import { Toolbar, ToolbarButton } from "@/components/alterbyte/toolbar";
 import { Tree } from "@/components/alterbyte/tree";
 
@@ -33,7 +40,13 @@ export default function Page() {
     <DensityProvider>
       <AppShell>
         <AppHeader><b>ALTERBYTE UI</b><Badge tone="ok">INSTALLED</Badge><span className="ml-auto"><DensitySwitch /></span></AppHeader>
-        <Toolbar landmark aria-label="Actions"><ToolbarButton variant="primary">Start</ToolbarButton><ToolbarButton className="px-6">Wide</ToolbarButton></Toolbar>
+        <Toolbar landmark aria-label="Actions"><ToolbarButton variant="primary">Start</ToolbarButton><ToolbarButton className="px-6">Wide</ToolbarButton>
+          <Dialog title="About" trigger={<ToolbarButton>Dialog</ToolbarButton>}>A dialog</Dialog>
+          <ConfirmDialog title="Stop host?" confirmLabel="Stop" trigger={<ToolbarButton>Confirm</ToolbarButton>} onConfirm={() => { toast({ title: "Host stopped", tone: "ok" }); }} />
+          <Drawer title="Details" trigger={<ToolbarButton>Drawer</ToolbarButton>}>A drawer</Drawer>
+          <Menu><MenuTrigger render={<ToolbarButton />}>Menu</MenuTrigger><MenuContent><MenuItem>Restart</MenuItem></MenuContent></Menu>
+          <CommandPalette trigger={<ToolbarButton>Search</ToolbarButton>} groups={[{ label: "Go to", items: [{ id: "sby", label: "Surabaya", run: () => setSite("sby") }] }]} />
+        </Toolbar>
         <ObjectHeader title="Fresh Next.js install" facts={[{ label: "Site", value: site }]} />
         <StatStrip><Stat label="CPU" value={81} unit="%" trend={[1, 3, 2, 5]} /><Stat label="Blocked" value={4} tone="critical" /></StatStrip>
         <AppBody>
@@ -52,11 +65,12 @@ export default function Page() {
               <Tabs framed defaultValue="hosts" className="col-span-12">
                 <TabList aria-label="Details"><Tab value="hosts">Hosts</Tab><Tab value="notes">Notes</Tab></TabList>
                 <TabPanel value="hosts"><DataGrid label="Hosts" columns={COLUMNS} rows={HOSTS} rowId={(h) => h.name} selectable pageSize={25} /></TabPanel>
-                <TabPanel value="notes"><p className="p-ab-pad">Nothing here</p></TabPanel>
+                <TabPanel value="notes"><Progress label="Backup" value={40} /><EmptyState title="Nothing here">No notes yet.</EmptyState></TabPanel>
               </Tabs>
             </PanelGrid>
           </Main>
         </AppBody>
+        <Toaster />
         <StatusBar><span role="status">Ready</span></StatusBar>
       </AppShell>
     </DensityProvider>

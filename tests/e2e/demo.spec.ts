@@ -66,6 +66,8 @@ for (const [density, want] of Object.entries(DENSITIES) as [Density, (typeof DEN
       await page.keyboard.press("Space");
       await expect(page.getByRole("checkbox", { name: "Monitor this host" })).not.toBeChecked();
       await page.keyboard.press("Tab");
+      await expect(page.getByRole("switch", { name: "Send alerts" })).toBeFocused();
+      await page.keyboard.press("Tab");
       await page.keyboard.press("Enter");
       await expect(page.getByRole("status")).toHaveText("Saved host-01 (demo only)");
     });

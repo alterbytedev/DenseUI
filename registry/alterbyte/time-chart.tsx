@@ -2,16 +2,11 @@
 import { useMemo, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "./button";
+import { colored, formatAxis as axis, formatNumber as number, niceMax, type Series } from "./chart-parts";
 import { DataTable } from "./data-table";
 import { Panel, type PanelProps } from "./panel";
 
-export type Series = {
-  name: string;
-  /** One value per entry in `times`. */
-  values: number[];
-  /** Default: the next --ab-series color. Set it to keep a series on its color when others are hidden. */
-  color?: string;
-};
+export type { Series };
 
 export type TimeChartProps = {
   label: string;
@@ -31,18 +26,11 @@ export type TimeChartProps = {
   formatTick?: (time: string) => string;
 };
 
-const niceMax = (v: number) => {
-  if (!(v > 0)) return 1;
-  const p = 10 ** Math.floor(Math.log10(v));
-  return [1, 1.2, 1.6, 2, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((m) => m >= v * 0.9999) ?? 10 * p;
-};
-const number = (v: number, digits: number) => v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const axis = (v: number) => (v >= 10000 ? `${number(v / 1000, 0)}K` : v.toLocaleString("en-US", { maximumFractionDigits: 2 }));
 const TABLE_ROWS = 30;
 
 export function TimeChart({ label, series, times, unit = "", digits = 0, stacked, limit, table, formatTick = (t) => t }: TimeChartProps) {
   const last = times.length - 1;
-  const lines = series.slice(0, 8).map((s, i) => ({ ...s, key: `s${i}`, color: s.color ?? `var(--ab-series-${i + 1})` }));
+  const lines = colored(series);
   const data = useMemo(() => times.map((time, i) => ({ i, time, ...Object.fromEntries(series.map((s, k) => [`s${k}`, s.values[i]])) })), [times, series]);
 
   if (table) {
@@ -69,7 +57,7 @@ export function TimeChart({ label, series, times, unit = "", digits = 0, stacked
             <CartesianGrid vertical={false} stroke="var(--ab-grid)" />
             <XAxis dataKey="i" type="number" domain={[0, Math.max(1, last)]} ticks={ticks} interval={0} height={17} tickLine={false} axisLine={{ stroke: "var(--ab-frame)" }}
               tick={({ x, y, payload }: { x: number | string; y: number | string; payload: { value: number } }) => <text x={x} y={Number(y) + 6} textAnchor={payload.value === 0 ? "start" : payload.value === last ? "end" : "middle"}>{formatTick(times[payload.value] ?? "")}</text>} />
-            <YAxis domain={[0, max]} ticks={[0, max / 2, max]} tickFormatter={axis} width={Math.max(30, 8 + 7 * Math.max(axis(max).length, axis(max / 2).length))} axisLine={false} tickLine={false} tickMargin={2} interval={0} />
+            <YAxis domain={[0, max]} ticks={[0, max / 2, max]} tickFormatter={axis} tick={{ fill: "var(--ab-muted)" }} width={Math.max(30, 8 + 7 * Math.max(axis(max).length, axis(max / 2).length))} axisLine={false} tickLine={false} tickMargin={2} interval={0} />
             <Tooltip isAnimationActive={false} cursor={{ stroke: "var(--ab-text)" }} content={({ active, label: at }) => active && typeof at === "number" ? (
               <div className="ab-tip">
                 <div>{times[at]}</div>

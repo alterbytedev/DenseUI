@@ -9,7 +9,10 @@ import { Badge } from "../registry/alterbyte/badge";
 import { Input, Select, Checkbox, Field } from "../registry/alterbyte/form";
 import { DensityProvider, DensitySwitch, useDensity } from "../registry/alterbyte/density";
 
+import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
+import { Switch } from "../registry/alterbyte/switch";
 import { Console } from "./console/console";
+import { Login, Settings } from "./screens";
 
 const PAGES = ["Buttons", "Form fields", "Badges", "Density scope", "Tailwind", "Data grid", "Tree", "Navigation", "Charts", "Overlays"];
 
@@ -31,7 +34,7 @@ function Demo() {
         <Button variant="ghost" onClick={() => { location.hash = ""; }}>Console</Button>
         <Input aria-label="Search" placeholder="Search..." style={{ maxWidth: 360 }} />
         <Badge tone="critical">3 CRITICAL</Badge>
-        <span style={{ marginLeft: "auto" }}><DensitySwitch /></span>
+        <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
       </AppHeader>
       <Toolbar landmark aria-label="Actions">
         {["Start", "Stop", "Restart", "Export CSV", "Refresh"].map((x) => (
@@ -62,6 +65,7 @@ function Demo() {
               <Field label="Environment"><Select><option>Production</option><option>Staging</option></Select></Field>
               <Field label="Owner"><Input disabled value="team-net" readOnly /></Field>
               <Checkbox label="Monitor this host" defaultChecked />
+              <Switch label="Send alerts" />
               <div><Button type="submit" variant="primary">Save</Button></div>
             </form>
           )}
@@ -100,9 +104,14 @@ const onHash = (notify: () => void) => { window.addEventListener("hashchange", n
 function App() {
   const hash = useSyncExternalStore(onHash, () => location.hash);
   // Separate keys: the console starts at ultra, the component pages at compact.
-  return hash === "#components"
-    ? <DensityProvider key="components"><Demo /></DensityProvider>
-    : <DensityProvider key="console" defaultDensity="ultra" storageKey="ab-console-density"><Console /></DensityProvider>;
+  const screen = hash === "#login" ? <Login /> : hash === "#settings" ? <Settings /> : <Console />;
+  return (
+    <ThemeProvider>
+      {hash === "#components"
+        ? <DensityProvider key="components"><Demo /></DensityProvider>
+        : <DensityProvider key="console" defaultDensity="ultra" storageKey="ab-console-density">{screen}</DensityProvider>}
+    </ThemeProvider>
+  );
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

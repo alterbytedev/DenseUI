@@ -7,7 +7,7 @@
       "name": "foundation",
       "type": "registry:block",
       "title": "Alterbyte UI foundation",
-      "description": "Density tokens, Tailwind v4 theme, buttons, form fields, badges, app shell.",
+      "description": "Density tokens, light and dark themes, Tailwind v4 theme, buttons, form fields, badges, app shell.",
       "files": [
         {
           "path": "registry/alterbyte/alterbyte.css",
@@ -38,6 +38,16 @@
           "path": "registry/alterbyte/badge.tsx",
           "type": "registry:file",
           "target": "components/alterbyte/badge.tsx"
+        },
+        {
+          "path": "registry/alterbyte/saved.ts",
+          "type": "registry:file",
+          "target": "components/alterbyte/saved.ts"
+        },
+        {
+          "path": "registry/alterbyte/theme.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/theme.tsx"
         },
         {
           "path": "registry/alterbyte/density.tsx",
@@ -269,7 +279,8 @@
       "registryDependencies": [
         "@alterbyte/foundation",
         "@alterbyte/panel",
-        "@alterbyte/data-table"
+        "@alterbyte/data-table",
+        "@alterbyte/chart-parts"
       ],
       "files": [
         {
@@ -412,6 +423,115 @@
       ]
     },
     {
+      "name": "chart-parts",
+      "type": "registry:block",
+      "title": "Alterbyte UI chart parts",
+      "description": "Number formats and series colors shared by the charts.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/chart-parts.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/chart-parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:block",
+      "title": "Alterbyte UI bar chart",
+      "description": "BarChart, BarChartPanel: grouped, stacked or horizontal bars, with a table view.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/chart-parts",
+        "@alterbyte/panel",
+        "@alterbyte/data-table"
+      ],
+      "dependencies": [
+        "recharts@^3.11.3",
+        "react-is@^19.0.0"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/bar-chart.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:block",
+      "title": "Alterbyte UI share bar",
+      "description": "Parts of a whole as one bar with its numbers.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/chart-parts"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/share-bar.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/share-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:block",
+      "title": "Alterbyte UI switch",
+      "description": "On/off control.",
+      "registryDependencies": [
+        "@alterbyte/foundation"
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/switch.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-screen",
+      "type": "registry:block",
+      "title": "Alterbyte UI sign-in screen",
+      "description": "LoginScreen: a sign-in form. Authentication is yours.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/panel"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/login-screen.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/login-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Alterbyte UI settings layout",
+      "description": "SettingsLayout, SettingsGroup, SettingRow.",
+      "registryDependencies": [
+        "@alterbyte/foundation",
+        "@alterbyte/panel"
+      ],
+      "files": [
+        {
+          "path": "registry/alterbyte/settings.tsx",
+          "type": "registry:file",
+          "target": "components/alterbyte/settings.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:block",
       "title": "Alterbyte UI, everything",
@@ -436,7 +556,13 @@
         "@alterbyte/toast",
         "@alterbyte/command-palette",
         "@alterbyte/progress",
-        "@alterbyte/empty-state"
+        "@alterbyte/empty-state",
+        "@alterbyte/chart-parts",
+        "@alterbyte/bar-chart",
+        "@alterbyte/share-bar",
+        "@alterbyte/switch",
+        "@alterbyte/login-screen",
+        "@alterbyte/settings"
       ]
     }
   ]

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "share-bar",
+  "title": "Alterbyte UI share bar",
+  "description": "Parts of a whole as one bar with its numbers.",
+  "registryDependencies": [
+    "@alterbyte/foundation",
+    "@alterbyte/chart-parts"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/share-bar.tsx",
+      "content": "import { colored, formatNumber } from \"./chart-parts\";\n\nexport type ShareBarProps = {\n  label: string;\n  /** Parts of one whole, up to 8. */\n  items: { name: string; value: number; color?: string }[];\n  unit?: string;\n  digits?: number;\n};\n\n/** One bar split into parts, with every part's number written below. Use it where a pie would go. */\nexport function ShareBar({ label, items, unit = \"\", digits = 0 }: ShareBarProps) {\n  const parts = colored(items);\n  const total = parts.reduce((sum, p) => sum + p.value, 0);\n  return (\n    <div className=\"ab-share\" role=\"group\" aria-label={label}>\n      <div className=\"ab-share-bar\" aria-hidden>\n        {parts.filter((p) => p.value > 0).map((p) => <i key={p.key} style={{ flexGrow: p.value, background: p.color }} />)}\n      </div>\n      <ul>\n        {parts.map((p) => (\n          <li key={p.key}>\n            <i style={{ background: p.color }} aria-hidden />\n            <span>{p.name}</span>\n            <b>{formatNumber(p.value, digits)}{unit}</b>\n            <small>{total > 0 ? formatNumber((p.value / total) * 100, 1) : \"0.0\"}%</small>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/share-bar.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -42,9 +42,26 @@ test("the kit works in a fresh Next.js app", async ({ page }) => {
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await expect(page.locator(".ab-toast")).toContainText("Host stopped");
 
+  // Charts, settings and the dark theme.
+  await page.getByRole("tab", { name: "More" }).click();
+  await expect(page.locator(".recharts-bar-rectangle")).toHaveCount(2);
+  await expect(page.getByRole("group", { name: "Disk" })).toContainText("75.0%");
+  await page.getByRole("switch", { name: "Automatic" }).click();
+  await expect(page.getByRole("switch", { name: "Automatic" })).toBeChecked();
+  await page.getByLabel("Theme", { exact: true }).selectOption("dark");
+  await expect(page.locator(".ab-root")).toHaveCSS("background-color", "rgb(14, 18, 26)");
+
   // Reload with a saved density that differs from the server's: no hydration error.
   await page.reload();
   await expect(page.getByLabel("Density", { exact: true })).toHaveValue("comfortable");
   await expect.poll(async () => (await page.getByRole("button", { name: "Start" }).boundingBox())?.height).toBe(32);
+  // The sign-in screen, with the theme saved above.
+  await page.goto("/login");
+  await expect(page.locator(".ab-root")).toHaveCSS("background-color", "rgb(14, 18, 26)");
+  await page.getByLabel("User name").fill("ana");
+  await page.getByLabel("Password").fill("nope");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator(".ab-alert")).toHaveText("Wrong password");
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   expect(problems).toEqual([]);
 });

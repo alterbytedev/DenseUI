@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Badge } from "../registry/alterbyte/badge";
+import { BarChartPanel } from "../registry/alterbyte/bar-chart";
+import { ShareBar } from "../registry/alterbyte/share-bar";
 import { Breadcrumb, BreadcrumbItem } from "../registry/alterbyte/breadcrumb";
 import { Button } from "../registry/alterbyte/button";
 import { DataGrid, type GridColumn } from "../registry/alterbyte/data-grid";
@@ -87,11 +89,16 @@ export function NavigationPage() {
   );
 }
 
+const SITES = ["Jakarta", "Surabaya", "Singapore", "Batam"];
+
 export function ChartPage() {
   return (
-    <PanelGrid style={{ gridTemplateRows: "240px" }}>
+    <PanelGrid style={{ gridTemplateRows: "240px 240px" }}>
       <TimeChartPanel span={6} title="Traffic" note="Mbit/s" unit=" Mbit/s" times={TIMES} series={SERIES} limit={{ value: 700, name: "Line rate" }} />
       <TimeChartPanel span={6} title="Traffic, total" note="Mbit/s" unit=" Mbit/s" times={TIMES} series={SERIES} stacked />
+      <BarChartPanel span={4} title="Requests by site" note="thousands" categories={SITES} series={[{ name: "Read", values: [420, 310, 180, 90] }, { name: "Write", values: [160, 120, 75, 40] }]} />
+      <BarChartPanel span={4} title="Largest tables" note="GB" horizontal categories={["gl_journal_lines", "audit_trail", "inv_onhand", "wf_item_log", "ap_invoices"]} series={[{ name: "Size", values: [812, 640, 388, 251, 140] }]} />
+      <Panel span={4} title="Disk used" note="TB"><ShareBar label="Disk used by type" unit=" TB" digits={1} items={[{ name: "Data", value: 25.1 }, { name: "Indexes", value: 9.4 }, { name: "Redo", value: 2.2 }, { name: "Archive", value: 11.7 }, { name: "Free", value: 14.6, color: "var(--ab-line)" }]} /></Panel>
     </PanelGrid>
   );
 }

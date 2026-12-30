@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 const read = (file: string) => readFileSync(`registry/alterbyte/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const css = read("alterbyte.css");
 const rules = css.slice(css.indexOf("@layer components {"));
 
-const colors = Object.fromEntries([...css.matchAll(/(--ab-[\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1].slice(5), m[2]]));
+const block = (selector: string) => css.slice(css.indexOf("{", css.indexOf(selector)) + 1, css.indexOf("}", css.indexOf(selector))).trim();
+const hexes = (text: string) => Object.fromEntries([...text.matchAll(/(--ab-[\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1].slice(5), m[2]]));
+const light = hexes(block(':root, [data-theme="light"] {'));
+const dark = { ...light, ...hexes(block('[data-theme="dark"] {')) };
+let colors = light;
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -33,16 +37,27 @@ it("maps only tokens that exist into the Tailwind theme", () => {
   expect(used.filter((name) => !css.includes(`${name}:`))).toEqual([]);
 });
 
-describe("contrast (WCAG AA)", () => {
+it("has the same dark tokens for the toggle and for the operating system", () => {
+  expect(block('[data-theme="system"] {')).toBe(block('[data-theme="dark"] {'));
+});
+
+it("gives every light color a dark value, apart from those that sit on dark bars in both", () => {
+  const set = block('[data-theme="dark"] {');
+  expect(Object.keys(light).filter((n) => !set.includes(`--ab-${n}:`) && !n.startsWith("dark-") && n !== "on-dark")).toEqual([]);
+});
+
+describe.each([["light", light], ["dark", dark]])("contrast (WCAG AA), %s", (_, theme) => {
+  beforeEach(() => { colors = theme; });
+
   it.each([
     ["text", "bg"], ["text", "surface"], ["text", "subtle"], ["text", "control"], ["text", "hover"],
-    ["muted", "bg"], ["muted", "zebra"], ["title-muted", "title-to"], ["table-text", "table-head"], ["table-text", "title-to"], ["text", "selected"], ["ok", "selected"], ["warn", "selected"], ["crit", "selected"], ["ok", "hover"], ["warn", "hover"], ["crit", "hover"], ["muted", "hover"], ["muted", "selected"], ["primary", "bg"], ["muted", "surface"], ["crit", "bg"], ["crit", "surface"],
+    ["muted", "bg"], ["muted", "zebra"], ["title-muted", "title-to"], ["table-text", "table-head"], ["table-text", "title-to"], ["text", "selected"], ["ok-text", "selected"], ["warn-text", "selected"], ["crit-text", "selected"], ["ok-text", "hover"], ["warn-text", "hover"], ["crit-text", "hover"], ["muted", "hover"], ["muted", "selected"], ["link", "bg"], ["link", "surface"], ["muted", "surface"], ["crit-text", "bg"], ["crit-text", "surface"], ["ok-text", "surface"], ["warn-text", "surface"],
     ["on-dark", "head"], ["on-dark", "bar"], ["on-dark", "primary"], ["on-dark", "dark-control"], ["on-dark", "dark-hover"], ["dark-muted", "dark-control"],
     ["on-dark", "ok"], ["on-dark", "warn"], ["on-dark", "crit"], ["on-dark", "info"], ["on-dark", "neutral"],
   ])("text %s on %s is at least 4.5", (a, b) => expect(contrast(a, b)).toBeGreaterThanOrEqual(4.5));
 
   it.each([
     ["control-line", "surface"], ["control-line", "control"], ["control-line", "bg"], ["dark-line", "head"],
-    ["primary", "bg"], ["primary", "surface"], ["dark-focus", "head"], ["dark-focus", "bar"],
+    ["link", "bg"], ["link", "surface"], ["dark-focus", "head"], ["dark-focus", "bar"],
   ])("border or focus ring %s on %s is at least 3", (a, b) => expect(contrast(a, b)).toBeGreaterThanOrEqual(3));
 });

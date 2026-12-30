@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { AppBody, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
+import { Button } from "../registry/alterbyte/button";
+import { DensitySwitch } from "../registry/alterbyte/density";
+import { Input, Select } from "../registry/alterbyte/form";
+import { LoginScreen } from "../registry/alterbyte/login-screen";
+import { SettingRow, SettingsGroup, SettingsLayout } from "../registry/alterbyte/settings";
+import { Switch } from "../registry/alterbyte/switch";
+import { ThemeSwitch } from "../registry/alterbyte/theme";
+import { Toaster, toast } from "../registry/alterbyte/toast";
+
+export function Login() {
+  return (
+    <LoginScreen product={<>ALTERBYTE <span style={{ fontWeight: 400 }}>Database Operations</span></>} header={<><ThemeSwitch /><DensitySwitch /></>}
+      description='Demo screen: any name and password works, and nothing is sent. Use the password "wrong" to see the error.'
+      footer={<><span>Simulated sign-in</span><span>v0.1</span></>}
+      onSubmit={async ({ password }) => {
+        await new Promise((done) => setTimeout(done, 300));
+        if (password === "wrong") return "Wrong user name or password";
+        location.hash = "";
+      }}>
+      <Button onClick={() => toast({ title: "Single sign-on is not part of the demo" })}>Sign in with SSO</Button>
+      <Toaster />
+    </LoginScreen>
+  );
+}
+
+type Values = Record<string, string | boolean>;
+type Field = { id: string; label: string; hint?: string; options?: string[]; number?: [number, number] };
+const SETTINGS: { id: string; label: string; groups: { title: string; fields: Field[] }[] }[] = [
+  { id: "general", label: "General", groups: [
+    { title: "Console", fields: [{ id: "name", label: "Console name", hint: "Shown in the header" }, { id: "zone", label: "Time zone", options: ["Asia/Jakarta", "Asia/Singapore", "UTC"] }, { id: "range", label: "Default time range", options: ["15 minutes", "1 hour", "4 hours"] }] },
+    { title: "Updates", fields: [{ id: "auto", label: "Update automatically" }, { id: "every", label: "Update every, seconds", number: [5, 600] }, { id: "compactNumbers", label: "Short numbers", hint: "1.4M instead of 1,400,000" }] },
+  ] },
+  { id: "alerts", label: "Alerts", groups: [
+    { title: "Thresholds", fields: [{ id: "cpu", label: "CPU warning, %", number: [1, 100] }, { id: "space", label: "Tablespace warning, %", number: [1, 100] }, { id: "lag", label: "Standby lag warning, s", number: [1, 3600] }] },
+    { title: "Delivery", fields: [{ id: "email", label: "Send email" }, { id: "address", label: "Address" }, { id: "quiet", label: "Quiet at night", hint: "Only critical alerts from 22:00 to 06:00" }] },
+  ] },
+  { id: "security", label: "Security", groups: [
+    { title: "Sessions", fields: [{ id: "timeout", label: "Sign out after, minutes", number: [5, 1440] }, { id: "mfa", label: "Require a second factor" }, { id: "confirm", label: "Ask before ending a session" }] },
+  ] },
+];
+const START: Values = { name: "Database Operations", zone: "Asia/Jakarta", range: "1 hour", auto: true, every: "5", compactNumbers: true, cpu: "80", space: "90", lag: "60", email: true, address: "dba@example.com", quiet: false, timeout: "30", mfa: true, confirm: true };
+const problem = (f: Field, value: string | boolean) => {
+  if (!f.number) return undefined;
+  const n = Number(value);
+  return String(value).trim() !== "" && n >= f.number[0] && n <= f.number[1] ? undefined : `Enter a number from ${f.number[0]} to ${f.number[1]}`;
+};
+
+export function Settings() {
+  const [section, setSection] = useState("general");
+  const [saved, setSaved] = useState(START);
+  const [values, setValues] = useState(START);
+  const changed = Object.keys(START).filter((k) => values[k] !== saved[k]).length;
+  const invalid = SETTINGS.flatMap((s) => s.groups.flatMap((g) => g.fields)).filter((f) => problem(f, values[f.id])).length;
+  const set = (id: string, value: string | boolean) => setValues((v) => ({ ...v, [id]: value }));
+  return (
+    <AppShell>
+      <AppHeader>
+        <h1 style={{ margin: 0, font: "inherit" }}><b>ALTERBYTE</b> Settings</h1>
+        <Button variant="ghost" onClick={() => { location.hash = ""; }}>Console</Button>
+        <span className="ab-header-end"><ThemeSwitch /><DensitySwitch /></span>
+      </AppHeader>
+      <AppBody>
+        <SettingsLayout sections={SETTINGS} current={section} onSelect={setSection} footer={<>
+          <span role="status">{invalid ? `${invalid} value${invalid > 1 ? "s" : ""} to correct` : changed ? `${changed} unsaved change${changed > 1 ? "s" : ""}` : "All changes saved"}</span>
+          <Button disabled={!changed} onClick={() => setValues(saved)}>Discard</Button>
+          <Button variant="primary" disabled={!changed || !!invalid} onClick={() => { setSaved(values); toast({ title: "Settings saved (demo only)", tone: "ok" }); }}>Save</Button>
+        </>}>
+          {SETTINGS.find((s) => s.id === section)!.groups.map((group) => (
+            <SettingsGroup key={group.title} title={group.title}>
+              {group.fields.map((f) => (
+                <SettingRow key={f.id} label={f.label} hint={f.hint} error={problem(f, values[f.id])}>
+                  {typeof START[f.id] === "boolean" ? <Switch checked={values[f.id] as boolean} onCheckedChange={(on) => set(f.id, on)} />
+                    : f.options ? <Select value={values[f.id] as string} onChange={(e) => set(f.id, e.target.value)}>{f.options.map((o) => <option key={o}>{o}</option>)}</Select>
+                      : <Input inputMode={f.number ? "numeric" : undefined} value={values[f.id] as string} onChange={(e) => set(f.id, e.target.value)} />}
+                </SettingRow>
+              ))}
+            </SettingsGroup>
+          ))}
+        </SettingsLayout>
+      </AppBody>
+      <StatusBar><span>Simulated settings</span><span>Nothing leaves this page</span></StatusBar>
+      <Toaster />
+    </AppShell>
+  );
+}

@@ -2,7 +2,7 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels, charts, dialogs, drawers, menus, toasts, the command palette, progress and empty states are done. Login and settings screens and the dark theme come next.
+Status: v0.1 in progress. Foundation, data grid, tree, tabs, toolbar, panels, charts, dialogs, drawers, menus, toasts, the command palette, progress, empty states, bar charts, sign-in and settings screens and the dark theme are done. The docs site comes next.
 
 ## Densities
 
@@ -84,6 +84,11 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `command-palette` | CommandPalette: search and run commands with Ctrl K or Cmd K |
 | `progress` | Progress, with a value or without one |
 | `empty-state` | EmptyState: why a place is empty and what to do |
+| `bar-chart` | BarChart, BarChartPanel: grouped, stacked or horizontal bars, table view |
+| `share-bar` | ShareBar: parts of a whole with their numbers |
+| `switch` | Switch |
+| `login-screen` | LoginScreen: the screen only, authentication is yours |
+| `settings` | SettingsLayout, SettingsGroup, SettingRow |
 
 Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
 
@@ -134,6 +139,17 @@ export function Console({ hosts, times, cpu }: { hosts: Host[]; times: string[];
 `demo/console/` is a full screen built only from these parts.
 
 DataGrid works on rows already in the browser. Server-side paging and virtual scrolling are not in it yet; set `pageSize` for more than a few hundred rows.
+
+## Themes
+
+Wrap the app in `ThemeProvider` and add `<ThemeSwitch />`. The themes are light (default), dark and system.
+Without React, put `data-theme="dark"` (or `"system"`) on any element: everything inside it follows.
+
+```tsx
+<ThemeProvider defaultTheme="system">
+  <DensityProvider>{children}</DensityProvider>
+</ThemeProvider>
+```
 
 ## Develop
 

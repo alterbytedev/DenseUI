@@ -23,7 +23,13 @@
     "@alterbyte/toast",
     "@alterbyte/command-palette",
     "@alterbyte/progress",
-    "@alterbyte/empty-state"
+    "@alterbyte/empty-state",
+    "@alterbyte/chart-parts",
+    "@alterbyte/bar-chart",
+    "@alterbyte/share-bar",
+    "@alterbyte/switch",
+    "@alterbyte/login-screen",
+    "@alterbyte/settings"
   ],
   "type": "registry:block"
 }

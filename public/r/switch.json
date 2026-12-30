@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Alterbyte UI switch",
+  "description": "On/off control.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@alterbyte/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/alterbyte/switch.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport { Switch as Base } from \"@base-ui/react/switch\";\nimport { cx } from \"./cx\";\n\nexport type SwitchProps = Omit<Base.Root.Props, \"className\" | \"children\"> & { label?: ReactNode; className?: string };\n\n/** On or off, applied at once or with the page's Save button. For a choice in a list, use Checkbox. */\nexport function Switch({ label, className, ...props }: SwitchProps) {\n  return (\n    <label className={cx(\"ab-switch\", className)}>\n      <Base.Root className=\"ab-switch-track\" {...props}>\n        <Base.Thumb className=\"ab-switch-thumb\" />\n      </Base.Root>\n      {label}\n    </label>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "components/alterbyte/switch.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

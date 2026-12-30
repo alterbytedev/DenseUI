@@ -8,10 +8,10 @@ Installed only with the components that need them. The rest needs only React 19.
 
 | Package | Version | License | Needed by |
 | --- | --- | --- | --- |
-| @base-ui/react | ^1.10.0 | MIT | data-grid, tabs, toolbar, menu, dialog, drawer, toast, command-palette, progress |
+| @base-ui/react | ^1.10.0 | MIT | data-grid, tabs, toolbar, menu, dialog, drawer, toast, command-palette, progress, switch |
 | @tanstack/react-table | ^9.3.8 | MIT | data-grid |
-| react-is | ^19.0.0 | MIT | time-chart |
-| recharts | ^3.11.3 | MIT | time-chart |
+| react-is | ^19.0.0 | MIT | time-chart, bar-chart |
+| recharts | ^3.11.3 | MIT | time-chart, bar-chart |
 
 With their own dependencies that is 49 packages, all under these licenses: BSD-3-Clause, ISC, MIT, MIT AND ISC AND BSD-3-Clause.
 

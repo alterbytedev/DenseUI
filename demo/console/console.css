@@ -12,5 +12,5 @@
   .console .wide { display: none; }
 }
 
-.console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }
 .console-progress { width: 140px; }

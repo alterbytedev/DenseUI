@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AppBody, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
 import { Badge } from "@/components/alterbyte/badge";
+import { BarChartPanel } from "@/components/alterbyte/bar-chart";
 import { Breadcrumb, BreadcrumbItem } from "@/components/alterbyte/breadcrumb";
 import { CommandPalette } from "@/components/alterbyte/command-palette";
 import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
@@ -17,9 +18,13 @@ import { ObjectHeader } from "@/components/alterbyte/object-header";
 import { Panel, PanelGrid } from "@/components/alterbyte/panel";
 import { Progress } from "@/components/alterbyte/progress";
 import { Stat, StatStrip } from "@/components/alterbyte/stat-strip";
+import { SettingRow, SettingsGroup, SettingsLayout } from "@/components/alterbyte/settings";
+import { ShareBar } from "@/components/alterbyte/share-bar";
 import { StatusDot } from "@/components/alterbyte/status";
+import { Switch } from "@/components/alterbyte/switch";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/alterbyte/tabs";
 import { TimeChartPanel } from "@/components/alterbyte/time-chart";
+import { ThemeProvider, ThemeSwitch } from "@/components/alterbyte/theme";
 import { toast, Toaster } from "@/components/alterbyte/toast";
 import { Toolbar, ToolbarButton } from "@/components/alterbyte/toolbar";
 import { Tree } from "@/components/alterbyte/tree";
@@ -37,9 +42,10 @@ const SERIES = [{ name: "Read", values: TIMES.map((_, i) => 100 + i * 5) }, { na
 export default function Page() {
   const [site, setSite] = useState("jkt");
   return (
+    <ThemeProvider>
     <DensityProvider>
       <AppShell>
-        <AppHeader><b>ALTERBYTE UI</b><Badge tone="ok">INSTALLED</Badge><span className="ml-auto"><DensitySwitch /></span></AppHeader>
+        <AppHeader><b>ALTERBYTE UI</b><Badge tone="ok">INSTALLED</Badge><span className="ml-auto flex gap-2"><ThemeSwitch /><DensitySwitch /></span></AppHeader>
         <Toolbar landmark aria-label="Actions"><ToolbarButton variant="primary">Start</ToolbarButton><ToolbarButton className="px-6">Wide</ToolbarButton>
           <Dialog title="About" trigger={<ToolbarButton>Dialog</ToolbarButton>}>A dialog</Dialog>
           <ConfirmDialog title="Stop host?" confirmLabel="Stop" trigger={<ToolbarButton>Confirm</ToolbarButton>} onConfirm={() => { toast({ title: "Host stopped", tone: "ok" }); }} />
@@ -63,9 +69,16 @@ export default function Page() {
                 </div>
               </Panel>
               <Tabs framed defaultValue="hosts" className="col-span-12">
-                <TabList aria-label="Details"><Tab value="hosts">Hosts</Tab><Tab value="notes">Notes</Tab></TabList>
+                <TabList aria-label="Details"><Tab value="hosts">Hosts</Tab><Tab value="notes">Notes</Tab><Tab value="more">More</Tab></TabList>
                 <TabPanel value="hosts"><DataGrid label="Hosts" columns={COLUMNS} rows={HOSTS} rowId={(h) => h.name} selectable pageSize={25} /></TabPanel>
                 <TabPanel value="notes"><Progress label="Backup" value={40} /><EmptyState title="Nothing here">No notes yet.</EmptyState></TabPanel>
+                <TabPanel value="more">
+                  <BarChartPanel title="By site" categories={["Jakarta", "Surabaya"]} series={[{ name: "Hosts", values: [30, 30] }]} horizontal className="h-40" />
+                  <ShareBar label="Disk" items={[{ name: "Used", value: 3 }, { name: "Free", value: 1 }]} />
+                  <SettingsLayout sections={[{ id: "a", label: "General" }]} current="a" onSelect={() => {}}>
+                    <SettingsGroup title="Updates"><SettingRow label="Automatic"><Switch /></SettingRow></SettingsGroup>
+                  </SettingsLayout>
+                </TabPanel>
               </Tabs>
             </PanelGrid>
           </Main>
@@ -74,5 +87,6 @@ export default function Page() {
         <StatusBar><span role="status">Ready</span></StatusBar>
       </AppShell>
     </DensityProvider>
+    </ThemeProvider>
   );
 }

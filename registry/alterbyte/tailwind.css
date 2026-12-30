@@ -39,6 +39,10 @@
   --color-ab-crit: var(--ab-crit);
   --color-ab-info: var(--ab-info);
   --color-ab-neutral: var(--ab-neutral);
+  --color-ab-link: var(--ab-link);
+  --color-ab-ok-text: var(--ab-ok-text);
+  --color-ab-warn-text: var(--ab-warn-text);
+  --color-ab-crit-text: var(--ab-crit-text);
   --color-ab-series-1: var(--ab-series-1);
   --color-ab-series-2: var(--ab-series-2);
   --color-ab-series-3: var(--ab-series-3);

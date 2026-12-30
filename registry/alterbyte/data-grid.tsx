@@ -153,7 +153,6 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
   const { t, locale } = useText();
   const [widths, setWidths] = useState<Sizes>({});
   const [pins, setPins] = useState<Record<string, "start" | "end" | undefined>>(() => Object.fromEntries(columns.map((c) => [c.id, c.pin])));
-  const [offsets, setOffsets] = useState<Sizes>({});
   const [view0, setView] = useState({ top: 0, height: 600, row: 24 });
   const scroller = useRef<HTMLDivElement>(null);
   const tableEl = useRef<HTMLTableElement>(null);
@@ -241,31 +240,32 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
   };
 
   const pinned = visible.some((c) => pins[c.id]);
-  // Each pinned column starts where the ones before it (or after it, at the end) stop.
+  const ids = [...(selectable ? [PICK] : []), ...visible.map((c) => c.id)];
+  const pinAt = (id: string) => `--ab-pin-${ids.indexOf(id)}`;
+  // Each pinned column starts where the ones before it (or after it, at the end) stop. The cells read it from the table.
   useLayoutEffect(() => {
     const el = tableEl.current;
     if (!el || !pinned) return;
     const sizes = measure(el);
-    const next: Sizes = {};
-    let at = 0;
-    for (const id of [...(selectable ? [PICK] : []), ...visible.filter((c) => pins[c.id] === "start").map((c) => c.id)]) { next[id] = at; at += sizes[id] ?? 0; }
-    at = 0;
-    for (const id of visible.filter((c) => pins[c.id] === "end").map((c) => c.id).reverse()) { next[id] = at; at += sizes[id] ?? 0; }
-    if (JSON.stringify(next) !== JSON.stringify(offsets)) setOffsets(next);
+    const line = (side: string[]) => {
+      let at = 0;
+      for (const id of side) { el.style.setProperty(pinAt(id), `${at}px`); at += sizes[id] ?? 0; }
+    };
+    line(ids.filter((id) => id === PICK || pins[id] === "start"));
+    line(ids.filter((id) => pins[id] === "end").reverse());
   });
   const fit = () => {
-    const row = tableEl.current?.querySelector<HTMLElement>("tbody tr[data-row]")?.offsetHeight;
+    const el = tableEl.current;
+    const row = el?.querySelector<HTMLElement>("tbody tr[data-row]")?.offsetHeight;
+    // Rows come and go while scrolling: hold the widths, so the columns do not move under the reader.
+    if (el && row) { const now = measure(el); setWidths((w) => (Object.keys(w).length ? w : now)); }
     const height = scroller.current?.clientHeight;
     setView((v) => ((row && row !== v.row) || (height && height !== v.height) ? { ...v, row: row || v.row, height: height || v.height } : v));
   };
-  // Rows come and go while scrolling: hold the widths, so the columns do not move under the reader.
   const locked = Object.keys(widths).length > 0;
   useLayoutEffect(() => {
-    const el = tableEl.current;
-    if (!virtual || !el || !shown.length) return;
-    if (!locked && el.offsetWidth) setWidths(measure(el));
-    fit();
-  });
+    if (virtual && shown.length) fit();
+  }, [virtual, shown.length, locked]);
   // A taller window or another density changes how many rows fit, without a render of this grid.
   useEffect(() => {
     if (!virtual || typeof ResizeObserver === "undefined") return;
@@ -278,7 +278,6 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
   const span = visible.length + (selectable ? 1 : 0);
   const gap = (rows: number) => (rows > 0 ? <tr aria-hidden="true"><td colSpan={span} className="ab-gap-row" style={{ height: rows * view0.row }} /></tr> : null);
 
-  const ids = [...(selectable ? [PICK] : []), ...visible.map((c) => c.id)];
   const widthOf = (id: string) => widths[id] ?? (id === PICK ? 26 : DEFAULT_WIDTH);
   const resize = (id: string, by: number, from?: Sizes) => {
     const base = from ?? (locked ? widths : measure(tableEl.current!));
@@ -298,7 +297,7 @@ export function DataGrid<T>({ label, columns, rows, rowId, selectable, actions, 
   };
   const place = (id: string): { "data-pin"?: string; style?: CSSProperties } => {
     const side = id === PICK ? (visible.some((c) => pins[c.id] === "start") ? "start" : undefined) : pins[id];
-    return side ? { "data-pin": side, style: side === "start" ? { insetInlineStart: offsets[id] ?? 0 } : { insetInlineEnd: offsets[id] ?? 0 } } : {};
+    return side ? { "data-pin": side, style: { [side === "start" ? "insetInlineStart" : "insetInlineEnd"]: `var(${pinAt(id)}, 0px)` } } : {};
   };
   const exportRows = () => {
     const rows = selected.length ? selected : server ? shown : table.getPrePaginatedRowModel().rows;

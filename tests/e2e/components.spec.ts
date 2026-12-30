@@ -178,3 +178,44 @@ test("menu, submenu, toast and command palette work with the keyboard only", asy
   await page.keyboard.press("Enter");
   await expect(preview).toContainText("Ran: Backup");
 });
+
+test("data grid: pinned columns line up, stay in place and follow a resize; virtual rows hold their widths", async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 800 }); // narrow, so the grid scrolls sideways
+  await open(page, "data-grid");
+  const grid = page.locator(".doc-preview .ab-grid").first();
+  const table = grid.locator("table");
+  const scroll = (to: { left?: number; top?: number }) => grid.locator(".ab-scroll").evaluate((el, at) => { el.scrollTo(at); }, to);
+  /** Pinned cells of the header and of a body row: where they are, from the edge of the grid. */
+  const places = () => grid.locator(".ab-scroll").evaluate((el) => ["thead tr", "tbody tr[data-row]"].map((row) =>
+    Array.from(el.querySelector(row)!.querySelectorAll("[data-pin=start]"), (cell) => { const r = cell.getBoundingClientRect(); return [Math.round(r.left - el.getBoundingClientRect().left - el.clientLeft), Math.round(r.width)]; })));
+  const linedUp = async (count: number) => {
+    for (const row of await places()) {
+      expect(row).toHaveLength(count);
+      let at = 0;
+      for (const [left, width] of row) { expect(Math.abs(left - at)).toBeLessThanOrEqual(1); at += width; }
+    }
+  };
+  await expect(table).toHaveAttribute("data-fixed", "true");
+
+  await page.getByRole("button", { name: /Columns/ }).click();
+  await page.getByRole("group", { name: "Pinned to the left" }).getByRole("menuitemcheckbox", { name: "Site" }).click();
+  await page.keyboard.press("Escape");
+  const edge = grid.getByRole("separator", { name: "Resize Host" });
+  await edge.focus();
+  for (let i = 0; i < 30; i++) await page.keyboard.press("ArrowRight");
+  await scroll({ left: 150 });
+  expect(await grid.locator(".ab-scroll").evaluate((el) => el.scrollLeft)).toBeGreaterThan(50);
+  await linedUp(3); // the checkbox, Host and Site
+
+  const widths = () => table.locator("thead th").evaluateAll((all) => all.map((th) => (th as HTMLElement).offsetWidth));
+  const before = await widths();
+  await scroll({ top: 2000, left: 150 });
+  await expect(table.locator("tbody tr[data-row]").first()).not.toHaveAttribute("aria-rowindex", "2");
+  expect(await widths()).toEqual(before);
+  await linedUp(3);
+
+  await edge.dblclick(); // back to the widths of the content, and held again
+  await expect(table).toHaveAttribute("data-fixed", "true");
+  expect(await widths()).not.toEqual(before);
+  await linedUp(3);
+});

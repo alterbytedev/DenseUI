@@ -4,6 +4,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [Unreleased]
+
+### Fixed
+
+- Data grid: passes the lint rules of a new Next.js app, and pinned columns no longer cost a second render.
+
 ## [0.12.0] - 2026-12-30
 
 ### Added

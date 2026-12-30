@@ -21,14 +21,16 @@ export function StatGroup({ title, className, children }: { title: string; class
 }
 
 /** One row. `tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out. */
-export function Stat({ label, value, unit, trend, tone, action, className }: {
+export function Stat({ label, value, unit, trend, tone, action, onOpen, className }: {
   label: string; value: ReactNode; unit?: ReactNode; trend?: number[]; tone?: "warning" | "critical";
   /** A link or button to deal with it. Only the "problems" variant shows it. */
-  action?: ReactNode; className?: string;
+  action?: ReactNode;
+  /** Makes the whole row a button, to go to what is behind the figure. */
+  onOpen?: () => void; className?: string;
 }) {
   return (
     <div data-tone={tone} className={cx("ab-stat", className)}>
-      <dt title={label}>{label}</dt>
+      <dt title={label}>{onOpen ? <button type="button" className="ab-stat-open" onClick={onOpen}>{label}</button> : label}</dt>
       {trend ? <dd className="ab-stat-trend"><Sparkline values={trend} width={36} height={14} /></dd> : null}
       <dd className="ab-stat-value">{value}{unit ? <small>{unit}</small> : null}</dd>
       {action ? <dd className="ab-stat-action">{action}</dd> : null}

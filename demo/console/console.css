@@ -1,25 +1,14 @@
 /* Only the page layout. Everything else comes from the kit. */
 @font-face { font-family: Inter; font-weight: 100 900; src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
 
-.console { --tables: calc(16 * var(--ab-data-row) + 70px); flex: 1; grid-template: minmax(168px, 1fr) var(--tables) minmax(240px, 2fr) / repeat(12, minmax(0, 1fr)) 300px; }
+/* Fills what is left under the key figures. Only a very short window scrolls the page. */
+.console { display: flex; flex: 1 0 440px; gap: 4px; min-height: 0; }
+.console > .ab-split { flex: 1; height: auto; background: none; border: 0; }
+.console .ab-split > div > .ab-tabs { flex: 1; }
+.console-top { flex: 1; grid-template-rows: minmax(104px, 2fr) minmax(96px, 3fr); }
 .console-stack { grid-column: span 4; display: grid; grid-template-rows: minmax(0, 9fr) minmax(0, 7fr); gap: 4px; min-height: 0; }
-.console-rail { grid-column: 13; grid-row: 1 / 4; display: grid; grid-template-rows: minmax(0, 20fr) minmax(0, 16.5fr) minmax(0, 11.5fr); gap: 4px; min-height: 0; }
-
-/* Smaller screens: the rail moves under the grid and the page scrolls. */
-@media (max-width: 1599px) {
-  .console { flex: none; grid-template: 180px var(--tables) 340px 220px 250px / repeat(12, minmax(0, 1fr)); }
-  /* Wider statements, and the sessions come right after them; hosts and disks move under the sessions. */
-  .console > .console-sql { grid-column: span 8 !important; }
-  .console > .console-waits { grid-column: span 4 !important; }
-  .console-stack { grid-column: 1 / -1; grid-row: 4; grid-template: 1fr / repeat(2, minmax(0, 1fr)); }
-  .console-rail { grid-column: 1 / -1; grid-row: 5; grid-template: 1fr / repeat(3, minmax(0, 1fr)); }
-  .console .wide { display: none; }
-}
-
-/* Short laptop screens: smaller charts and statement list, so several sessions show without scrolling. */
-@media (max-width: 1599px) and (max-height: 860px) {
-  .console { --tables: calc(9 * var(--ab-data-row) + 46px); grid-template-rows: 126px var(--tables) 340px 220px 250px; }
-}
+.console-rail { display: grid; flex: none; width: 300px; grid-template-rows: minmax(0, 20fr) minmax(0, 16.5fr) minmax(0, 11.5fr); gap: 4px; min-height: 0; }
+.console-rail > :focus { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
 
 .console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }
 .console-progress { width: 140px; }

@@ -4,7 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
-## [Unreleased]
+## [0.13.0] - 2026-12-30
+
+### Added
+
+- Stat: `onOpen` makes the whole row a button, to go to what is behind the figure.
+
+### Changed
+
+- Scrollbars are thin and square, without arrow buttons.
+- Demo console: below 1600 px alerts, tablespaces, hosts, disk groups and jobs are tabs beside the sessions, so the page no longer scrolls; a divider sets how much room the sessions get; key figures with a problem open it; lock waits show who holds whom, and the session at the top can be ended.
 
 ### Fixed
 

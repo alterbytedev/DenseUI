@@ -58,6 +58,16 @@ test("the console's lists reach the bottom of their panels on a full HD screen",
   }
 });
 
+test("a laptop screen needs no page scroll, and a red figure opens what is behind it", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  expect(await page.locator("main").evaluate((e) => e.scrollHeight - e.clientHeight)).toBe(0);
+  await page.getByRole("button", { name: "Alerts, critical" }).click();
+  await expect(page.getByRole("group", { name: "Alerts, table" })).toBeVisible();
+  await page.getByRole("button", { name: "Blocked" }).click();
+  await expect(page.getByRole("group", { name: "Lock waits, table" })).toBeVisible();
+});
+
 test("docs text is centred on a wide screen", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto(`${DOCS}/#/button`);

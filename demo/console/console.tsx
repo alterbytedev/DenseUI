@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
 import { Badge } from "../../registry/alterbyte/badge";
 import { Button } from "../../registry/alterbyte/button";
@@ -17,6 +17,7 @@ import { DensitySwitch } from "../../registry/alterbyte/density";
 import { Select } from "../../registry/alterbyte/form";
 import { BarValue, Meter } from "../../registry/alterbyte/meter";
 import { ObjectHeader } from "../../registry/alterbyte/object-header";
+import { Resizable } from "../../registry/alterbyte/resizable";
 import { Panel, PanelGrid } from "../../registry/alterbyte/panel";
 import { Sparkline } from "../../registry/alterbyte/sparkline";
 import { Stat, StatGroup, StatStrip } from "../../registry/alterbyte/stat-strip";
@@ -101,11 +102,25 @@ const START = 9 * 3600 + 42 * 60;
 const clock = (s: number) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
 const last = (v: number[]) => v[v.length - 1];
 
-function EndSessions({ rows, onDone }: { rows: Row<"sessions">[]; onDone: () => void }) {
+/** The rail beside the grid needs this much room. Below it, its lists are tabs. */
+const WIDE = "(min-width: 1600px)";
+const watchWide = (changed: () => void) => { const m = matchMedia(WIDE); m.addEventListener("change", changed); return () => m.removeEventListener("change", changed); };
+const useWide = () => useSyncExternalStore(watchWide, () => matchMedia(WIDE).matches);
+const NARROW_TABS = ["alerts", "spaces", "hosts", "groups", "jobs"];
+
+type Lock = { s: Row<"sessions">; depth: number; holder?: number };
+/** Who holds whom, the session at the top of each chain first. Made up: every third waiter is held by the first one. */
+function lockTree(blocked: Row<"sessions">[], running: Row<"sessions">[]): Lock[] {
+  const holderOf = new Map(blocked.map((s, i) => [s.sid, i && i % 3 === 0 ? blocked[0].sid : running[s.sid % Math.min(running.length, 2)]?.sid]));
+  const walk = (s: Row<"sessions">, depth: number): Lock[] => [{ s, depth, holder: holderOf.get(s.sid) }, ...blocked.filter((w) => holderOf.get(w.sid) === s.sid).flatMap((w) => walk(w, depth + 1))];
+  return running.filter((r) => blocked.some((w) => holderOf.get(w.sid) === r.sid)).flatMap((r) => walk(r, 0));
+}
+
+function EndSessions({ rows, onDone, label = "End session" }: { rows: Row<"sessions">[]; onDone: () => void; label?: string }) {
   return (
     <ConfirmDialog danger title={rows.length === 1 ? "End 1 session?" : `End ${rows.length} sessions?`} confirmLabel="End"
       description={`SID ${rows.map((r) => r.sid).join(", ")}. Work that is not committed is rolled back. This is a demo: nothing happens.`}
-      trigger={<Button disabled={!rows.length}>End session</Button>}
+      trigger={<Button disabled={!rows.length}>{label}</Button>}
       onConfirm={() => { toast({ title: `End session: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); onDone(); }} />
   );
 }
@@ -127,6 +142,9 @@ export function Console() {
     return () => clearTimeout(timer);
   }, [backup]);
   const [message, setMessage] = useState("Ready");
+  const [chosen, setTab] = useState("sessions");
+  const wide = useWide();
+  const tab = wide && NARROW_TABS.includes(chosen) ? "sessions" : chosen;
   useEffect(() => {
     if (!auto) return;
     const timer = setInterval(() => setTick((t) => t + 1), SAMPLE_SECONDS * 1000);
@@ -147,9 +165,14 @@ export function Console() {
   const active = blocked.length + running.length;
   const cpu = last(data.cpu);
   const fullest = data.spaces[0];
-  const locks: Column<Row<"sessions">>[] = [
-    { id: "sid", header: "Waiting SID", value: (s) => s.sid, align: "end" }, { id: "user", header: "User", value: (s) => s.user }, { id: "holder", header: "Held by SID", value: (s) => running[s.sid % running.length]?.sid, align: "end" },
-    { id: "wait", header: "Event", value: (s) => s.wait }, { id: "module", header: "Module", value: (s) => s.module }, { id: "sql", header: "SQL ID", value: (s) => s.sql, mono: true }, { id: "secs", header: "Waiting, s", value: (s) => int(s.secs), align: "end" },
+  const locks = lockTree(blocked, running);
+  const lockColumns: Column<Lock>[] = [
+    { id: "sid", header: "SID", value: (l) => l.s.sid, cell: (l) => <span style={{ paddingInlineStart: l.depth * 16 }}>{l.depth ? "└ " : ""}{l.s.sid}</span> },
+    { id: "user", header: "User", value: (l) => l.s.user },
+    { id: "role", header: "State", value: (l) => (l.depth ? "waits" : "holds"), cell: (l) => (l.depth ? `waits for ${l.holder}` : <StatusText tone="critical">Holds the lock</StatusText>) },
+    { id: "wait", header: "Event", value: (l) => (l.depth ? l.s.wait : "") }, { id: "module", header: "Module", value: (l) => l.s.module }, { id: "sql", header: "SQL ID", value: (l) => l.s.sql, mono: true },
+    { id: "secs", header: "Waiting, s", value: (l) => (l.depth ? int(l.s.secs) : ""), align: "end" },
+    { id: "act", header: "Action", value: () => null, cell: (l) => (l.depth ? null : <EndSessions label={`End ${l.s.sid}`} rows={[l.s]} onDone={() => {}} />) },
   ];
   const topSql: Column<Row<"topSql">>[] = [
     { id: "id", header: "SQL ID", value: (q) => q.id, mono: true },
@@ -160,8 +183,17 @@ export function Console() {
   ];
 
   const sessionColumns = useMemo(() => SESSIONS.map((c) => (c.id === "sid" ? { ...c, cell: (row: Row<"sessions">) => <button type="button" className="console-link" aria-label={`Details of session ${row.sid}`} onClick={() => { setSession(row); setSessionOpen(true); }}>{row.sid}</button> } : c)), []);
-  const open = (name: string) => { setTarget(name); setMessage(`Opened ${name}`); };
+  const open = (name: string) => { setTarget(name); setTab("sessions"); setMessage(`Opened ${name}`); };
   const refresh = () => { setTick(tick + 1); setMessage("Refreshed"); };
+  // Alerts and tablespaces are in the rail on a wide screen, and tabs on a narrower one.
+  const show = (id: "alerts" | "spaces") => (wide ? document.getElementById(`console-${id}`)?.focus() : setTab(id));
+  const lists = {
+    alerts: <DataTable label="Alerts" columns={ALERTS} rows={data.alerts} rowId={(a) => a.at} />,
+    spaces: <DataTable label="Tablespaces" columns={SPACES} rows={data.spaces} rowId={(s) => s.name} />,
+    hosts: <DataTable label="Hosts" columns={HOSTS} rows={data.hosts} rowId={(h) => h.name} />,
+    groups: <DataTable label="Disk groups" columns={GROUPS} rows={data.groups} rowId={(g) => g.name} />,
+    jobs: <DataTable label="Jobs" columns={JOBS} rows={data.jobs} rowId={(j) => j.name} />,
+  };
   const commands: CommandGroup[] = [
     { label: "Actions", items: [
       { id: "refresh", label: "Refresh now", run: refresh },
@@ -212,9 +244,9 @@ export function Console() {
             </StatGroup>
             <StatGroup title="Sessions">
               <Stat label="Connected" value={data.sessions.length} unit="/ 1,200" />
-              <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
-              <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} />
-              <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} />
+              <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} onOpen={blocked.length ? () => setTab("locks") : undefined} />
+              <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} onOpen={count("critical") ? () => show("alerts") : undefined} />
+              <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} onOpen={count("warning") ? () => show("alerts") : undefined} />
             </StatGroup>
             <StatGroup title="I/O and memory">
               <Stat label="Read" value={int(last(data.read))} unit="MB/s" />
@@ -223,46 +255,57 @@ export function Console() {
               <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
             </StatGroup>
             <StatGroup title="Protection and space">
-              <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
+              <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} onOpen={fullest.pct >= 80 ? () => show("spaces") : undefined} />
               <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
               <Stat label="Last backup" value="4.7" unit="h ago" />
             </StatGroup>
           </StatStrip>
-          <PanelGrid className="console">
-            <TimeChartPanel span={6} title="Active sessions" note="average, by wait class" stacked digits={1} times={times} series={data.activity} limit={{ value: CORES, name: "CPU cores" }} formatTick={(t) => t.slice(0, 5)} />
-            <TimeChartPanel span={3} title="Throughput" note="MB/s" unit=" MB/s" times={times} series={throughput} formatTick={(t) => t.slice(0, 5)} />
-            <TimeChartPanel span={3} title="Response time" note="p95, ms" unit=" ms" digits={1} times={times} series={response} formatTick={(t) => t.slice(0, 5)} />
+          <div className="console">
+            <Resizable label="Room for the sessions" direction="vertical" defaultSize={54} min={20} max={80}>
+              <PanelGrid className="console-top">
+                <TimeChartPanel span={6} title="Active sessions" note="average, by wait class" stacked digits={1} times={times} series={data.activity} limit={{ value: CORES, name: "CPU cores" }} formatTick={(t) => t.slice(0, 5)} />
+                <TimeChartPanel span={3} title="Throughput" note="MB/s" unit=" MB/s" times={times} series={throughput} formatTick={(t) => t.slice(0, 5)} />
+                <TimeChartPanel span={3} title="Response time" note="p95, ms" unit=" ms" digits={1} times={times} series={response} formatTick={(t) => t.slice(0, 5)} />
 
-            <Panel className="console-sql" span={5} title="Top SQL" note="share of database time"><DataTable label="Top SQL" columns={topSql} rows={data.topSql} rowId={(q) => q.id} /></Panel>
-            <Panel className="console-waits" span={3} title="Wait events" note="in the time range"><DataTable label="Wait events" columns={WAITS} rows={data.waits} rowId={(w) => w.event} /></Panel>
-            <div className="console-stack">
-              <Panel title="Hosts" note={`${data.hosts.length} nodes`}><DataTable label="Hosts" columns={HOSTS} rows={data.hosts} rowId={(h) => h.name} /></Panel>
-              <Panel title="Disk groups" note="shared storage"><DataTable label="Disk groups" columns={GROUPS} rows={data.groups} rowId={(g) => g.name} /></Panel>
-            </div>
+                <Panel className="console-sql" span={wide ? 5 : 8} title="Top SQL" note="share of database time"><DataTable label="Top SQL" columns={topSql} rows={data.topSql} rowId={(q) => q.id} /></Panel>
+                <Panel span={wide ? 3 : 4} title="Wait events" note="in the time range"><DataTable label="Wait events" columns={WAITS} rows={data.waits} rowId={(w) => w.event} /></Panel>
+                {wide && (
+                  <div className="console-stack">
+                    <Panel title="Hosts" note={`${data.hosts.length} nodes`}>{lists.hosts}</Panel>
+                    <Panel title="Disk groups" note="shared storage">{lists.groups}</Panel>
+                  </div>
+                )}
+              </PanelGrid>
 
-            <Tabs key={target} framed defaultValue="sessions" style={{ gridColumn: "span 12" }}>
-              <TabList aria-label="Workbench">
-                <Tab value="sessions">Sessions ({data.sessions.length})</Tab><Tab value="locks">Lock waits ({blocked.length})</Tab><Tab value="parameters">Parameters</Tab>
-              </TabList>
-              <TabPanel value="sessions">
-                <DataGrid label="Sessions" columns={sessionColumns} rows={data.sessions} rowId={(s) => String(s.sid)} selectable defaultSort={{ id: "cpu", desc: true }} searchPlaceholder="Filter: SID, user, SQL ID, wait..."
-                  actions={(rows, clear) => (
-                    <>
-                      <Button disabled={!rows.length} onClick={() => { toast({ title: `Trace: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); clear(); }}>Trace</Button>
-                      <EndSessions rows={rows} onDone={clear} />
-                    </>
-                  )} />
-              </TabPanel>
-              <TabPanel value="locks">{blocked.length ? <DataTable label="Lock waits" columns={locks} rows={blocked} rowId={(s) => String(s.sid)} /> : <EmptyState title="No lock waits">No session is waiting for a lock.</EmptyState>}</TabPanel>
-              <TabPanel value="parameters"><DataTable label="Parameters" columns={PARAMS} rows={PARAMETERS} rowId={(p) => p[0]} /></TabPanel>
-            </Tabs>
+              <Tabs framed value={tab} onValueChange={(v) => setTab(String(v))}>
+                <TabList aria-label="Workbench">
+                  <Tab value="sessions">Sessions ({data.sessions.length})</Tab><Tab value="locks">Lock waits ({blocked.length})</Tab>
+                  {!wide && <><Tab value="alerts">Alerts ({data.alerts.length})</Tab><Tab value="spaces">Tablespaces</Tab><Tab value="hosts">Hosts</Tab><Tab value="groups">Disk groups</Tab><Tab value="jobs">Jobs</Tab></>}
+                  <Tab value="parameters">Parameters</Tab>
+                </TabList>
+                <TabPanel value="sessions">
+                  <DataGrid key={target} label="Sessions" columns={sessionColumns} rows={data.sessions} rowId={(s) => String(s.sid)} selectable defaultSort={{ id: "cpu", desc: true }} searchPlaceholder="Filter: SID, user, SQL ID, wait..."
+                    actions={(rows, clear) => (
+                      <>
+                        <Button disabled={!rows.length} onClick={() => { toast({ title: `Trace: ${rows.map((r) => r.sid).join(", ")} (demo only)`, tone: "ok" }); clear(); }}>Trace</Button>
+                        <EndSessions rows={rows} onDone={clear} />
+                      </>
+                    )} />
+                </TabPanel>
+                <TabPanel value="locks">{locks.length ? <DataTable label="Lock waits" columns={lockColumns} rows={locks} rowId={(l) => String(l.s.sid)} /> : <EmptyState title="No lock waits">No session is waiting for a lock.</EmptyState>}</TabPanel>
+                {!wide && NARROW_TABS.map((id) => <TabPanel key={id} value={id}>{lists[id as keyof typeof lists]}</TabPanel>)}
+                <TabPanel value="parameters"><DataTable label="Parameters" columns={PARAMS} rows={PARAMETERS} rowId={(p) => p[0]} /></TabPanel>
+              </Tabs>
+            </Resizable>
 
-            <div className="console-rail">
-              <Panel title="Alerts" note={`${data.alerts.length} today`}><DataTable label="Alerts" columns={ALERTS} rows={data.alerts} rowId={(a) => a.at} /></Panel>
-              <Panel title="Tablespaces" note="fullest first"><DataTable label="Tablespaces" columns={SPACES} rows={data.spaces} rowId={(s) => s.name} /></Panel>
-              <Panel title="Jobs" note="today"><DataTable label="Jobs" columns={JOBS} rows={data.jobs} rowId={(j) => j.name} /></Panel>
-            </div>
-          </PanelGrid>
+            {wide && (
+              <div className="console-rail">
+                <Panel id="console-alerts" tabIndex={-1} title="Alerts" note={`${data.alerts.length} today`}>{lists.alerts}</Panel>
+                <Panel id="console-spaces" tabIndex={-1} title="Tablespaces" note="fullest first">{lists.spaces}</Panel>
+                <Panel title="Jobs" note="today">{lists.jobs}</Panel>
+              </div>
+            )}
+          </div>
         </Main>
       </AppBody>
       <Drawer open={sessionOpen} onOpenChange={setSessionOpen} title={session ? `Session ${session.sid}` : "Session"} description={session ? `${session.user} on ${session.machine}, ${session.program}` : undefined}

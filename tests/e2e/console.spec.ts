@@ -69,7 +69,8 @@ test("the numbers agree with each other", async ({ page }) => {
   await expect(page.getByText(`${blocked} sessions blocked by a lock`)).toBeVisible();
   await page.getByRole("tab", { name: "Sessions" }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(sessions(page)).toHaveCount(Number(blocked));
+  // The waiting sessions, under the sessions that hold them.
+  await expect(sessions(page).filter({ hasText: "waits for" })).toHaveCount(Number(blocked));
 });
 
 test("charts read out with the keyboard and as a table", async ({ page }) => {

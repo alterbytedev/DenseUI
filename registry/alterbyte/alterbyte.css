@@ -58,6 +58,19 @@
 @layer components {
   [data-theme] { color: var(--ab-text); }
   [data-density] { font-size: var(--ab-font); }
+  /* Scrollbars: thin, square, without arrow buttons. Do not add scrollbar-width or scrollbar-color to these
+     elements: Chrome and Edge then drop the rules below and draw their own. */
+  :where(.ab-root, [data-theme])::-webkit-scrollbar, :where(.ab-root, [data-theme]) ::-webkit-scrollbar { width: 8px; height: 8px; }
+  :where(.ab-root, [data-theme])::-webkit-scrollbar-track, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-track,
+  :where(.ab-root, [data-theme])::-webkit-scrollbar-corner, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-corner { background: transparent; }
+  :where(.ab-root, [data-theme])::-webkit-scrollbar-thumb, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ab-control-line) 55%, transparent); }
+  :where(.ab-root, [data-theme])::-webkit-scrollbar-thumb:hover, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-thumb:hover { background: var(--ab-control-line); }
+  /* Firefox has no ::-webkit-scrollbar. */
+  @supports not selector(::-webkit-scrollbar) {
+    :where(.ab-root, [data-theme]), :where(.ab-root, [data-theme]) * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ab-control-line) 55%, transparent) transparent; }
+    .ab-carousel-track { scrollbar-width: none; }
+  }
+
   .ab-root { background: var(--ab-bg); color: var(--ab-text); font: var(--ab-font)/1.3 Inter, "Segoe UI", system-ui, sans-serif; }
   .ab-root *, .ab-root *::before, .ab-root *::after { box-sizing: border-box; }
   /* Components also work on their own, outside AppShell. */
@@ -178,6 +191,12 @@
   .ab-stat[data-tone="warning"] { background: var(--ab-bar-warn-track); color: var(--ab-warn-text); }
   .ab-stat[data-tone] :is(dt, dd, small) { color: inherit; font-weight: 700; }
   .ab-stat .ab-stat-action { display: none; }
+  /* A figure that opens something: the whole row is the target. */
+  .ab-stat:has(.ab-stat-open) { position: relative; height: var(--ab-row); cursor: pointer; }
+  .ab-stat:has(.ab-stat-open):hover { box-shadow: inset 0 0 0 1px currentColor; }
+  .ab-stat-open { display: block; width: 100%; height: var(--ab-row); margin: 0; padding: 0; overflow: hidden; border: 0; background: none; color: inherit; font: inherit; text-align: start; text-decoration: underline; text-overflow: ellipsis; cursor: pointer; }
+  .ab-stat-open::after { content: ""; position: absolute; inset: 0; }
+  .ab-stat-open:focus-visible { outline: 0; } .ab-stat-open:focus-visible::after { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
   /* grid, lines and problems lay the same rows out differently. */
   .ab-stats:is([data-variant="grid"], [data-variant="problems"]) :is(.ab-stat-group, dl) { display: contents; }
   .ab-stats:is([data-variant="grid"], [data-variant="problems"]) .ab-stat-title { display: none; }
@@ -474,7 +493,7 @@
   .ab-spinner { display: inline-block; flex: none; width: var(--ab-icon); height: var(--ab-icon); border: 2px solid var(--ab-line); border-top-color: var(--ab-primary); border-radius: 50%; animation: ab-spin .8s linear infinite; }
   @media (prefers-reduced-motion: reduce) { .ab-skeleton { animation: none; } .ab-spinner { animation-duration: 3s; } }
   .ab-ratio { overflow: hidden; } .ab-ratio > * { width: 100%; height: 100%; object-fit: cover; }
-  .ab-scroll-area { overflow: auto; scrollbar-width: thin; } .ab-scroll-area:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
+  .ab-scroll-area { overflow: auto; } .ab-scroll-area:focus-visible { outline: 2px solid var(--ab-focus); outline-offset: -2px; }
   .ab-prose { line-height: 1.55; } .ab-prose :is(h1, h2, h3, h4, p, ul, ol, pre, blockquote, table) { margin: 0 0 .7em; } .ab-prose > :last-child { margin-bottom: 0; }
   .ab-prose h1 { font-size: 1.6em; font-weight: 700; } .ab-prose h2 { font-size: 1.3em; font-weight: 700; } .ab-prose :is(h3, h4) { font-size: 1.1em; font-weight: 650; }
   .ab-prose ul { padding-inline-start: 20px; list-style: disc; } .ab-prose ol { padding-inline-start: 20px; list-style: decimal; } .ab-prose a { color: var(--ab-link); text-decoration: underline; }

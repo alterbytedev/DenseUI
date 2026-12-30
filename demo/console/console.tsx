@@ -19,7 +19,7 @@ import { BarValue, Meter } from "../../registry/alterbyte/meter";
 import { ObjectHeader } from "../../registry/alterbyte/object-header";
 import { Panel, PanelGrid } from "../../registry/alterbyte/panel";
 import { Sparkline } from "../../registry/alterbyte/sparkline";
-import { Stat, StatStrip } from "../../registry/alterbyte/stat-strip";
+import { Stat, StatGroup, StatStrip } from "../../registry/alterbyte/stat-strip";
 import { StatusDot, StatusText } from "../../registry/alterbyte/status";
 import { Tab, TabList, TabPanel, Tabs } from "../../registry/alterbyte/tabs";
 import { TimeChartPanel } from "../../registry/alterbyte/time-chart";
@@ -183,7 +183,7 @@ export function Console() {
         <DensitySwitch />
       </AppHeader>
       <ObjectHeader title={target} status={<Badge tone={tone}>{tone === "ok" ? "UP" : tone === "warning" ? "UP, WARNINGS" : "UP, CRITICAL"}</Badge>}
-        facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }, { label: "Alerts", value: `${count("critical")} critical, ${count("warning")} warning` }]}>
+        facts={[{ label: "Role", value: target.includes("DR") ? "Standby" : "Primary" }, { label: "Version", value: "19.24" }, { label: "Nodes", value: "8 of 8 up" }, { label: "Up since", value: "14 Nov, 02:10" }]}>
         <Select aria-label="Time range" value={range} onChange={(e) => setRange(e.target.value as keyof typeof RANGES)}>{Object.keys(RANGES).map((r) => <option key={r} value={r}>Last {r}</option>)}</Select>
         <Button onClick={() => setAuto(!auto)}>{auto ? "Pause" : "Resume"}</Button>
         <Button onClick={refresh}>Refresh</Button>
@@ -199,19 +199,29 @@ export function Console() {
         {backup !== undefined && <Progress className="console-progress" label="Backup" value={backup} />}
       </ObjectHeader>
       <StatStrip>
-        <Stat label="CPU" value={cpu.toFixed(0)} unit="%" trend={data.cpu.slice(-40)} tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
-        <Stat label="Active sessions" value={active} unit={`/ ${CORES} cores`} tone={active > CORES ? "warning" : undefined} />
-        <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
-        <Stat label="Sessions" value={data.sessions.length} unit="/ 1,200" />
-        <Stat label="Transactions" value={int(last(data.tps))} unit="/s" trend={data.tps.slice(-40)} />
-        <Stat label="Response p95" value={last(data.p95).toFixed(1)} unit="ms" trend={data.p95.slice(-40)} />
-        <Stat label="Read" value={int(last(data.read))} unit="MB/s" trend={data.read.slice(-40)} />
-        <Stat label="Write" value={int(last(data.write))} unit="MB/s" trend={data.write.slice(-40)} />
-        <Stat label="Cache hit" value="99.2" unit="%" />
-        <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
-        <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
-        <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
-        <Stat label="Last backup" value="4.7" unit="h ago" />
+        <StatGroup title="Load">
+          <Stat label="CPU" value={cpu.toFixed(0)} unit="%" tone={cpu >= 92 ? "critical" : cpu >= 85 ? "warning" : undefined} />
+          <Stat label="Active sessions" value={active} unit={`/ ${CORES} cores`} tone={active > CORES ? "warning" : undefined} />
+          <Stat label="Transactions" value={int(last(data.tps))} unit="/s" />
+          <Stat label="Response p95" value={last(data.p95).toFixed(1)} unit="ms" />
+        </StatGroup>
+        <StatGroup title="Sessions">
+          <Stat label="Connected" value={data.sessions.length} unit="/ 1,200" />
+          <Stat label="Blocked" value={blocked.length} tone={blocked.length ? "critical" : undefined} />
+          <Stat label="Alerts, critical" value={count("critical")} tone={count("critical") ? "critical" : undefined} />
+          <Stat label="Alerts, warning" value={count("warning")} tone={count("warning") ? "warning" : undefined} />
+        </StatGroup>
+        <StatGroup title="I/O and memory">
+          <Stat label="Read" value={int(last(data.read))} unit="MB/s" />
+          <Stat label="Write" value={int(last(data.write))} unit="MB/s" />
+          <Stat label="Cache hit" value="99.2" unit="%" />
+          <Stat label="Data used" value={(data.spaces.reduce((a, s) => a + s.used, 0) / 1000).toFixed(2)} unit="TB" />
+        </StatGroup>
+        <StatGroup title="Protection and space">
+          <Stat label={`${fullest.name} full`} value={fullest.pct.toFixed(1)} unit="%" tone={fullest.pct >= 92 ? "critical" : fullest.pct >= 80 ? "warning" : undefined} />
+          <Stat label="Standby lag" value={tone === "ok" ? 0 : 42} unit="s" tone={tone === "ok" ? undefined : "warning"} />
+          <Stat label="Last backup" value="4.7" unit="h ago" />
+        </StatGroup>
       </StatStrip>
       <AppBody>
         <Sidebar aria-label="Databases"><Tree label="Databases" nodes={NODES} selected={target} searchable searchPlaceholder="Filter databases..." onSelect={open} /></Sidebar>

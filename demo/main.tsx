@@ -6,6 +6,7 @@ import { DensityProvider } from "../registry/alterbyte/density";
 import { DesktopOnly } from "../registry/alterbyte/desktop-only";
 import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
 import { Console } from "./console/console";
+import { SampleHigh, SampleLow, SampleMedium } from "./samples";
 import { Login, Settings } from "./screens";
 import { SiteMenu } from "./site-menu";
 
@@ -22,10 +23,11 @@ function WideConsole() {
 
 function App() {
   const hash = useSyncExternalStore(onHash, () => location.hash);
-  const screen = hash === "#login" ? <Login /> : hash === "#settings" ? <Settings /> : <WideConsole />;
+  const screens: Record<string, () => ReturnType<typeof Login>> = { "#login": Login, "#settings": Settings, "#sample-low": SampleLow, "#sample-medium": SampleMedium, "#sample-high": SampleHigh };
+  const Screen = screens[hash] ?? WideConsole;
   return (
     <ThemeProvider>
-      <DensityProvider defaultDensity="ultra" storageKey="ab-console-density">{screen}</DensityProvider>
+      <DensityProvider defaultDensity="ultra" storageKey="ab-console-density"><Screen key={hash} /></DensityProvider>
     </ThemeProvider>
   );
 }

@@ -7,7 +7,7 @@ import { Meter } from "../../registry/alterbyte/meter";
 import { ObjectHeader } from "../../registry/alterbyte/object-header";
 import { Panel } from "../../registry/alterbyte/panel";
 import { Sparkline } from "../../registry/alterbyte/sparkline";
-import { Stat, StatStrip } from "../../registry/alterbyte/stat-strip";
+import { Stat, StatGroup, StatStrip } from "../../registry/alterbyte/stat-strip";
 import { StatusDot, StatusText } from "../../registry/alterbyte/status";
 import { Tab, TabList, TabPanel, Tabs } from "../../registry/alterbyte/tabs";
 import { TimeChart, TimeChartPanel } from "../../registry/alterbyte/time-chart";
@@ -38,7 +38,7 @@ it("StatusDot and StatusText carry words, not only color", () => {
 });
 
 it("Panel, ObjectHeader and StatStrip are named regions", () => {
-  render(<><ObjectHeader title="DB-1" facts={[{ label: "Role", value: "Primary" }]} /><StatStrip><Stat label="CPU" value={81} unit="%" /></StatStrip><Panel title="Hosts" note="8 nodes" span={4} /></>);
+  render(<><ObjectHeader title="DB-1" facts={[{ label: "Role", value: "Primary" }]} /><StatStrip><StatGroup title="Load"><Stat label="CPU" value={81} unit="%" /></StatGroup></StatStrip><Panel title="Hosts" note="8 nodes" span={4} /></>);
   expect(screen.getByRole("region", { name: "DB-1" })).toHaveTextContent("RolePrimary");
   expect(screen.getByRole("region", { name: "Key figures" })).toHaveTextContent("CPU81%");
   expect(screen.getByRole("region", { name: "Hosts" })).toHaveStyle({ gridColumn: "span 4" });

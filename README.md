@@ -13,11 +13,11 @@ Tested in Chromium only. Not yet tested: Firefox, Safari, real phones, screen re
 
 | Name | Control height | Text |
 | --- | --- | --- |
-| ultra | 24 px | 12 px |
-| compact (default) | 28 px | 13 px |
+| ultra (default) | 24 px | 12 px |
+| compact | 28 px | 13 px |
 | comfortable | 32 px | 14 px |
 
-Set it with `<html data-density="compact">`, on any container, or with `<DensityProvider>` and `<DensitySwitch />`.
+Set it with `<html data-density="ultra">`, on any container, or with `<DensityProvider>` and `<DensitySwitch />`.
 
 ## Use it in Next.js
 
@@ -78,7 +78,7 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `toolbar` | Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator |
 | `breadcrumb` | Breadcrumb, BreadcrumbItem |
 | `object-header` | ObjectHeader: name, status, facts and actions |
-| `stat-strip` | StatStrip, Stat |
+| `stat-strip` | StatStrip, StatGroup, Stat |
 | `panel` | Panel, PanelGrid (12 columns) |
 | `time-chart` | TimeChart, TimeChartPanel: lines or stacked areas, limit line, table view |
 | `meter`, `sparkline`, `status` | Meter, BarValue, Sparkline, StatusDot, StatusText |
@@ -106,7 +106,7 @@ import { AppBody, AppShell, Main, Sidebar } from "@/components/alterbyte/app-she
 import { DataGrid, type GridColumn } from "@/components/alterbyte/data-grid";
 import { Meter } from "@/components/alterbyte/meter";
 import { Panel, PanelGrid } from "@/components/alterbyte/panel";
-import { Stat, StatStrip } from "@/components/alterbyte/stat-strip";
+import { Stat, StatGroup, StatStrip } from "@/components/alterbyte/stat-strip";
 import { TimeChartPanel } from "@/components/alterbyte/time-chart";
 import { Tree } from "@/components/alterbyte/tree";
 
@@ -123,8 +123,10 @@ export function Console({ hosts, times, cpu }: { hosts: Host[]; times: string[];
   return (
     <AppShell data-density="ultra">
       <StatStrip>
-        <Stat label="Hosts" value={hosts.length} />
-        <Stat label="CPU" value={cpu.at(-1)} unit="%" trend={cpu} />
+        <StatGroup title="Load">
+          <Stat label="Hosts" value={hosts.length} />
+          <Stat label="CPU" value={cpu.at(-1)} unit="%" trend={cpu} />
+        </StatGroup>
       </StatStrip>
       <AppBody>
         <Sidebar aria-label="Sites"><Tree label="Sites" searchable nodes={[{ id: "jkt", label: "Jakarta" }]} /></Sidebar>

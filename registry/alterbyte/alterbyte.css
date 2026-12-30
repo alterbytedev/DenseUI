@@ -4,8 +4,8 @@
    utility classes, whichever stylesheet the app imports first. Harmless without Tailwind. */
 @layer theme, base, components, utilities;
 
-:root, [data-density="compact"] { --ab-row: 28px; --ab-font: 13px; --ab-pad: 8px; --ab-gap: 4px; --ab-side: 220px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 21px; --ab-data-font: 12px; }
-[data-density="ultra"] { --ab-row: 24px; --ab-font: 12px; --ab-pad: 6px; --ab-gap: 3px; --ab-side: 184px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 18px; --ab-data-font: 11px; }
+[data-density="compact"] { --ab-row: 28px; --ab-font: 13px; --ab-pad: 8px; --ab-gap: 4px; --ab-side: 220px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 21px; --ab-data-font: 12px; }
+:root, [data-density="ultra"] { --ab-row: 24px; --ab-font: 12px; --ab-pad: 6px; --ab-gap: 3px; --ab-side: 184px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 18px; --ab-data-font: 11px; }
 [data-density="comfortable"] { --ab-row: 32px; --ab-font: 14px; --ab-pad: 10px; --ab-gap: 6px; --ab-side: 250px; --ab-small: 12px; --ab-icon: 16px; --ab-data-row: 25px; --ab-data-font: 13px; }
 :root, [data-theme="light"] {
   color-scheme: light;
@@ -137,15 +137,52 @@
   .ab-breadcrumb [aria-current] { padding: 0 4px; font-weight: 600; }
 
   /* Key figures */
-  .ab-stats { flex: none; border-bottom: 1px solid var(--ab-line); font-size: var(--ab-data-font); line-height: 1.25; }
-  .ab-stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 1px; margin: 0; background: var(--ab-line); }
-  .ab-stat { container-type: inline-size; position: relative; padding: 2px 8px 3px; background: var(--ab-surface); white-space: nowrap; overflow: hidden; }
-  .ab-stat dt { overflow: hidden; color: var(--ab-muted); font-size: var(--ab-small); text-overflow: ellipsis; }
-  .ab-stat dd { margin: 0; font-size: 1.45em; font-weight: 650; line-height: 1.15; }
-  .ab-stat dd small { margin-left: 2px; color: var(--ab-muted); font-size: .62em; font-weight: 500; }
-  .ab-stat .ab-stat-trend { position: absolute; right: 5px; bottom: 4px; display: flex; }
-  .ab-stat[data-tone="critical"] { box-shadow: inset 3px 0 var(--ab-crit); } .ab-stat[data-tone="warning"] { box-shadow: inset 3px 0 var(--ab-bar-warn); }
-  @container (max-width: 112px) { .ab-stat-trend { visibility: hidden; } }
+  .ab-stats { flex: none; container-type: inline-size; border-bottom: 1px solid var(--ab-line); font-size: var(--ab-data-font); line-height: 1.25; }
+  /* One column on a phone, two when there is room, then all groups in one row. The last row is always full. */
+  .ab-stats > div { display: flex; flex-wrap: wrap; gap: 1px; background: var(--ab-line); }
+  .ab-stat-group { flex: 1 1 100%; min-width: 0; background: var(--ab-surface); }
+  @container (min-width: 440px) { .ab-stat-group { flex-basis: 40%; } }
+  @container (min-width: 880px) { .ab-stat-group { flex-basis: 0; } }
+  .ab-stat-title { padding: 1px 8px; border-bottom: 1px solid var(--ab-line); background: var(--ab-table-head); color: var(--ab-table-text); font-weight: 700; }
+  .ab-stat-group dl { margin: 0; }
+  .ab-stat { display: flex; align-items: center; gap: 8px; height: var(--ab-data-row); padding: 0 8px; white-space: nowrap; }
+  .ab-stat dt { flex: 1; min-width: 0; overflow: hidden; color: var(--ab-muted); text-overflow: ellipsis; }
+  .ab-stat dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ab-stat dd small { margin-left: 3px; color: var(--ab-muted); font-size: 1em; font-weight: 400; }
+  .ab-stat .ab-stat-trend { display: flex; }
+  .ab-stat[data-tone="critical"] { background: var(--ab-bar-crit-track); color: var(--ab-crit-text); }
+  .ab-stat[data-tone="warning"] { background: var(--ab-bar-warn-track); color: var(--ab-warn-text); }
+  .ab-stat[data-tone] :is(dt, dd, small) { color: inherit; font-weight: 700; }
+  .ab-stat .ab-stat-action { display: none; }
+  /* grid, lines and problems lay the same rows out differently. */
+  .ab-stats:is([data-variant="grid"], [data-variant="problems"]) :is(.ab-stat-group, dl) { display: contents; }
+  .ab-stats:is([data-variant="grid"], [data-variant="problems"]) .ab-stat-title { display: none; }
+
+  .ab-stats[data-variant="grid"] .ab-stat { flex: 1 1 96px; flex-direction: column; align-items: stretch; gap: 0; height: auto; padding: 0; background: var(--ab-surface); text-align: right; }
+  .ab-stats[data-variant="grid"] .ab-stat dt { flex: none; padding: 1px 6px; border-bottom: 1px solid var(--ab-line); background: var(--ab-table-head); color: var(--ab-table-text); font-weight: 600; }
+  .ab-stats[data-variant="grid"] .ab-stat-value { padding: 2px 6px; font-size: 1.2em; }
+  .ab-stats[data-variant="grid"] .ab-stat-trend { display: none; }
+  .ab-stats[data-variant="grid"] .ab-stat[data-tone] :is(dt, dd, small) { color: var(--ab-on-dark); }
+  .ab-stats[data-variant="grid"] .ab-stat[data-tone="critical"] :is(dt, dd) { background: var(--ab-crit); }
+  .ab-stats[data-variant="grid"] .ab-stat[data-tone="warning"] :is(dt, dd) { background: var(--ab-bar-warn); }
+  .ab-stats[data-variant="grid"] .ab-stat[data-tone="warning"] :is(dt, dd, small) { color: var(--ab-head); }
+
+  .ab-stats[data-variant="lines"] > div { flex-direction: column; }
+  .ab-stats[data-variant="lines"] .ab-stat-group { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 1px 8px; }
+  .ab-stats[data-variant="lines"] .ab-stat-title { flex: 0 0 150px; padding: 0; border: 0; background: none; }
+  .ab-stats[data-variant="lines"] dl { display: flex; flex: 1 1 200px; flex-wrap: wrap; gap: 0 20px; }
+  .ab-stats[data-variant="lines"] .ab-stat { gap: 4px; padding: 0; background: none; }
+  .ab-stats[data-variant="lines"] .ab-stat dt { flex: none; }
+
+  .ab-stats[data-variant="problems"] > div { column-gap: 4px; background: var(--ab-surface); }
+  .ab-stats[data-variant="problems"] .ab-stat { gap: 4px; }
+  .ab-stats[data-variant="problems"] .ab-stat dt { flex: none; }
+  .ab-stats[data-variant="problems"] .ab-stat[data-tone] { order: -1; flex: 0 0 100%; gap: 8px; height: var(--ab-row); border-bottom: 1px solid var(--ab-hair); background: none; }
+  .ab-stats[data-variant="problems"] .ab-stat[data-tone]::before { content: "Warning"; flex: 0 0 64px; font-weight: 700; }
+  .ab-stats[data-variant="problems"] .ab-stat[data-tone="critical"]::before { content: "Critical"; }
+  .ab-stats[data-variant="problems"] .ab-stat[data-tone] dt { flex: 0 1 200px; }
+  .ab-stats[data-variant="problems"] .ab-stat[data-tone] .ab-stat-action { display: block; margin-left: auto; }
+  .ab-stat-action :is(a, button) { display: inline-flex; align-items: center; min-width: var(--ab-target); min-height: var(--ab-target); color: var(--ab-link); text-decoration: underline; }
 
   .ab-dot { flex: none; display: inline-grid; place-items: center; width: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--ab-neutral); color: var(--ab-on-dark); font-size: .8em; font-weight: 800; line-height: 1; }
   .ab-dot[data-tone="ok"] { background: var(--ab-ok); } .ab-dot[data-tone="warning"] { background: var(--ab-warn); border-radius: 2px; } .ab-dot[data-tone="critical"] { background: var(--ab-crit); border-radius: 2px; }

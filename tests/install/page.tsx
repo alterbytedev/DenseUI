@@ -17,7 +17,7 @@ import { Meter } from "@/components/alterbyte/meter";
 import { ObjectHeader } from "@/components/alterbyte/object-header";
 import { Panel, PanelGrid } from "@/components/alterbyte/panel";
 import { Progress } from "@/components/alterbyte/progress";
-import { Stat, StatStrip } from "@/components/alterbyte/stat-strip";
+import { Stat, StatGroup, StatStrip } from "@/components/alterbyte/stat-strip";
 import { SettingRow, SettingsGroup, SettingsLayout } from "@/components/alterbyte/settings";
 import { ShareBar } from "@/components/alterbyte/share-bar";
 import { StatusDot } from "@/components/alterbyte/status";
@@ -54,7 +54,7 @@ export default function Page() {
           <CommandPalette trigger={<ToolbarButton>Search</ToolbarButton>} groups={[{ label: "Go to", items: [{ id: "sby", label: "Surabaya", run: () => setSite("sby") }] }]} />
         </Toolbar>
         <ObjectHeader title="Fresh Next.js install" facts={[{ label: "Site", value: site }]} />
-        <StatStrip><Stat label="CPU" value={81} unit="%" trend={[1, 3, 2, 5]} /><Stat label="Blocked" value={4} tone="critical" /></StatStrip>
+        <StatStrip><StatGroup title="Load"><Stat label="CPU" value={81} unit="%" trend={[1, 3, 2, 5]} /><Stat label="Blocked" value={4} tone="critical" /></StatGroup></StatStrip>
         <AppBody>
           <Sidebar aria-label="Sites"><Tree label="Sites" selected={site} onSelect={setSite} nodes={[{ id: "all", label: "All", selectable: false, children: [{ id: "jkt", label: "Jakarta", icon: <StatusDot tone="ok" /> }, { id: "sby", label: "Surabaya", icon: <StatusDot tone="warning" /> }] }]} /></Sidebar>
           <Main>
@@ -72,12 +72,14 @@ export default function Page() {
                 <TabList aria-label="Details"><Tab value="hosts">Hosts</Tab><Tab value="notes">Notes</Tab><Tab value="more">More</Tab></TabList>
                 <TabPanel value="hosts"><DataGrid label="Hosts" columns={COLUMNS} rows={HOSTS} rowId={(h) => h.name} selectable pageSize={25} /></TabPanel>
                 <TabPanel value="notes"><Progress label="Backup" value={40} /><EmptyState title="Nothing here">No notes yet.</EmptyState></TabPanel>
-                <TabPanel value="more">
-                  <BarChartPanel title="By site" categories={["Jakarta", "Surabaya"]} series={[{ name: "Hosts", values: [30, 30] }]} horizontal className="h-40" />
+                <TabPanel value="more" className="overflow-auto">
+                  <BarChartPanel title="By site" categories={["Jakarta", "Surabaya"]} series={[{ name: "Hosts", values: [30, 30] }]} horizontal className="h-40 flex-none" />
                   <ShareBar label="Disk" items={[{ name: "Used", value: 3 }, { name: "Free", value: 1 }]} />
+                  <div className="flex h-64 flex-none flex-col">
                   <SettingsLayout sections={[{ id: "a", label: "General" }]} current="a" onSelect={() => {}}>
                     <SettingsGroup title="Updates"><SettingRow label="Automatic"><Switch /></SettingRow></SettingsGroup>
                   </SettingsLayout>
+                  </div>
                 </TabPanel>
               </Tabs>
             </PanelGrid>

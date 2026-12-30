@@ -688,7 +688,7 @@
      "name": "defaultDensity",
      "type": "Density",
      "required": false,
-     "default": "\"compact\"",
+     "default": "\"ultra\"",
      "doc": "Density before anyone has chosen."
     },
     {
@@ -1734,14 +1734,48 @@
   {
    "name": "StatStrip",
    "kind": "function",
-   "doc": "One row of key figures that wraps on small screens. Put <Stat> inside.",
-   "props": [],
+   "doc": "Key figures, in one of four looks. Put <StatGroup> inside.",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"tables\" | \"grid\" | \"lines\" | \"problems\"",
+     "required": false,
+     "default": "\"tables\"",
+     "doc": "\"tables\": one titled table per group. \"grid\": one column per figure. \"lines\": one line of text per group. \"problems\": figures with a tone first, as a list, then the rest."
+    }
+   ],
    "more": true
+  },
+  {
+   "name": "StatGroup",
+   "kind": "function",
+   "doc": "One titled table of figures. Put <Stat> inside.",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "doc": "Heading text."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "doc": "Extra CSS classes."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "doc": "Content inside."
+    }
+   ],
+   "more": false
   },
   {
    "name": "Stat",
    "kind": "function",
-   "doc": "`tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out.",
+   "doc": "One row. `tone` marks a figure that needs attention. Say why in the label or value: the color alone is not read out.",
    "props": [
     {
      "name": "label",
@@ -1772,6 +1806,12 @@
      "type": "\"warning\" | \"critical\"",
      "required": false,
      "doc": "How serious it is. Sets the color and shape."
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "A link or button to deal with it. Only the \"problems\" variant shows it."
     },
     {
      "name": "className",

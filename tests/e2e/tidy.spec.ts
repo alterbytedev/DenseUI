@@ -1,4 +1,5 @@
 // Screens stay tidy: same edges, nothing spilling out of its box, no half-empty screen.
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const DOCS = "http://localhost:4174";
@@ -85,6 +86,42 @@ test("trees beside each other end on the same line, and their rows stay inside",
   expect(await bottom(trees.nth(2))).toBeCloseTo(await bottom(trees.nth(3)), 0);
   expect(await page.locator(".doc-preview .ab-tree-rows").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0);
 });
+
+test("the groups of key figures share one row and one height on a laptop", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const groups = page.locator(".ab-stat-group");
+  await expect(groups).toHaveCount(4);
+  const boxes = await Promise.all((await groups.all()).map(box));
+  expect(new Set(boxes.map((b) => `${Math.round(b.y)}:${Math.round(b.height)}`)).size).toBe(1);
+});
+
+test("every look of the key figures stays inside its box", async ({ page }) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${DOCS}/#/stat-strip`);
+    await expect(page.locator(".doc-preview .ab-stats")).toHaveCount(4);
+    expect(await page.locator(".doc-preview .ab-stats, .doc-preview .ab-stat").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent)), `${width}`).toEqual([]);
+  }
+});
+
+for (const sample of ["low", "medium", "high"]) {
+  test(`the ${sample} density sample does not scroll sideways or cut its figures`, async ({ page }) => {
+    for (const width of [390, 1366, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/#sample-${sample}`);
+      await expect(page.locator(".ab-stats")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBeLessThanOrEqual(0);
+      expect(await page.locator(".ab-stats, .ab-stat, .ab-main").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length), `${width}`).toBe(0);
+    }
+  });
+
+  test(`the ${sample} density sample is accessible`, async ({ page }) => {
+    await page.goto(`/#sample-${sample}`);
+    await expect(page.locator(".ab-stats")).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+  });
+}
 
 test("key figures are not cut off", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });

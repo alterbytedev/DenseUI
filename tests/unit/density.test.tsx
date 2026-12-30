@@ -10,12 +10,12 @@ const shown = () => screen.getByRole("status").textContent;
 describe("DensityProvider", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("starts compact, or at defaultDensity", () => {
+  it("starts ultra, or at defaultDensity", () => {
     const { unmount } = render(<DensityProvider><Show /></DensityProvider>);
-    expect(shown()).toBe("compact");
-    unmount();
-    render(<DensityProvider defaultDensity="ultra"><Show /></DensityProvider>);
     expect(shown()).toBe("ultra");
+    unmount();
+    render(<DensityProvider defaultDensity="comfortable"><Show /></DensityProvider>);
+    expect(shown()).toBe("comfortable");
   });
 
   it("changes, sets data-density and remembers", async () => {
@@ -31,7 +31,7 @@ describe("DensityProvider", () => {
   it("ignores a saved value it does not know", () => {
     localStorage.setItem("ab-density", "huge");
     render(<DensityProvider><Show /></DensityProvider>);
-    expect(shown()).toBe("compact");
+    expect(shown()).toBe("ultra");
   });
 
   it("follows a change made in another tab", () => {
@@ -53,7 +53,7 @@ describe("DensityProvider", () => {
   });
 
   it("renders on the server with the default density", () => {
-    expect(renderToString(<DensityProvider><Show /></DensityProvider>)).toContain('data-density="compact"');
+    expect(renderToString(<DensityProvider><Show /></DensityProvider>)).toContain('data-density="ultra"');
   });
 
   it("explains a missing provider", () => {

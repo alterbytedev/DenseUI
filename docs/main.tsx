@@ -114,6 +114,9 @@ const SCREENS = [
   { href: "demo/index.html", title: "Demo console", text: "A database operations console with simulated data. Start here." },
   { href: "demo/index.html#settings", title: "Settings screen", text: "Change values, save and discard." },
   { href: "demo/index.html#login", title: "Sign-in screen", text: "Any name and password works." },
+  { href: "demo/index.html#sample-low", title: "Low density, 1 column", text: "A status page anyone can read." },
+  { href: "demo/index.html#sample-medium", title: "Medium density, 2 columns", text: "A network overview." },
+  { href: "demo/index.html#sample-high", title: "High density, 4 columns", text: "An operations wall with many panels." },
 ];
 
 function Cards({ items }: { items: { href: string; title: string; text: string }[] }) {
@@ -146,7 +149,7 @@ function Introduction() {
       <p><b>Last,</b> add the second line to your global stylesheet.</p>
       <Code label="Stylesheet">{`@import "tailwindcss";\n@import "../components/alterbyte/tailwind.css";`}</Code>
       <p>To let people switch theme and density, wrap your app in the two providers. See <a href="#/theme">Theme</a> and <a href="#/density">Density</a>.</p>
-      <Code label="Providers">{`<ThemeProvider defaultTheme="light">\n  <DensityProvider defaultDensity="compact">{children}</DensityProvider>\n</ThemeProvider>`}</Code>
+      <Code label="Providers">{`<ThemeProvider defaultTheme="light">\n  <DensityProvider defaultDensity="ultra">{children}</DensityProvider>\n</ThemeProvider>`}</Code>
       <h2>Accessibility</h2>
       <p>Every component can be used with the keyboard, and every click target is at least 24 px. Browser tests run automated accessibility checks in all densities and both themes. It has not been tested with real screen readers, in Firefox or Safari, or on real phones.</p>
     </>

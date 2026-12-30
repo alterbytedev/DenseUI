@@ -25,7 +25,7 @@ export function usePlace() {
 
 const Ctx = createContext<{ density: Density; setDensity: (d: Density) => void } | null>(null);
 
-export function DensityProvider({ children, defaultDensity = "compact", storageKey = "ab-density" }: { children: ReactNode; defaultDensity?: Density; storageKey?: string }) {
+export function DensityProvider({ children, defaultDensity = "ultra", storageKey = "ab-density" }: { children: ReactNode; defaultDensity?: Density; storageKey?: string }) {
   const [density, setDensity] = useSaved(storageKey, DENSITIES, defaultDensity);
   return (
     <Ctx.Provider value={{ density, setDensity }}>

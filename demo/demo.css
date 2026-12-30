@@ -7,3 +7,16 @@
   .ab-settings-groups:has(> .settings-history) { grid-template-rows: max-content minmax(160px, 1fr); }
   .settings-history { height: auto; }
 }
+
+/* Sample screens. */
+.sample-column { display: flex; flex-direction: column; gap: var(--ab-gap); width: 100%; max-width: 880px; margin-inline: auto; }
+.sample-column > * { flex: none; }
+.sample-tall { max-height: 420px; }
+.sample-medium { flex: 1; grid-template-rows: repeat(2, minmax(240px, 1fr)); }
+.sample-high { flex: 1; grid-template-rows: repeat(3, minmax(190px, 1fr)); }
+.sample-share { flex: none; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); }
+/* Four columns need room: two on a narrower screen. A phone gets one, from the kit. */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .sample-high { flex: none; grid-template-rows: none; grid-auto-rows: 220px; }
+  .sample-high > * { grid-column: span 6 !important; }
+}

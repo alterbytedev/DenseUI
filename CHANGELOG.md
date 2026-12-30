@@ -4,6 +4,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.7.0] - 2026-12-29
+
+### Changed
+
+- Density is ultra by default (it was compact), in `DensityProvider` and where no `data-density` is set. A saved choice is kept.
+- Stat strip: figures are now rows in titled tables, and a row that needs attention is coloured in full instead of having a coloured edge. Breaking: wrap every `Stat` in the new `StatGroup`.
+- Stat strip: `variant` picks tables, grid, lines or problems first, and `Stat` takes an `action` for the last one.
+
 ## [0.6.0] - 2026-12-29
 
 ### Added

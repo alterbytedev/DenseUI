@@ -18,7 +18,7 @@
 
 /* Short laptop screens: smaller charts and statement list, so several sessions show without scrolling. */
 @media (max-width: 1599px) and (max-height: 860px) {
-  .console { --tables: calc(11 * var(--ab-data-row) + 46px); grid-template-rows: 150px var(--tables) 340px 220px 250px; }
+  .console { --tables: calc(9 * var(--ab-data-row) + 46px); grid-template-rows: 126px var(--tables) 340px 220px 250px; }
 }
 
 .console-link { min-width: var(--ab-target); height: var(--ab-row); padding: 0; border: 0; background: none; color: var(--ab-link); font: inherit; text-decoration: underline; cursor: pointer; }

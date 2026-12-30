@@ -6,6 +6,9 @@ const DEMO = [
   { hash: "", label: "Demo console" },
   { hash: "#settings", label: "Settings screen" },
   { hash: "#login", label: "Sign-in screen" },
+  { hash: "#sample-low", label: "Sample: low density, 1 column" },
+  { hash: "#sample-medium", label: "Sample: medium density, 2 columns" },
+  { hash: "#sample-high", label: "Sample: high density, 4 columns" },
 ];
 
 // The built site has the docs at its root and the demo in demo/. The demo run on its own has no docs.

@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.14.0] - 2026-12-30
+
+### Changed
+
+- Text sizes: on phones every density uses 14px text and 13px small text, with fields kept at 16px. Page titles have one size, and there are no more fractional sizes. The demo sales screen uses the same density as the other screens.
+
+### Fixed
+
+- Phones no longer zoom into the chips field or a grid cell that is being edited.
+
 ## [0.13.0] - 2026-12-30
 
 ### Added

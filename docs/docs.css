@@ -7,11 +7,11 @@
   .doc-main { background: var(--ab-surface); border: 1px solid var(--ab-line); }
   .doc { width: 100%; max-width: 1100px; margin-inline: auto; padding: var(--ab-pad) 16px 32px; font-size: var(--ab-font); line-height: 1.5; }
   /* Only the docs' own text: these must not reach into the live examples. */
-  .doc > h1 { margin: 0; font-size: 1.6em; font-weight: 700; }
-  .doc > h2 { margin: 20px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--ab-line); font-size: 1.2em; font-weight: 650; }
+  .doc > h1 { margin: 0; font-size: calc(var(--ab-font) + 3px); font-weight: 700; }
+  .doc > h2 { margin: 20px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--ab-line); font-size: calc(var(--ab-font) + 1px); font-weight: 650; }
   .doc-api > h3 { margin: 12px 0 4px; font-weight: 650; } .doc-api > h3 small { color: var(--ab-muted); font-weight: 400; }
   .doc > h3, .doc-group > h3 { margin: 12px 0 4px; font-weight: 650; }
-  .doc > .doc-lead { font-size: 1.15em; }
+  .doc > .doc-lead { font-size: calc(var(--ab-font) + 1px); }
   .doc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
   .doc-cards a { display: flex; flex-direction: column; height: 100%; padding: var(--ab-pad); border: 1px solid var(--ab-frame); background: var(--ab-surface); color: var(--ab-text); text-decoration: none; }
   .doc-cards a:hover { background: var(--ab-hover); } .doc-cards a b { color: var(--ab-link); } .doc-cards a span { color: var(--ab-muted); font-size: var(--ab-data-font); line-height: 1.35; }

@@ -54,7 +54,7 @@
 .sales-side .ab-accordion { border-width: 0 0 1px; } .sales-side .ab-fold-body { padding: 0; }
 .sales-user { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: var(--ab-pad); border-top: 1px solid var(--ab-line); }
 .sales-cards { display: grid; flex: none; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 4px; }
-.sales-figure { display: flex; align-items: center; gap: 8px; } .sales-figure b { font-size: 1.8em; font-variant-numeric: tabular-nums; } .sales-figure > :last-child { margin-left: auto; }
+.sales-figure { display: flex; align-items: center; gap: 8px; } .sales-figure b { font-size: calc(var(--ab-font) * 2); font-variant-numeric: tabular-nums; } .sales-figure > :last-child { margin-left: auto; }
 .sales-grid { flex: 1 0 auto; grid-template-rows: minmax(240px, 1fr) auto; }
 .sales-pad { display: flex; flex: 1; flex-direction: column; gap: var(--ab-pad); min-height: 0; overflow: auto; padding: var(--ab-pad); }
 .sales-top { flex: none; padding: var(--ab-pad); }

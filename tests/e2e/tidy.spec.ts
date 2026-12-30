@@ -247,3 +247,21 @@ test("right to left, the lines of a tree stay inside it", async ({ page }) => {
   const outside = await page.locator(".doc-preview .ab-tree-guides > [data-line]").evaluateAll((cells) => cells.filter((c) => parseFloat(getComputedStyle(c, "::before").right) !== 12).length);
   expect(outside).toBe(0);
 });
+
+// Text keeps to a few sizes. 16 is a phone's field, 9 the mark inside a status dot.
+for (const [name, width, allowed] of [["phone", 390, [9, 13, 14, 16, 17]], ["desktop", 1366, [9, 11, 12, 15]]] as const) {
+  test.describe(`text sizes, ${name}`, () => {
+    test.use({ viewport: { width, height: 800 }, hasTouch: name === "phone", isMobile: name === "phone" });
+    for (const screen of ["login", "settings", "list", "form"]) {
+      test(screen, async ({ page }) => {
+        await page.goto(`/#${screen}`);
+        await expect(page.locator(".ab-shell")).toBeVisible();
+        const odd = await page.locator("body *:visible").evaluateAll((all, ok) => all
+          .filter((e) => e.matches("input:not([type=checkbox], [type=radio], [aria-hidden]), select, textarea") || (!e.closest("svg, option") && Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent!.trim())))
+          .map((e) => [parseFloat(getComputedStyle(e).fontSize), e.outerHTML.slice(0, 80)] as const)
+          .filter(([size]) => !ok.includes(size)), allowed as readonly number[]);
+        expect(odd).toEqual([]);
+      });
+    }
+  });
+}

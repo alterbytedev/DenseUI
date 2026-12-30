@@ -101,7 +101,7 @@ export function Dashboard3() {
   const orders = location.hash === "#dashboard-3/orders";
   const [menu, setMenu] = useState(true);
   return (
-    <Screen title="Sales" sample="sales" density="compact" header={<Button variant="ghost" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "Hide menu" : "Show menu"}</Button>}>
+    <Screen title="Sales" sample="sales" header={<Button variant="ghost" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "Hide menu" : "Show menu"}</Button>}>
       <AppBody>
         {menu ? (
           <Sidebar aria-label="Menu" className="sales-side">

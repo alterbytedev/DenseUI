@@ -306,9 +306,13 @@
     .ab-body > .ab-main { flex: none; overflow: visible; }
     .ab-panel-grid { grid-auto-rows: minmax(220px, auto); grid-template-columns: minmax(0, 1fr); grid-template-rows: none !important; flex: none; height: auto !important; }
     .ab-panel-grid > * { grid-column: 1 / -1 !important; }
-    /* The header's controls take a full row and the fields share what is left, so nothing hangs to one side. */
-    .ab-header-end { flex: 1 1 100%; }
-    .ab-header-end > .ab-input { flex: 1 1 auto; }
+    /* Buttons stay beside the title; the fields share the row under it, so the header is two rows at most. */
+    .ab-header-end { display: contents; }
+    .ab-header-end > .ab-btn:first-of-type { margin-left: auto; }
+    /* An empty full-width item starts the second row, whatever the width. */
+    .ab-header:has(> .ab-header-end > .ab-input) { row-gap: 2px; }
+    .ab-header:has(> .ab-header-end > .ab-input)::after { content: ""; order: 1; flex-basis: 100%; }
+    .ab-header-end > .ab-input { order: 2; flex: 1 1 40%; }
     /* Rows per page on its own line; the page buttons stay together. */
     .ab-grid-pages > select.ab-input { width: 100%; }
   }

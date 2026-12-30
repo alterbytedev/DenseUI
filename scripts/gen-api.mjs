@@ -3,6 +3,7 @@
 import { readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { meaning } from "../docs/meanings.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dir = path.join(root, "registry/alterbyte");
@@ -16,7 +17,7 @@ const ours = (node) => path.resolve(node.getSourceFile().fileName).startsWith(di
 const text = (parts) => ts.displayPartsToString(parts).replace(/\s+/g, " ").trim();
 const tidy = (s) => s.replace(/\s+/g, " ").trim();
 
-function propsOf(type, location, defaults = {}) {
+function propsOf(owner, type, location, defaults = {}) {
   const all = checker.getPropertiesOfType(type);
   const props = all.filter((p) => p.declarations?.some(ours)).map((p) => {
     const decl = p.declarations.find(ours);
@@ -26,7 +27,7 @@ function propsOf(type, location, defaults = {}) {
       type: tidy(written ?? checker.typeToString(checker.getTypeOfSymbolAtLocation(p, location), undefined, ts.TypeFormatFlags.NoTruncation)),
       required: !(p.flags & ts.SymbolFlags.Optional),
       default: defaults[p.name],
-      doc: text(p.getDocumentationComment(checker)) || undefined,
+      doc: text(p.getDocumentationComment(checker)) || meaning(owner, p.name),
     };
   });
   return { props, more: all.length > props.length };
@@ -47,10 +48,10 @@ for (const file of files) {
       if (param && ts.isObjectBindingPattern(param.name)) {
         for (const el of param.name.elements) if (el.initializer) defaults[(el.propertyName ?? el.name).getText()] = tidy(el.initializer.getText());
       }
-      entries.push({ name: symbol.name, kind: "function", doc, ...(param ? propsOf(checker.getTypeAtLocation(param), param, defaults) : { props: [], more: false }) });
+      entries.push({ name: symbol.name, kind: "function", doc, ...(param ? propsOf(symbol.name, checker.getTypeAtLocation(param), param, defaults) : { props: [], more: false }) });
     } else if (ts.isTypeAliasDeclaration(decl) && !symbol.name.endsWith("Props")) {
       const type = checker.getTypeAtLocation(decl);
-      if (!type.isUnion()) entries.push({ name: symbol.name, kind: "type", doc, ...propsOf(type, decl) });
+      if (!type.isUnion()) entries.push({ name: symbol.name, kind: "type", doc, ...propsOf(symbol.name, type, decl) });
     } else if (ts.isVariableDeclaration(decl) && /^[A-Z][a-z]/.test(symbol.name)) {
       entries.push({ name: symbol.name, kind: "part", doc, props: [], more: true });
     }

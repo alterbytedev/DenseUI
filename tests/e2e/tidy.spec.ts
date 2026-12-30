@@ -25,26 +25,48 @@ test("settings groups end where the section list ends", async ({ page }) => {
 });
 
 for (const path of ["/#settings", "/#login", `${DOCS}/#/introduction`]) {
-  test(`the header's controls share one full row on a phone: ${path}`, async ({ page }) => {
-    await phone(page);
-    await page.goto(path);
-    const header = await box(page.locator(".ab-header"));
-    const controls = await page.locator(".ab-header-end > :is(.ab-input, .ab-btn)").all();
-    const boxes = await Promise.all(controls.map(box));
-    expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(1);
-    // Sharing the row must not cut the words in a control.
-    expect(await page.locator(".ab-header-end > select").evaluateAll((all) => all.filter((e) => {
-      const fit = e.cloneNode(true) as HTMLElement;
-      fit.style.cssText = "position:absolute;width:max-content;flex:none";
-      e.parentElement!.append(fit);
-      const cut = fit.getBoundingClientRect().width > e.getBoundingClientRect().width + 1;
-      fit.remove();
-      return cut;
-    }).length)).toBe(0);
-    expect(boxes[0]!.x - header.x).toBeCloseTo(8, 0);
-    expect(header.x + header.width - (boxes.at(-1)!.x + boxes.at(-1)!.width)).toBeCloseTo(8, 0);
+  test.describe("phone header", () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    test(`is two rows, and the fields fill the second: ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const header = await box(page.locator(".ab-header"));
+      const selects = page.locator(".ab-header-end > select");
+      const boxes = await Promise.all((await selects.all()).map(box));
+      expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(1);
+      expect(boxes[0]!.x - header.x).toBeCloseTo(8, 0);
+      expect(header.x + header.width - (boxes.at(-1)!.x + boxes.at(-1)!.width)).toBeCloseTo(8, 0);
+      expect(header.height).toBeLessThanOrEqual(75);
+      // Sharing the row must not cut the words in a control.
+      expect(await selects.evaluateAll((all) => all.filter((e) => {
+        const fit = e.cloneNode(true) as HTMLElement;
+        fit.style.cssText = "position:absolute;width:max-content;flex:none";
+        e.parentElement!.append(fit);
+        const cut = fit.getBoundingClientRect().width > e.getBoundingClientRect().width + 1;
+        fit.remove();
+        return cut;
+      }).length)).toBe(0);
+    });
   });
 }
+
+test("a short laptop screen shows several sessions and whole statements", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const rows = page.getByRole("group", { name: "Sessions, table" }).locator("tbody tr");
+  await expect(rows.first()).toBeVisible();
+  const floor = (await box(page.locator(".ab-statusbar"))).y;
+  expect((await Promise.all((await rows.all()).slice(0, 5).map(bottom))).every((y) => y <= floor)).toBe(true);
+  expect(await page.locator(".console-sql td.ab-cut").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0);
+});
+
+test("the console's lists reach the bottom of their panels on a full HD screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  for (const name of ["Top SQL", "Wait events", "Alerts"]) {
+    const list = page.getByRole("group", { name: `${name}, table` });
+    expect(await bottom(list.locator("table")), name).toBeGreaterThanOrEqual((await bottom(list)) - 1);
+  }
+});
 
 test("docs text is centred on a wide screen", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });

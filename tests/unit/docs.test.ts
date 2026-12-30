@@ -22,6 +22,11 @@ it("shows the API of every module", () => {
   expect([...shown].filter((module) => !(module in api))).toEqual([]);
 });
 
+it("says what every prop means", () => {
+  const entries = Object.values(api).flat() as { name: string; props: { name: string; doc?: string }[] }[];
+  expect(entries.flatMap((e) => e.props.filter((p) => !p.doc).map((p) => `${e.name}.${p.name}`))).toEqual([]);
+});
+
 it("has the same version in package.json and at the top of the changelog", () => {
   const top = /^## \[(\d+\.\d+\.\d+)\]/m.exec(readFileSync("CHANGELOG.md", "utf8"))?.[1];
   expect(top).toBe(json("package.json").version);

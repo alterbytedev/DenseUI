@@ -25,7 +25,8 @@
     {
      "name": "title",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Heading at the top of the sidebar."
     }
    ],
    "more": true
@@ -52,7 +53,8 @@
      "name": "tone",
      "type": "\"neutral\" | \"ok\" | \"warning\" | \"critical\" | \"info\"",
      "required": false,
-     "default": "\"neutral\""
+     "default": "\"neutral\"",
+     "doc": "How serious it is. Sets the color and shape."
     }
    ],
    "more": true
@@ -66,7 +68,8 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
     },
     {
      "name": "categories",
@@ -84,13 +87,15 @@
      "name": "unit",
      "type": "string",
      "required": false,
-     "default": "\"\""
+     "default": "\"\"",
+     "doc": "Written after each value."
     },
     {
      "name": "digits",
      "type": "number",
      "required": false,
-     "default": "0"
+     "default": "0",
+     "doc": "Decimals shown in values."
     },
     {
      "name": "stacked",
@@ -127,7 +132,8 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "note",
@@ -156,12 +162,14 @@
     {
      "name": "unit",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Written after each value."
     },
     {
      "name": "digits",
      "type": "number",
-     "required": false
+     "required": false,
+     "doc": "Decimals shown in values."
     },
     {
      "name": "stacked",
@@ -195,22 +203,26 @@
     {
      "name": "href",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Makes the step a link."
     },
     {
      "name": "onClick",
      "type": "() => void",
-     "required": false
+     "required": false,
+     "doc": "Makes the step a button."
     },
     {
      "name": "render",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Your own link element, such as a router link."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Name of the step."
     }
    ],
    "more": false
@@ -225,7 +237,8 @@
      "name": "variant",
      "type": "\"default\" | \"primary\" | \"danger\" | \"ghost\"",
      "required": false,
-     "default": "\"default\""
+     "default": "\"default\"",
+     "doc": "Look of the button."
     }
    ],
    "more": true
@@ -239,7 +252,8 @@
     {
      "name": "name",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name in the legend and the table."
     },
     {
      "name": "values",
@@ -266,22 +280,26 @@
     {
      "name": "groups",
      "type": "CommandGroup[]",
-     "required": true
+     "required": true,
+     "doc": "Commands, under a heading per group."
     },
     {
      "name": "open",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
     },
     {
      "name": "onOpenChange",
      "type": "(open: boolean) => void",
-     "required": false
+     "required": false,
+     "doc": "Called when it opens or closes."
     },
     {
      "name": "trigger",
      "type": "ReactElement",
-     "required": false
+     "required": false,
+     "doc": "Element that opens it."
     },
     {
      "name": "hotkey",
@@ -294,13 +312,15 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "default": "\"Type a command or a name...\""
+     "default": "\"Type a command or a name...\"",
+     "doc": "Hint in the empty search box."
     },
     {
      "name": "label",
      "type": "string",
      "required": false,
-     "default": "\"Command palette\""
+     "default": "\"Command palette\"",
+     "doc": "Name of the control, shown or read by screen readers."
     }
    ],
    "more": false
@@ -312,12 +332,14 @@
     {
      "name": "id",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Unique key."
     },
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "What the list shows."
     },
     {
      "name": "keywords",
@@ -334,7 +356,8 @@
     {
      "name": "run",
      "type": "() => void",
-     "required": true
+     "required": true,
+     "doc": "Called when the command is picked."
     }
    ],
    "more": false
@@ -346,12 +369,14 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading of the group."
     },
     {
      "name": "items",
      "type": "Command[]",
-     "required": true
+     "required": true,
+     "doc": "Commands in the group."
     }
    ],
    "more": false
@@ -365,7 +390,8 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Names the grid for screen readers."
     },
     {
      "name": "columns",
@@ -376,7 +402,8 @@
     {
      "name": "rows",
      "type": "T[]",
-     "required": true
+     "required": true,
+     "doc": "The data, one object per row."
     },
     {
      "name": "rowId",
@@ -400,19 +427,22 @@
      "name": "searchable",
      "type": "boolean",
      "required": false,
-     "default": "true"
+     "default": "true",
+     "doc": "Shows the filter box."
     },
     {
      "name": "searchPlaceholder",
      "type": "string",
      "required": false,
-     "default": "\"Filter rows...\""
+     "default": "\"Filter rows...\"",
+     "doc": "Hint in the empty filter box."
     },
     {
      "name": "columnMenu",
      "type": "boolean",
      "required": false,
-     "default": "true"
+     "default": "true",
+     "doc": "Shows the button that hides and shows columns."
     },
     {
      "name": "pageSize",
@@ -424,23 +454,27 @@
      "name": "pageSizes",
      "type": "number[]",
      "required": false,
-     "default": "PAGE_SIZES"
+     "default": "PAGE_SIZES",
+     "doc": "Choices in the rows-per-page list."
     },
     {
      "name": "defaultSort",
      "type": "{ id: string; desc?: boolean }",
-     "required": false
+     "required": false,
+     "doc": "Column sorted at the start, and its direction."
     },
     {
      "name": "empty",
      "type": "ReactNode",
      "required": false,
-     "default": "\"No rows match\""
+     "default": "\"No rows match\"",
+     "doc": "Shown when there are no rows."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -452,12 +486,14 @@
     {
      "name": "id",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Unique key."
     },
     {
      "name": "header",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Column heading."
     },
     {
      "name": "value",
@@ -498,7 +534,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes on the column's cells."
     },
     {
      "name": "filter",
@@ -537,33 +574,39 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Names the table for screen readers."
     },
     {
      "name": "columns",
      "type": "Column<T>[]",
-     "required": true
+     "required": true,
+     "doc": "What each column shows."
     },
     {
      "name": "rows",
      "type": "T[]",
-     "required": true
+     "required": true,
+     "doc": "The data, one object per row."
     },
     {
      "name": "rowId",
      "type": "(row: T) => string",
-     "required": true
+     "required": true,
+     "doc": "A stable id from your data, not the row index."
     },
     {
      "name": "empty",
      "type": "ReactNode",
      "required": false,
-     "default": "\"No data\""
+     "default": "\"No data\"",
+     "doc": "Shown when there are no rows."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -575,12 +618,14 @@
     {
      "name": "id",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Unique key."
     },
     {
      "name": "header",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Column heading."
     },
     {
      "name": "value",
@@ -621,7 +666,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes on the column's cells."
     }
    ],
    "more": false
@@ -635,19 +681,22 @@
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Content inside."
     },
     {
      "name": "defaultDensity",
      "type": "Density",
      "required": false,
-     "default": "\"compact\""
+     "default": "\"compact\"",
+     "doc": "Density before anyone has chosen."
     },
     {
      "name": "storageKey",
      "type": "string",
      "required": false,
-     "default": "\"ab-density\""
+     "default": "\"ab-density\"",
+     "doc": "Name the choice is saved under in the browser."
     }
    ],
    "more": false
@@ -688,13 +737,15 @@
      "name": "title",
      "type": "string",
      "required": false,
-     "default": "\"Desktop only\""
+     "default": "\"Desktop only\"",
+     "doc": "Heading of the message."
     },
     {
      "name": "message",
      "type": "ReactNode",
      "required": false,
-     "default": "\"This page is only available on desktop (wide screen). It is not supported on mobile devices.\""
+     "default": "\"This page is only available on desktop (wide screen). It is not supported on mobile devices.\"",
+     "doc": "The message itself."
     },
     {
      "name": "header",
@@ -711,7 +762,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -725,17 +777,20 @@
     {
      "name": "open",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
     },
     {
      "name": "defaultOpen",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Open at the start, when you do not control `open`."
     },
     {
      "name": "onOpenChange",
      "type": "(open: boolean) => void",
-     "required": false
+     "required": false,
+     "doc": "Called when it opens or closes."
     },
     {
      "name": "trigger",
@@ -746,17 +801,20 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "description",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Line under the title that says more."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Body of the dialog."
     },
     {
      "name": "footer",
@@ -768,7 +826,8 @@
      "name": "size",
      "type": "\"small\" | \"medium\" | \"large\"",
      "required": false,
-     "default": "\"medium\""
+     "default": "\"medium\"",
+     "doc": "Width of the dialog."
     },
     {
      "name": "initialFocus",
@@ -779,7 +838,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -792,17 +852,20 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "The question."
     },
     {
      "name": "open",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
     },
     {
      "name": "onOpenChange",
      "type": "(open: boolean) => void",
-     "required": false
+     "required": false,
+     "doc": "Called when it opens or closes."
     },
     {
      "name": "trigger",
@@ -813,18 +876,21 @@
     {
      "name": "description",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "What happens on yes."
     },
     {
      "name": "confirmLabel",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Text of the button that goes ahead."
     },
     {
      "name": "cancelLabel",
      "type": "string",
      "required": false,
-     "default": "\"Cancel\""
+     "default": "\"Cancel\"",
+     "doc": "Text of the button that stops."
     },
     {
      "name": "danger",
@@ -858,27 +924,32 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Body of the drawer."
     },
     {
      "name": "open",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Whether it is open. Set it to control that yourself."
     },
     {
      "name": "onOpenChange",
      "type": "(open: boolean) => void",
-     "required": false
+     "required": false,
+     "doc": "Called when it opens or closes."
     },
     {
      "name": "trigger",
@@ -889,12 +960,14 @@
     {
      "name": "description",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Line under the title that says more."
     },
     {
      "name": "defaultOpen",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Open at the start, when you do not control `open`."
     },
     {
      "name": "initialFocus",
@@ -905,13 +978,15 @@
     {
      "name": "footer",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Content at the bottom."
     },
     {
      "name": "side",
      "type": "\"right\" | \"left\"",
      "required": false,
-     "default": "\"right\""
+     "default": "\"right\"",
+     "doc": "Edge it slides in from."
     }
    ],
    "more": false
@@ -932,22 +1007,26 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "What is empty."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Why, in a sentence."
     },
     {
      "name": "action",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "What to do next, usually a button."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -973,7 +1052,8 @@
     {
      "name": "label",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Text beside the box."
     }
    ],
    "more": true
@@ -986,22 +1066,26 @@
     {
      "name": "label",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Text above the control."
     },
     {
      "name": "hint",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Help under the control."
     },
     {
      "name": "error",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Message that replaces the hint and marks the control invalid."
     },
     {
      "name": "children",
      "type": "FieldControl",
-     "required": true
+     "required": true,
+     "doc": "The control: an Input or a Select."
     }
    ],
    "more": false
@@ -1023,12 +1107,14 @@
      "name": "title",
      "type": "string",
      "required": false,
-     "default": "\"Sign in\""
+     "default": "\"Sign in\"",
+     "doc": "Heading of the sign-in box."
     },
     {
      "name": "description",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Text above the fields."
     },
     {
      "name": "onSubmit",
@@ -1051,12 +1137,14 @@
     {
      "name": "footer",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Content at the bottom."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1068,17 +1156,20 @@
     {
      "name": "username",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "As typed, without spaces around it."
     },
     {
      "name": "password",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "As typed."
     },
     {
      "name": "remember",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "doc": "Whether \"Keep me signed in\" is ticked."
     }
    ],
    "more": false
@@ -1099,7 +1190,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1111,24 +1203,28 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "align",
      "type": "\"start\" | \"center\" | \"end\"",
      "required": false,
-     "default": "\"start\""
+     "default": "\"start\"",
+     "doc": "Which edge lines up with the button."
     },
     {
      "name": "side",
      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
      "required": false,
-     "default": "\"bottom\""
+     "default": "\"bottom\"",
+     "doc": "Where the menu opens."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Menu items."
     }
    ],
    "more": false
@@ -1140,17 +1236,20 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "shortcut",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Key shown at the right. It does not bind the key."
     },
     {
      "name": "danger",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Red text, for actions that destroy."
     }
    ],
    "more": true
@@ -1162,7 +1261,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1174,7 +1274,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1186,12 +1287,14 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading of the group."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Items in the group."
     }
    ],
    "more": false
@@ -1209,12 +1312,14 @@
     {
      "name": "label",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Item that opens the submenu."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Items in the submenu."
     }
    ],
    "more": false
@@ -1242,7 +1347,8 @@
      "name": "max",
      "type": "number",
      "required": false,
-     "default": "100"
+     "default": "100",
+     "doc": "Value that counts as full."
     },
     {
      "name": "warnAt",
@@ -1267,7 +1373,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1280,22 +1387,26 @@
     {
      "name": "value",
      "type": "number",
-     "required": true
+     "required": true,
+     "doc": "Number the bar draws."
     },
     {
      "name": "max",
      "type": "number",
-     "required": true
+     "required": true,
+     "doc": "Value of the longest row."
     },
     {
      "name": "text",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Text beside the bar."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1310,18 +1421,21 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name of the thing on screen."
     },
     {
      "name": "status",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "State, such as a Badge."
     },
     {
      "name": "facts",
      "type": "Fact[]",
      "required": false,
-     "default": "[]"
+     "default": "[]",
+     "doc": "Short facts as label and value."
     }
    ],
    "more": true
@@ -1333,12 +1447,14 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "What the fact is."
     },
     {
      "name": "value",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "The fact itself."
     }
    ],
    "more": false
@@ -1360,7 +1476,8 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "note",
@@ -1393,28 +1510,33 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
     },
     {
      "name": "value",
      "type": "number | null",
-     "required": true
+     "required": true,
+     "doc": "How far it is. `null` when not known."
     },
     {
      "name": "max",
      "type": "number",
      "required": false,
-     "default": "100"
+     "default": "100",
+     "doc": "Value that counts as full."
     },
     {
      "name": "text",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Shown instead of the percentage."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1429,17 +1551,20 @@
     {
      "name": "sections",
      "type": "SettingsSection[]",
-     "required": true
+     "required": true,
+     "doc": "Entries of the list on the left."
     },
     {
      "name": "current",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Id of the section shown."
     },
     {
      "name": "onSelect",
      "type": "(id: string) => void",
-     "required": true
+     "required": true,
+     "doc": "Called with the id of the chosen section."
     },
     {
      "name": "children",
@@ -1456,7 +1581,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1468,12 +1594,14 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading of the group."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "SettingRow elements."
     }
    ],
    "more": false
@@ -1486,22 +1614,26 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name of the setting."
     },
     {
      "name": "hint",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Help under the control."
     },
     {
      "name": "error",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Message that replaces the hint and marks the control invalid."
     },
     {
      "name": "children",
      "type": "Control",
-     "required": true
+     "required": true,
+     "doc": "The control."
     }
    ],
    "more": false
@@ -1513,12 +1645,14 @@
     {
      "name": "id",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Unique key."
     },
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Text in the list."
     }
    ],
    "more": false
@@ -1533,7 +1667,8 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Names the chart for screen readers."
     },
     {
      "name": "items",
@@ -1545,13 +1680,15 @@
      "name": "unit",
      "type": "string",
      "required": false,
-     "default": "\"\""
+     "default": "\"\"",
+     "doc": "Written after each value."
     },
     {
      "name": "digits",
      "type": "number",
      "required": false,
-     "default": "0"
+     "default": "0",
+     "doc": "Decimals shown in values."
     }
    ],
    "more": false
@@ -1566,24 +1703,28 @@
     {
      "name": "values",
      "type": "number[]",
-     "required": true
+     "required": true,
+     "doc": "Numbers, oldest first."
     },
     {
      "name": "width",
      "type": "number",
      "required": false,
-     "default": "44"
+     "default": "44",
+     "doc": "Width in pixels."
     },
     {
      "name": "height",
      "type": "number",
      "required": false,
-     "default": "14"
+     "default": "14",
+     "doc": "Height in pixels."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1605,32 +1746,38 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "What the figure is."
     },
     {
      "name": "value",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "The figure."
     },
     {
      "name": "unit",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Small text after the figure."
     },
     {
      "name": "trend",
      "type": "number[]",
-     "required": false
+     "required": false,
+     "doc": "Recent numbers, drawn as a sparkline."
     },
     {
      "name": "tone",
      "type": "\"warning\" | \"critical\"",
-     "required": false
+     "required": false,
+     "doc": "How serious it is. Sets the color and shape."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1645,18 +1792,21 @@
     {
      "name": "tone",
      "type": "Tone",
-     "required": true
+     "required": true,
+     "doc": "How serious it is. Sets the color and shape."
     },
     {
      "name": "label",
      "type": "string",
      "required": false,
-     "default": "NAMES[tone]"
+     "default": "NAMES[tone]",
+     "doc": "Read by screen readers."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -1669,17 +1819,20 @@
     {
      "name": "tone",
      "type": "Tone",
-     "required": true
+     "required": true,
+     "doc": "How serious it is. Sets the color and shape."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "The status word."
     }
    ],
    "more": false
@@ -1694,12 +1847,14 @@
     {
      "name": "label",
      "type": "ReactNode",
-     "required": false
+     "required": false,
+     "doc": "Text beside the switch."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1714,12 +1869,14 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "framed",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Gives it the border and title bar of a Panel."
     }
    ],
    "more": true
@@ -1732,7 +1889,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1744,7 +1902,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1756,7 +1915,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -1770,19 +1930,22 @@
     {
      "name": "children",
      "type": "ReactNode",
-     "required": true
+     "required": true,
+     "doc": "Content inside."
     },
     {
      "name": "defaultTheme",
      "type": "Theme",
      "required": false,
-     "default": "\"light\""
+     "default": "\"light\"",
+     "doc": "Theme before anyone has chosen."
     },
     {
      "name": "storageKey",
      "type": "string",
      "required": false,
-     "default": "\"ab-theme\""
+     "default": "\"ab-theme\"",
+     "doc": "Name the choice is saved under in the browser."
     }
    ],
    "more": false
@@ -1808,7 +1971,8 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Name of the control, shown or read by screen readers."
     },
     {
      "name": "series",
@@ -1826,13 +1990,15 @@
      "name": "unit",
      "type": "string",
      "required": false,
-     "default": "\"\""
+     "default": "\"\"",
+     "doc": "Written after each value."
     },
     {
      "name": "digits",
      "type": "number",
      "required": false,
-     "default": "0"
+     "default": "0",
+     "doc": "Decimals shown in values."
     },
     {
      "name": "stacked",
@@ -1876,7 +2042,8 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Heading text."
     },
     {
      "name": "note",
@@ -1899,12 +2066,14 @@
     {
      "name": "unit",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Written after each value."
     },
     {
      "name": "digits",
      "type": "number",
-     "required": false
+     "required": false,
+     "doc": "Decimals shown in values."
     },
     {
      "name": "stacked",
@@ -1943,17 +2112,20 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "The message."
     },
     {
      "name": "description",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Second line."
     },
     {
      "name": "tone",
      "type": "Exclude<Tone, \"neutral\">",
-     "required": false
+     "required": false,
+     "doc": "How serious it is. Sets the color and shape."
     },
     {
      "name": "timeout",
@@ -1979,7 +2151,8 @@
      "name": "limit",
      "type": "number",
      "required": false,
-     "default": "4"
+     "default": "4",
+     "doc": "Most messages shown at once."
     }
    ],
    "more": false
@@ -1991,17 +2164,20 @@
     {
      "name": "title",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "The message."
     },
     {
      "name": "description",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Second line."
     },
     {
      "name": "tone",
      "type": "Exclude<Tone, \"neutral\">",
-     "required": false
+     "required": false,
+     "doc": "How serious it is. Sets the color and shape."
     },
     {
      "name": "timeout",
@@ -2034,12 +2210,14 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "landmark",
      "type": "boolean",
-     "required": false
+     "required": false,
+     "doc": "Set it when the toolbar sits directly in AppShell."
     }
    ],
    "more": true
@@ -2051,13 +2229,15 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     },
     {
      "name": "variant",
      "type": "\"default\" | \"primary\" | \"danger\" | \"ghost\"",
      "required": false,
-     "default": "\"default\""
+     "default": "\"default\"",
+     "doc": "Look of the button."
     }
    ],
    "more": true
@@ -2069,7 +2249,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -2081,7 +2262,8 @@
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": true
@@ -2096,22 +2278,26 @@
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Names the tree for screen readers."
     },
     {
      "name": "nodes",
      "type": "TreeNode[]",
-     "required": true
+     "required": true,
+     "doc": "Top level of the tree."
     },
     {
      "name": "selected",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Id of the selected node."
     },
     {
      "name": "onSelect",
      "type": "(id: string) => void",
-     "required": false
+     "required": false,
+     "doc": "Called with the id of the chosen node."
     },
     {
      "name": "defaultExpanded",
@@ -2129,12 +2315,14 @@
      "name": "searchPlaceholder",
      "type": "string",
      "required": false,
-     "default": "\"Filter...\""
+     "default": "\"Filter...\"",
+     "doc": "Hint in the empty filter box."
     },
     {
      "name": "className",
      "type": "string",
-     "required": false
+     "required": false,
+     "doc": "Extra CSS classes."
     }
    ],
    "more": false
@@ -2146,12 +2334,14 @@
     {
      "name": "id",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Unique key."
     },
     {
      "name": "label",
      "type": "string",
-     "required": true
+     "required": true,
+     "doc": "Text of the node."
     },
     {
      "name": "icon",
@@ -2168,7 +2358,8 @@
     {
      "name": "children",
      "type": "TreeNode[]",
-     "required": false
+     "required": false,
+     "doc": "Nodes under it."
     },
     {
      "name": "selectable",

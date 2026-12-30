@@ -1,2 +1,9 @@
 @import "tailwindcss";
 @import "../registry/alterbyte/tailwind.css";
+
+/* Settings: the groups keep their own height and the history takes what is left of the screen. */
+.settings-history { grid-column: 1 / -1; height: 260px; }
+@media (min-width: 1160px) {
+  .ab-settings-groups:has(> .settings-history) { grid-template-rows: max-content minmax(160px, 1fr); }
+  .settings-history { height: auto; }
+}

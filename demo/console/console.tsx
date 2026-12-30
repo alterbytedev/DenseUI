@@ -221,8 +221,8 @@ export function Console() {
             <TimeChartPanel span={3} title="Throughput" note="MB/s" unit=" MB/s" times={times} series={throughput} formatTick={(t) => t.slice(0, 5)} />
             <TimeChartPanel span={3} title="Response time" note="p95, ms" unit=" ms" digits={1} times={times} series={response} formatTick={(t) => t.slice(0, 5)} />
 
-            <Panel span={5} title="Top SQL" note="share of database time"><DataTable label="Top SQL" columns={topSql} rows={data.topSql} rowId={(q) => q.id} /></Panel>
-            <Panel span={3} title="Wait events" note="in the time range"><DataTable label="Wait events" columns={WAITS} rows={data.waits} rowId={(w) => w.event} /></Panel>
+            <Panel className="console-sql" span={5} title="Top SQL" note="share of database time"><DataTable label="Top SQL" columns={topSql} rows={data.topSql} rowId={(q) => q.id} /></Panel>
+            <Panel className="console-waits" span={3} title="Wait events" note="in the time range"><DataTable label="Wait events" columns={WAITS} rows={data.waits} rowId={(w) => w.event} /></Panel>
             <div className="console-stack">
               <Panel title="Hosts" note={`${data.hosts.length} nodes`}><DataTable label="Hosts" columns={HOSTS} rows={data.hosts} rowId={(h) => h.name} /></Panel>
               <Panel title="Disk groups" note="shared storage"><DataTable label="Disk groups" columns={GROUPS} rows={data.groups} rowId={(g) => g.name} /></Panel>

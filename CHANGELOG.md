@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.5.2] - 2026-12-29
+
+### Fixed
+
+- On phones, the header is two rows at most: buttons beside the title, fields sharing the row under it.
+- Demo: the settings screen is filled by a change history.
+- Demo: on screens under 1600 px the statements have room, and a short laptop screen shows several sessions.
+- Demo: the statement, wait and alert lists fill their panels on a full HD screen.
+- Docs: every prop in the API tables says what it means.
+
 ## [0.5.1] - 2026-12-29
 
 ### Fixed

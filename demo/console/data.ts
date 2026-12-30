@@ -33,11 +33,12 @@ const WAITS: { event: string; cls: WaitClass }[] = [
   { event: "index block split", cls: "Lock" }, { event: "client message", cls: "Network" }, { event: "dblink round trip", cls: "Network" },
   { event: "direct path write temp", cls: "User I/O" }, { event: "large object read", cls: "User I/O" }, { event: "log buffer space", cls: "Commit" }, { event: "standby acknowledge", cls: "Commit" },
   { event: "table lock contention", cls: "Lock" }, { event: "sequence cache wait", cls: "Lock" }, { event: "client more data", cls: "Network" },
+  { event: "buffer busy wait", cls: "User I/O" }, { event: "temp file write", cls: "User I/O" }, { event: "redo synch wait", cls: "Commit" }, { event: "network send", cls: "Network" },
 ];
 const USERS = ["ERP_APP", "ERP_BATCH", "GL_POST", "AP_USER", "AR_USER", "INV_SVC", "REPORT_RO", "ETL_LOAD", "HR_APP", "MONITOR"];
 const PROGRAMS = ["erp-web", "erp-worker", "gl-poster", "report-srv", "etl-runner", "psql", "jdbc-pool", "inv-sync"];
 const MODULES = ["GL.Journal", "AP.Invoice", "AR.Receipt", "INV.Onhand", "PO.Approve", "FA.Depr", "HR.Payroll", "RPT.Aging", "ETL.Orders"];
-const VERBS = ["SELECT gl_balances", "UPDATE inv_onhand", "INSERT ap_invoice_lines", "SELECT ar_aging_v", "MERGE stg_orders", "SELECT po_headers JOIN po_lines", "DELETE wf_queue", "UPDATE gl_period_status", "SELECT hr_payroll_run", "INSERT audit_trail", "SELECT inv_txn_hist", "UPDATE ar_receipts", "SELECT fa_deprn_detail", "CALL post_journals()", "SELECT wf_item_status", "UPDATE po_approval"];
+const VERBS = ["SELECT gl_balances", "UPDATE inv_onhand", "INSERT ap_invoice_lines", "SELECT ar_aging_v", "MERGE stg_orders", "SELECT po_headers JOIN po_lines", "DELETE wf_queue", "UPDATE gl_period_status", "SELECT hr_payroll_run", "INSERT audit_trail", "SELECT inv_txn_hist", "UPDATE ar_receipts", "SELECT fa_deprn_detail", "CALL post_journals()", "SELECT wf_item_status", "UPDATE po_approval", "SELECT po_vendors", "MERGE gl_interface", "DELETE audit_stage", "SELECT ap_holds"];
 const sqlId = (key: string) => Array.from({ length: 13 }, (_, i) => "0123456789abcdfghjkmnpqrstuvwxyz"[Math.floor(rnd(`${key}#${i}`) * 32)]).join("");
 
 export function load(target: string, tick: number, samples: number) {
@@ -125,6 +126,10 @@ export function load(target: string, tick: number, samples: number) {
     { tone: "ok", at: "01:40", text: "Password rotated for ETL_LOAD" },
     { tone: "ok", at: "00:30", text: "Audit trail archived, 12 GB" },
     { tone: "ok", at: "00:05", text: "Daily health check passed" },
+    { tone: "ok", at: "00:04", text: "Listener log rotated" },
+    { tone: "ok", at: "00:03", text: "Certificate check, 41 days left" },
+    { tone: "ok", at: "00:02", text: "Optimizer statistics locked, 3 tables" },
+    { tone: "ok", at: "00:01", text: "Control file backup verified" },
   ];
   const jobs = [["GL_POST_DAILY", "RUNNING"], ["AR_AGING_RPT", "RUNNING"], ["STATS_GATHER", "DONE"], ["ETL_ORDERS", tone === "ok" ? "DONE" : "FAILED"], ["BACKUP_INCR", "DONE"], ["AUDIT_PURGE", "WAITING"], ["INV_RECON", "WAITING"], ["WF_CLEANUP", "DONE"], ["INDEX_REBUILD", "WAITING"]].map(([name, state], i) => ({ name, state, i, mins: Math.floor(1 + rnd(target + name) * 88) }))
     .map(({ i, ...j }) => { const at = j.state === "RUNNING" ? 9 * 60 + 42 - j.mins : (j.state === "WAITING" ? 13 * 60 : 60) + i * 47; return { ...j, start: `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}` }; });

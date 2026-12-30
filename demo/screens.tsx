@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { AppBody, AppHeader, AppShell, StatusBar } from "../registry/alterbyte/app-shell";
 import { Button } from "../registry/alterbyte/button";
+import { DataTable, type Column } from "../registry/alterbyte/data-table";
+import { Panel } from "../registry/alterbyte/panel";
 import { DensitySwitch } from "../registry/alterbyte/density";
 import { Input, Select } from "../registry/alterbyte/form";
 import { SiteMenu } from "./site-menu";
@@ -49,6 +51,21 @@ const problem = (f: Field, value: string | boolean) => {
   return String(value).trim() !== "" && n >= f.number[0] && n <= f.number[1] ? undefined : `Enter a number from ${f.number[0]} to ${f.number[1]}`;
 };
 
+type Change = { id: number; at: string; user: string; setting: string; from: string; to: string };
+const HISTORY: Column<Change>[] = [
+  { id: "at", header: "When", value: (c) => c.at }, { id: "user", header: "User", value: (c) => c.user }, { id: "setting", header: "Setting", value: (c) => c.setting, width: "40%" },
+  { id: "from", header: "From", value: (c) => c.from }, { id: "to", header: "To", value: (c) => c.to },
+];
+const shown = (v: string | boolean) => (typeof v === "boolean" ? (v ? "On" : "Off") : v);
+/** Made-up earlier changes of one section, newest first. */
+const history = (fields: Field[]): Change[] => Array.from({ length: 40 }, (_, i) => {
+  const field = fields[i % fields.length];
+  const now = START[field.id];
+  const before = typeof now === "boolean" ? !now : field.options ? field.options[(field.options.indexOf(now) + 1) % field.options.length] : field.number ? String(Number(now) + 1) : `${now} (old)`;
+  const [from, to] = Math.floor(i / fields.length) % 2 ? [now, before] : [before, now];
+  return { id: i, at: `${String(28 - Math.floor(i / 2)).padStart(2, "0")} Dec, ${i % 2 ? "09:15" : "16:40"}`, user: ["dba.ops", "dba.lead", "sec.admin"][i % 3], setting: field.label, from: shown(from), to: shown(to) };
+});
+
 export function Settings() {
   const [section, setSection] = useState("general");
   const [saved, setSaved] = useState(START);
@@ -80,6 +97,9 @@ export function Settings() {
               ))}
             </SettingsGroup>
           ))}
+          <Panel className="settings-history" title="Change history" note="simulated, newest first">
+            <DataTable label="Change history" columns={HISTORY} rows={history(SETTINGS.find((s) => s.id === section)!.groups.flatMap((g) => g.fields))} rowId={(c) => String(c.id)} />
+          </Panel>
         </SettingsLayout>
       </AppBody>
       <StatusBar><span>Simulated settings</span><span>Nothing leaves this page</span></StatusBar>

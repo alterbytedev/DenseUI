@@ -30,7 +30,7 @@ npm run docs                      # docs site
 1. Write it in `registry/alterbyte/` and add its item to `registry.json`, also to `all`.
 2. Add `docs/examples/<name>.tsx` and an entry in `docs/pages.ts`.
 3. Add unit tests in `tests/unit/` and browser tests in `tests/e2e/`. Component tests run on the docs example.
-4. Add a line to `CHANGELOG.md`.
+4. Add a line under `## [Unreleased]` in `CHANGELOG.md`.
 
 ## Before you send a change
 
@@ -49,9 +49,10 @@ Semantic versioning. Because the kit is copied into apps with the shadcn CLI, th
 
 Before 1.0.0 a breaking change raises the minor number (0.1.0 to 0.2.0). From 1.0.0 it raises the major number.
 
+Changes collect under `## [Unreleased]` at the top of `CHANGELOG.md`, in `### Added`, `### Changed`, `### Fixed` or `### Removed`.
+
 To release:
 
-1. Move the changes under a dated heading in `CHANGELOG.md`.
-2. Set the same number in `package.json`.
-3. Run `npm run check` and `npm run test:install`.
-4. Commit, then tag: `git tag -a v0.1.0 -m "v0.1.0"`.
+1. `npm run release -- 0.6.0` dates those changes and sets the number in `package.json` and the lock file.
+2. Run `npm run check` and `npm run test:install`.
+3. Commit, then tag: `git tag -a v0.6.0 -m "v0.6.0"`.

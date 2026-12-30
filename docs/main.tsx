@@ -153,17 +153,24 @@ function Introduction() {
   );
 }
 
-/** Just enough Markdown for the changelog: headings and lists. */
+/** Links and code spans inside a line of the changelog. */
+const inline = (text: string): ReactNode[] => text.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`)/).map((part, i) => {
+  const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+  if (link) return <a key={i} href={link[2]}>{link[1]}</a>;
+  return part.startsWith("`") ? <code key={i}>{part.slice(1, -1)}</code> : part;
+});
+
+/** Just enough Markdown for the changelog: headings, lists, links and code. */
 function Changelog() {
   const out: ReactNode[] = [];
   let items: string[] = [];
-  const flush = () => { if (items.length) out.push(<ul key={out.length}>{items.map((t) => <li key={t}>{t}</li>)}</ul>); items = []; };
+  const flush = () => { if (items.length) out.push(<ul key={out.length}>{items.map((t) => <li key={t}>{inline(t)}</li>)}</ul>); items = []; };
   for (const line of changelog.split("\n")) {
     if (line.startsWith("- ")) { items.push(line.slice(2)); continue; }
     flush();
     if (line.startsWith("## ")) out.push(<h2 key={out.length}>{line.slice(3).replace(/[[\]]/g, "")}</h2>);
     else if (line.startsWith("### ")) out.push(<h3 key={out.length}>{line.slice(4)}</h3>);
-    else if (line.trim() && !line.startsWith("# ")) out.push(<p key={out.length}>{line}</p>);
+    else if (line.trim() && !line.startsWith("# ")) out.push(<p key={out.length}>{inline(line)}</p>);
   }
   flush();
   return <>{out}</>;

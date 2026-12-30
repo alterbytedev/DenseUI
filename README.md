@@ -2,7 +2,7 @@
 
 Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
 
-Version 0.1.0, not yet released. Free and MIT licensed.
+Version 0.5.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
 
 - Docs and live demo: `npm run build:docs`, then `npx vite preview docs` (or put `docs/dist/` on any web server)
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)

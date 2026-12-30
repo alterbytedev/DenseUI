@@ -2,20 +2,57 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
-First version.
+## [0.5.0] - 2026-12-29
+
+### Added
+
+- Phone and tablet layout: the app shell and panel grid stack on phones, and charts show fewer labels when narrow.
+- `DesktopOnly` for screens too dense for a phone.
+
+### Fixed
+
+- Header controls wrap on narrow touch screens.
+
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- Docs site with a live example and the API of every component, and this changelog.
+- One menu in every header to move between the docs and the demo.
+- Contributing and security guides.
+
+### Changed
+
+- The docs take the place of the demo's component pages.
+
+### Fixed
+
+- The cards on the introduction page no longer show list bullets.
+
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- Bar chart and share bar.
+- Sign-in and settings screens, with a Switch.
+- Dark theme, and a theme that follows the system.
+
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- Dialog, ConfirmDialog, Drawer, Menu, Toast and command palette.
+- Progress and EmptyState.
+
+## [0.1.0] - 2026-12-29
 
 ### Added
 
 - Density tokens (ultra 24 px, compact 28 px, comfortable 32 px) with a saved density switch.
-- Light, dark and follow-the-system themes.
 - Tailwind CSS v4 utilities and a shadcn registry.
 - Foundation: Button, Input, Select, Checkbox, Field, Badge and the app shell.
 - Layout: Panel, object header, stat strip, breadcrumb, toolbar and tabs.
-- Data: DataGrid, DataTable, Tree, status marks, Meter and Sparkline.
-- Charts: time chart, bar chart and share bar.
-- Overlays and feedback: Dialog, ConfirmDialog, Drawer, Menu, Toast, command palette, Progress and EmptyState.
-- Screens: sign-in and settings, with a Switch.
-- Docs site and a demo operations console.
-- Phone and tablet layout: the app shell and panel grid stack on phones. `DesktopOnly` for screens too dense for them.
+- Data: DataGrid, DataTable, Tree, status marks, Meter, Sparkline and time chart.
+- Demo operations console.

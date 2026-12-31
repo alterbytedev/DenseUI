@@ -9,6 +9,7 @@ import { ThemeProvider, ThemeSwitch } from "../registry/alterbyte/theme";
 import { Dashboard2 } from "./desk";
 import { Dashboard3 } from "./sales";
 import { Console } from "./console/console";
+import { Wordmark } from "./logo";
 import { Login, Settings } from "./screens";
 import { SiteMenu } from "./site-menu";
 import { SampleForm, SampleList } from "./work";
@@ -17,7 +18,7 @@ const onHash = (notify: () => void) => { window.addEventListener("hashchange", n
 /** The console is too dense for a phone, so small screens get a message and a way out. */
 function WideConsole() {
   return (
-    <DesktopOnly header={<><SiteMenu /><AppBrand name="ALTERBYTE" /><span className="ab-header-end"><ThemeSwitch /></span></>}
+    <DesktopOnly header={<><SiteMenu /><AppBrand name="ALTERBYTE" logo={<Wordmark />} /><span className="ab-header-end"><ThemeSwitch /></span></>}
       action={<Button onClick={() => { location.hash = "settings"; }}>Open the settings screen (works on phones)</Button>}>
       <Console />
     </DesktopOnly>

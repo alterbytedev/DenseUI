@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
+import { AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
 import { Badge } from "../../registry/alterbyte/badge";
 import { Button } from "../../registry/alterbyte/button";
 import { Checkbox, Field, Input, Select } from "../../registry/alterbyte/form";
@@ -76,6 +76,13 @@ describe("Badge", () => {
 });
 
 describe("App shell", () => {
+  it("shows a logo instead of the letter and the name, and still reads the name", () => {
+    const { container } = render(<AppBrand name="ACME" logo={<svg />} />);
+    expect(screen.getByRole("img", { name: "ACME" })).toBeInTheDocument();
+    expect(container.querySelector(".ab-brand-mark")).toBeNull();
+    expect(container).not.toHaveTextContent("ACME");
+  });
+
   it("exposes page landmarks", () => {
     render(<AppShell><AppHeader /><Sidebar title="Tree" /><Main /><StatusBar /></AppShell>);
     for (const role of ["banner", "complementary", "main", "contentinfo"]) expect(screen.getByRole(role)).toBeInTheDocument();

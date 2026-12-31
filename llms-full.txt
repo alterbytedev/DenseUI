@@ -1,4 +1,4 @@
-# Alterbyte UI 0.14.1: full reference
+# Alterbyte UI 0.15.0: full reference
 
 ## Rules for AI agents
 
@@ -516,8 +516,9 @@ import type { ComponentProps, ReactNode } from "react";
 export declare function AppShell({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export declare function AppHeader({ className, ...props }: ComponentProps<"header">): import("react").JSX.Element;
 /** Top left of the header: the product mark and name, and where the person is (`title`). */
-export declare function AppBrand({ name, title, className, ...props }: Omit<ComponentProps<"span">, "title"> & {
+export declare function AppBrand({ name, logo, title, className, ...props }: Omit<ComponentProps<"span">, "title"> & {
     name: string;
+    logo?: ReactNode;
     title?: ReactNode;
 }): import("react").JSX.Element;
 export declare function AppBody({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
@@ -3698,6 +3699,7 @@ A full console built only from the kit. Match this density and layout. Three fil
 ```tsx
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "@/components/alterbyte/app-shell";
+import { Wordmark } from "../logo";
 import { Badge } from "@/components/alterbyte/badge";
 import { Button } from "@/components/alterbyte/button";
 import { CommandPalette, SearchButton, type CommandGroup } from "@/components/alterbyte/command-palette";
@@ -3903,7 +3905,7 @@ export function Console() {
   return (
     <AppShell>
       <AppHeader>
-        <AppBrand name="ALTERBYTE" title="Database Operations" />
+        <AppBrand name="ALTERBYTE" logo={<Wordmark />} title="Database Operations" />
         <CommandPalette groups={commands} trigger={<SearchButton />} />
         <span className="ab-header-end">
           <span>Signed in as <b>dba.ops</b></span>

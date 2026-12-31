@@ -4,6 +4,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [0.15.0] - 2026-12-30
+
+### Added
+
+- `AppBrand` takes a `logo`, shown instead of the first letter and the name. The name is still read out.
+
 ## [0.14.1] - 2026-12-30
 
 ### Fixed

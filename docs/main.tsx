@@ -5,6 +5,7 @@ import changelog from "../CHANGELOG.md?raw";
 import api from "./api.json";
 import { PAGES, type Page } from "./pages";
 import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../registry/alterbyte/app-shell";
+import { Wordmark } from "../demo/logo";
 import { Button } from "../registry/alterbyte/button";
 import { CommandPalette, SearchButton } from "../registry/alterbyte/command-palette";
 import { DensityProvider, DensitySwitch } from "../registry/alterbyte/density";
@@ -221,7 +222,7 @@ function Docs() {
     <AppShell>
       <AppHeader>
         <SiteMenu />
-        <AppBrand name="ALTERBYTE UI" title={title} />
+        <AppBrand name="ALTERBYTE UI" logo={<><Wordmark /><b>UI</b></>} title={title} />
         <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<SearchButton>Search components...</SearchButton>}
           groups={[
             ...GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) })),

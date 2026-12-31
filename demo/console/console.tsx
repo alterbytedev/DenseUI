@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { AppBody, AppBrand, AppHeader, AppShell, Main, Sidebar, StatusBar } from "../../registry/alterbyte/app-shell";
+import { Wordmark } from "../logo";
 import { Badge } from "../../registry/alterbyte/badge";
 import { Button } from "../../registry/alterbyte/button";
 import { CommandPalette, SearchButton, type CommandGroup } from "../../registry/alterbyte/command-palette";
@@ -208,7 +209,7 @@ export function Console() {
     <AppShell>
       <AppHeader>
         <SiteMenu />
-        <AppBrand name="ALTERBYTE" title="Database Operations" />
+        <AppBrand name="ALTERBYTE" logo={<Wordmark />} title="Database Operations" />
         <CommandPalette groups={commands} trigger={<SearchButton />} />
         <span className="ab-header-end">
           <span>Signed in as <b>dba.ops</b></span>

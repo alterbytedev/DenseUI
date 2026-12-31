@@ -144,6 +144,12 @@
      "doc": "Product name. Its first letter is the mark."
     },
     {
+     "name": "logo",
+     "type": "ReactNode",
+     "required": false,
+     "doc": "Your own logo, shown instead of the letter and the name. The name is still read out."
+    },
+    {
      "name": "title",
      "type": "ReactNode",
      "required": false,

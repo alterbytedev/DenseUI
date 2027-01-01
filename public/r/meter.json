@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "meter",
-  "title": "Alterbyte UI meter",
+  "title": "Dense UI meter",
   "description": "Meter and BarValue: bars for table cells.",
   "registryDependencies": [
     "@alterbyte/foundation"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "drawer",
-  "title": "Alterbyte UI drawer",
+  "title": "Dense UI drawer",
   "description": "Side panel for details. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

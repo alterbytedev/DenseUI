@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-screen",
-  "title": "Alterbyte UI sign-in screen",
+  "title": "Dense UI sign-in screen",
   "description": "LoginScreen: a sign-in form. Authentication is yours.",
   "registryDependencies": [
     "@alterbyte/foundation",

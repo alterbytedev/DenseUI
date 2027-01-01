@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-grid",
-  "title": "Alterbyte UI data grid",
+  "title": "Dense UI data grid",
   "description": "Sort, filter, select, pages, show and hide columns. Built on TanStack Table.",
   "dependencies": [
     "@tanstack/react-table@^9.3.8",

@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "alterbyte-ui",
-  "homepage": "https://github.com",
+  "homepage": "https://denseui.alterbytelabs.com",
   "items": [
     {
       "name": "foundation",
       "type": "registry:block",
-      "title": "Alterbyte UI foundation",
+      "title": "Dense UI foundation",
       "description": "Density tokens, light and dark themes, Tailwind v4 theme, buttons, form fields, badges, app shell.",
       "files": [
         {
@@ -75,7 +75,7 @@
     {
       "name": "panel",
       "type": "registry:block",
-      "title": "Alterbyte UI panel",
+      "title": "Dense UI panel",
       "description": "Panel, PanelGrid: titled frames on a 12-column grid.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -91,7 +91,7 @@
     {
       "name": "object-header",
       "type": "registry:block",
-      "title": "Alterbyte UI object header",
+      "title": "Dense UI object header",
       "description": "Name, status, facts and actions of the thing on screen.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -107,7 +107,7 @@
     {
       "name": "breadcrumb",
       "type": "registry:block",
-      "title": "Alterbyte UI breadcrumb",
+      "title": "Dense UI breadcrumb",
       "description": "Breadcrumb for links, buttons or router links.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -123,7 +123,7 @@
     {
       "name": "status",
       "type": "registry:block",
-      "title": "Alterbyte UI status",
+      "title": "Dense UI status",
       "description": "StatusDot and StatusText.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -139,7 +139,7 @@
     {
       "name": "meter",
       "type": "registry:block",
-      "title": "Alterbyte UI meter",
+      "title": "Dense UI meter",
       "description": "Meter and BarValue: bars for table cells.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -155,7 +155,7 @@
     {
       "name": "sparkline",
       "type": "registry:block",
-      "title": "Alterbyte UI sparkline",
+      "title": "Dense UI sparkline",
       "description": "Tiny trend line.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -171,7 +171,7 @@
     {
       "name": "stat-strip",
       "type": "registry:block",
-      "title": "Alterbyte UI stat strip",
+      "title": "Dense UI stat strip",
       "description": "One row of key figures.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -188,7 +188,7 @@
     {
       "name": "data-table",
       "type": "registry:block",
-      "title": "Alterbyte UI data table",
+      "title": "Dense UI data table",
       "description": "Read-only table with the densest rows.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -204,7 +204,7 @@
     {
       "name": "data-grid",
       "type": "registry:block",
-      "title": "Alterbyte UI data grid",
+      "title": "Dense UI data grid",
       "description": "Sort, filter, select, pages, show and hide columns. Built on TanStack Table.",
       "dependencies": [
         "@tanstack/react-table@^9.3.8",
@@ -236,7 +236,7 @@
     {
       "name": "tree",
       "type": "registry:block",
-      "title": "Alterbyte UI tree",
+      "title": "Dense UI tree",
       "description": "Resource tree with keyboard support and filter.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -252,7 +252,7 @@
     {
       "name": "tabs",
       "type": "registry:block",
-      "title": "Alterbyte UI tabs",
+      "title": "Dense UI tabs",
       "description": "Tabs, plain or framed like a panel. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -271,7 +271,7 @@
     {
       "name": "toolbar",
       "type": "registry:block",
-      "title": "Alterbyte UI toolbar",
+      "title": "Dense UI toolbar",
       "description": "Row of commands with one Tab stop. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -290,7 +290,7 @@
     {
       "name": "time-chart",
       "type": "registry:block",
-      "title": "Alterbyte UI time chart",
+      "title": "Dense UI time chart",
       "description": "Time chart: lines or stacked areas, limit line, table view. Built on Recharts.",
       "dependencies": [
         "recharts@^3.11.3",
@@ -313,7 +313,7 @@
     {
       "name": "menu",
       "type": "registry:block",
-      "title": "Alterbyte UI menu",
+      "title": "Dense UI menu",
       "description": "Dropdown menu with groups, check and radio items and submenus. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -332,7 +332,7 @@
     {
       "name": "dialog",
       "type": "registry:block",
-      "title": "Alterbyte UI dialog",
+      "title": "Dense UI dialog",
       "description": "Dialog and ConfirmDialog. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -351,7 +351,7 @@
     {
       "name": "drawer",
       "type": "registry:block",
-      "title": "Alterbyte UI drawer",
+      "title": "Dense UI drawer",
       "description": "Side panel for details. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -371,7 +371,7 @@
     {
       "name": "toast",
       "type": "registry:block",
-      "title": "Alterbyte UI toast",
+      "title": "Dense UI toast",
       "description": "Short messages, callable from anywhere. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -391,7 +391,7 @@
     {
       "name": "command-palette",
       "type": "registry:block",
-      "title": "Alterbyte UI command palette",
+      "title": "Dense UI command palette",
       "description": "Ctrl+K search over commands. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -410,7 +410,7 @@
     {
       "name": "progress",
       "type": "registry:block",
-      "title": "Alterbyte UI progress",
+      "title": "Dense UI progress",
       "description": "Progress bar, also for tasks of unknown length. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -429,7 +429,7 @@
     {
       "name": "empty-state",
       "type": "registry:block",
-      "title": "Alterbyte UI empty state",
+      "title": "Dense UI empty state",
       "description": "Message for a place with nothing to show.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -445,7 +445,7 @@
     {
       "name": "chart-parts",
       "type": "registry:block",
-      "title": "Alterbyte UI chart parts",
+      "title": "Dense UI chart parts",
       "description": "Number formats and series colors shared by the charts.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -461,7 +461,7 @@
     {
       "name": "bar-chart",
       "type": "registry:block",
-      "title": "Alterbyte UI bar chart",
+      "title": "Dense UI bar chart",
       "description": "BarChart, BarChartPanel: grouped, stacked or horizontal bars, with a table view.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -484,7 +484,7 @@
     {
       "name": "share-bar",
       "type": "registry:block",
-      "title": "Alterbyte UI share bar",
+      "title": "Dense UI share bar",
       "description": "Parts of a whole as one bar with its numbers.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -501,7 +501,7 @@
     {
       "name": "switch",
       "type": "registry:block",
-      "title": "Alterbyte UI switch",
+      "title": "Dense UI switch",
       "description": "On/off control.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -520,7 +520,7 @@
     {
       "name": "login-screen",
       "type": "registry:block",
-      "title": "Alterbyte UI sign-in screen",
+      "title": "Dense UI sign-in screen",
       "description": "LoginScreen: a sign-in form. Authentication is yours.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -537,7 +537,7 @@
     {
       "name": "settings",
       "type": "registry:block",
-      "title": "Alterbyte UI settings layout",
+      "title": "Dense UI settings layout",
       "description": "SettingsLayout, SettingsGroup, SettingRow.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -554,7 +554,7 @@
     {
       "name": "desktop-only",
       "type": "registry:block",
-      "title": "Alterbyte UI desktop only",
+      "title": "Dense UI desktop only",
       "description": "DesktopOnly: a message on screens too narrow for a dense page.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -570,7 +570,7 @@
     {
       "name": "popover",
       "type": "registry:block",
-      "title": "Alterbyte UI popover",
+      "title": "Dense UI popover",
       "description": "Popover, Tooltip and HoverCard. Built on Base UI.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -589,7 +589,7 @@
     {
       "name": "calendar",
       "type": "registry:block",
-      "title": "Alterbyte UI calendar",
+      "title": "Dense UI calendar",
       "description": "Month grid for one day, a range or several days. Built on react-day-picker.",
       "dependencies": [
         "react-day-picker@^10.0.3"
@@ -608,7 +608,7 @@
     {
       "name": "date-picker",
       "type": "registry:block",
-      "title": "Alterbyte UI date picker",
+      "title": "Dense UI date picker",
       "description": "DatePicker, DateRangePicker with shortcuts, DateTimePicker and TimeInput.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -628,7 +628,7 @@
     {
       "name": "select",
       "type": "registry:block",
-      "title": "Alterbyte UI list select",
+      "title": "Dense UI list select",
       "description": "ListSelect: a select with a styled list and icons.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -647,7 +647,7 @@
     {
       "name": "combobox",
       "type": "registry:block",
-      "title": "Alterbyte UI combobox",
+      "title": "Dense UI combobox",
       "description": "Combobox and MultiCombobox: type to find.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -666,7 +666,7 @@
     {
       "name": "slider",
       "type": "registry:block",
-      "title": "Alterbyte UI slider",
+      "title": "Dense UI slider",
       "description": "A number or a range.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -685,7 +685,7 @@
     {
       "name": "number-field",
       "type": "registry:block",
-      "title": "Alterbyte UI number field",
+      "title": "Dense UI number field",
       "description": "A number with minus and plus.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -704,7 +704,7 @@
     {
       "name": "input-otp",
       "type": "registry:block",
-      "title": "Alterbyte UI one-time code",
+      "title": "Dense UI one-time code",
       "description": "InputOTP, one box per character.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -723,7 +723,7 @@
     {
       "name": "toggle",
       "type": "registry:block",
-      "title": "Alterbyte UI toggle",
+      "title": "Dense UI toggle",
       "description": "Toggle and ToggleGroup.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -742,7 +742,7 @@
     {
       "name": "accordion",
       "type": "registry:block",
-      "title": "Alterbyte UI accordion",
+      "title": "Dense UI accordion",
       "description": "Accordion and Collapsible.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -761,7 +761,7 @@
     {
       "name": "context-menu",
       "type": "registry:block",
-      "title": "Alterbyte UI context menu",
+      "title": "Dense UI context menu",
       "description": "Right-click menu, using the menu parts.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -781,7 +781,7 @@
     {
       "name": "menubar",
       "type": "registry:block",
-      "title": "Alterbyte UI menubar",
+      "title": "Dense UI menubar",
       "description": "A row of menus.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -801,7 +801,7 @@
     {
       "name": "navigation-menu",
       "type": "registry:block",
-      "title": "Alterbyte UI navigation menu",
+      "title": "Dense UI navigation menu",
       "description": "Site navigation with panels of links.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -820,7 +820,7 @@
     {
       "name": "alert",
       "type": "registry:block",
-      "title": "Alterbyte UI alert",
+      "title": "Dense UI alert",
       "description": "A message that stays on the page.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -837,7 +837,7 @@
     {
       "name": "card",
       "type": "registry:block",
-      "title": "Alterbyte UI card",
+      "title": "Dense UI card",
       "description": "A box of related content.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -853,7 +853,7 @@
     {
       "name": "avatar",
       "type": "registry:block",
-      "title": "Alterbyte UI avatar",
+      "title": "Dense UI avatar",
       "description": "Avatar and AvatarGroup.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
@@ -872,7 +872,7 @@
     {
       "name": "basics",
       "type": "registry:block",
-      "title": "Alterbyte UI basics",
+      "title": "Dense UI basics",
       "description": "Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -888,7 +888,7 @@
     {
       "name": "item-list",
       "type": "registry:block",
-      "title": "Alterbyte UI items",
+      "title": "Dense UI items",
       "description": "ItemList, Item and Marker.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -904,7 +904,7 @@
     {
       "name": "code-block",
       "type": "registry:block",
-      "title": "Alterbyte UI code block",
+      "title": "Dense UI code block",
       "description": "Code, logs and diffs with a copy button.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -920,7 +920,7 @@
     {
       "name": "trace",
       "type": "registry:block",
-      "title": "Alterbyte UI trace",
+      "title": "Dense UI trace",
       "description": "Steps of a job or an agent run.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -936,7 +936,7 @@
     {
       "name": "pagination",
       "type": "registry:block",
-      "title": "Alterbyte UI pagination",
+      "title": "Dense UI pagination",
       "description": "Page numbers.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -952,7 +952,7 @@
     {
       "name": "resizable",
       "type": "registry:block",
-      "title": "Alterbyte UI resizable",
+      "title": "Dense UI resizable",
       "description": "Two panes with a divider to drag.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -968,7 +968,7 @@
     {
       "name": "carousel",
       "type": "registry:block",
-      "title": "Alterbyte UI carousel",
+      "title": "Dense UI carousel",
       "description": "Slides to swipe through.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -984,7 +984,7 @@
     {
       "name": "chat",
       "type": "registry:block",
-      "title": "Alterbyte UI chat",
+      "title": "Dense UI chat",
       "description": "Message, Bubble, MessageScroller and Attachment.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -1000,7 +1000,7 @@
     {
       "name": "questionnaire",
       "type": "registry:block",
-      "title": "Alterbyte UI questionnaire",
+      "title": "Dense UI questionnaire",
       "description": "Questions one at a time.",
       "registryDependencies": [
         "@alterbyte/foundation"
@@ -1016,7 +1016,7 @@
     {
       "name": "pie-chart",
       "type": "registry:block",
-      "title": "Alterbyte UI pie chart",
+      "title": "Dense UI pie chart",
       "description": "PieChart: pie or donut with every part's number.",
       "registryDependencies": [
         "@alterbyte/foundation",
@@ -1033,7 +1033,7 @@
     {
       "name": "all",
       "type": "registry:block",
-      "title": "Alterbyte UI, everything",
+      "title": "Dense UI, everything",
       "description": "Every component in the kit.",
       "registryDependencies": [
         "@alterbyte/panel",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle",
-  "title": "Alterbyte UI toggle",
+  "title": "Dense UI toggle",
   "description": "Toggle and ToggleGroup.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

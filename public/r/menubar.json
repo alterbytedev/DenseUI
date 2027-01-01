@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menubar",
-  "title": "Alterbyte UI menubar",
+  "title": "Dense UI menubar",
   "description": "A row of menus.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

@@ -6,7 +6,7 @@ import { ThemeProvider, ThemeSwitch } from "@/components/alterbyte/theme";
 export default function Login() {
   return (
     <ThemeProvider>
-      <LoginScreen product="ALTERBYTE UI" header={<ThemeSwitch />} onSubmit={({ password }) => (password === "right" ? "Signed in" : "Wrong password")} />
+      <LoginScreen product="DENSE UI" header={<ThemeSwitch />} onSubmit={({ password }) => (password === "right" ? "Signed in" : "Wrong password")} />
     </ThemeProvider>
   );
 }

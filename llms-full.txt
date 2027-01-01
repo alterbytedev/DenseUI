@@ -1,4 +1,4 @@
-# Alterbyte UI 0.15.0: full reference
+# Dense UI by Alterbyte 1.0.0: full reference
 
 ## Rules for AI agents
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "accordion",
-  "title": "Alterbyte UI accordion",
+  "title": "Dense UI accordion",
   "description": "Accordion and Collapsible.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

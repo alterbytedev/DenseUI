@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-table",
-  "title": "Alterbyte UI data table",
+  "title": "Dense UI data table",
   "description": "Read-only table with the densest rows.",
   "registryDependencies": [
     "@alterbyte/foundation"

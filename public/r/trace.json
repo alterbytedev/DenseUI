@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "trace",
-  "title": "Alterbyte UI trace",
+  "title": "Dense UI trace",
   "description": "Steps of a job or an agent run.",
   "registryDependencies": [
     "@alterbyte/foundation"

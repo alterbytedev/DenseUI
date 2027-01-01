@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select",
-  "title": "Alterbyte UI list select",
+  "title": "Dense UI list select",
   "description": "ListSelect: a select with a styled list and icons.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

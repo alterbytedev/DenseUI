@@ -4,6 +4,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 Versions 0.1.0 to 0.4.0 were numbered afterwards from the git history, so they have no tags. Tags start at 0.5.0.
 
+## [1.0.0] - 2027-01-01
+
+The first stable release. From here on a breaking change raises the major number.
+
+### Changed
+
+- The kit is now called Dense UI by Alterbyte. Install commands, the `@alterbyte` registry, the `components/alterbyte/` folder and the `ab-` names are unchanged.
+
 ## [0.15.0] - 2026-12-30
 
 ### Added

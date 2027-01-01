@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "questionnaire",
-  "title": "Alterbyte UI questionnaire",
+  "title": "Dense UI questionnaire",
   "description": "Questions one at a time.",
   "registryDependencies": [
     "@alterbyte/foundation"

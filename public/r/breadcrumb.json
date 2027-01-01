@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "breadcrumb",
-  "title": "Alterbyte UI breadcrumb",
+  "title": "Dense UI breadcrumb",
   "description": "Breadcrumb for links, buttons or router links.",
   "registryDependencies": [
     "@alterbyte/foundation"

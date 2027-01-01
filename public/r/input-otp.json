@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input-otp",
-  "title": "Alterbyte UI one-time code",
+  "title": "Dense UI one-time code",
   "description": "InputOTP, one box per character.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

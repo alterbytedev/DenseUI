@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "all",
-  "title": "Alterbyte UI, everything",
+  "title": "Dense UI, everything",
   "description": "Every component in the kit.",
   "registryDependencies": [
     "@alterbyte/panel",

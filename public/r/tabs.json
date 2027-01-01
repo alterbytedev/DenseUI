@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tabs",
-  "title": "Alterbyte UI tabs",
+  "title": "Dense UI tabs",
   "description": "Tabs, plain or framed like a panel. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

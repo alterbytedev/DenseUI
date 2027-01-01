@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch",
-  "title": "Alterbyte UI switch",
+  "title": "Dense UI switch",
   "description": "On/off control.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

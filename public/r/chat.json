@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat",
-  "title": "Alterbyte UI chat",
+  "title": "Dense UI chat",
   "description": "Message, Bubble, MessageScroller and Attachment.",
   "registryDependencies": [
     "@alterbyte/foundation"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "progress",
-  "title": "Alterbyte UI progress",
+  "title": "Dense UI progress",
   "description": "Progress bar, also for tasks of unknown length. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

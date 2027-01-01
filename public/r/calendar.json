@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "calendar",
-  "title": "Alterbyte UI calendar",
+  "title": "Dense UI calendar",
   "description": "Month grid for one day, a range or several days. Built on react-day-picker.",
   "dependencies": [
     "react-day-picker@^10.0.3"

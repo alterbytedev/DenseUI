@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox",
-  "title": "Alterbyte UI combobox",
+  "title": "Dense UI combobox",
   "description": "Combobox and MultiCombobox: type to find.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

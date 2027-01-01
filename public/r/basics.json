@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "basics",
-  "title": "Alterbyte UI basics",
+  "title": "Dense UI basics",
   "description": "Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea and Typography.",
   "registryDependencies": [
     "@alterbyte/foundation"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
-  "title": "Alterbyte UI context menu",
+  "title": "Dense UI context menu",
   "description": "Right-click menu, using the menu parts.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

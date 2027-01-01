@@ -1,11 +1,11 @@
-/* Alterbyte UI - foundation. Sizes come from density tokens; never hardcode heights. */
+/* Dense UI by Alterbyte - foundation. Sizes come from density tokens; never hardcode heights. */
 
 /* Same order as Tailwind v4. Declared here so the kit wins over Tailwind's reset and loses to
    utility classes, whichever stylesheet the app imports first. Harmless without Tailwind. */
 @layer theme, base, components, utilities;
 
 [data-density="compact"] { --ab-row: 28px; --ab-font: 13px; --ab-pad: 8px; --ab-gap: 4px; --ab-side: 220px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 21px; --ab-data-font: 12px; }
-:root, [data-density="ultra"] { --ab-row: 24px; --ab-font: 12px; --ab-pad: 6px; --ab-gap: 3px; --ab-side: 184px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 18px; --ab-data-font: 11px; }
+:root, [data-density="ultra"] { --ab-row: 24px; --ab-font: 12px; --ab-pad: 6px; --ab-gap: 3px; --ab-side: 184px; --ab-small: 11px; --ab-icon: 14px; --ab-data-row: 18px; --ab-data-font: 11px; --ab-scrollbar: 8px; --ab-mark-font: 9px; }
 [data-density="comfortable"] { --ab-row: 32px; --ab-font: 14px; --ab-pad: 10px; --ab-gap: 6px; --ab-side: 250px; --ab-small: 12px; --ab-icon: 16px; --ab-data-row: 25px; --ab-data-font: 13px; }
 /* Phones: larger text in every density, close to the 16px of the fields. */
 @media (max-width: 640px) {
@@ -65,7 +65,7 @@
   [data-density] { font-size: var(--ab-font); }
   /* Scrollbars: thin, square, without arrow buttons. Do not add scrollbar-width or scrollbar-color to these
      elements: Chrome and Edge then drop the rules below and draw their own. */
-  :where(.ab-root, [data-theme])::-webkit-scrollbar, :where(.ab-root, [data-theme]) ::-webkit-scrollbar { width: 8px; height: 8px; }
+  :where(.ab-root, [data-theme])::-webkit-scrollbar, :where(.ab-root, [data-theme]) ::-webkit-scrollbar { width: var(--ab-scrollbar); height: var(--ab-scrollbar); }
   :where(.ab-root, [data-theme])::-webkit-scrollbar-track, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-track,
   :where(.ab-root, [data-theme])::-webkit-scrollbar-corner, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-corner { background: transparent; }
   :where(.ab-root, [data-theme])::-webkit-scrollbar-thumb, :where(.ab-root, [data-theme]) ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ab-control-line) 55%, transparent); }
@@ -234,7 +234,7 @@
   .ab-stats[data-variant="problems"] .ab-stat[data-tone] .ab-stat-action { display: block; margin-inline-start: auto; }
   .ab-stat-action :is(a, button) { display: inline-flex; align-items: center; min-width: var(--ab-target); min-height: var(--ab-target); color: var(--ab-link); text-decoration: underline; }
 
-  .ab-dot { flex: none; display: inline-grid; place-items: center; width: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--ab-neutral); color: var(--ab-on-dark); font-size: 9px; font-weight: 800; line-height: 1; }
+  .ab-dot { flex: none; display: inline-grid; place-items: center; width: 12px; aspect-ratio: 1; border-radius: 50%; background: var(--ab-neutral); color: var(--ab-on-dark); font-size: var(--ab-mark-font); font-weight: 800; line-height: 1; }
   .ab-dot[data-tone="ok"] { background: var(--ab-ok); } .ab-dot[data-tone="warning"] { background: var(--ab-warn); border-radius: 2px; } .ab-dot[data-tone="critical"] { background: var(--ab-crit); border-radius: 2px; }
   .ab-status { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
   .ab-status[data-tone="ok"] { color: var(--ab-ok-text); } .ab-status[data-tone="warning"] { color: var(--ab-warn-text); } .ab-status[data-tone="critical"] { color: var(--ab-crit-text); } .ab-status[data-tone="neutral"] { color: var(--ab-muted); font-weight: 400; }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sparkline",
-  "title": "Alterbyte UI sparkline",
+  "title": "Dense UI sparkline",
   "description": "Tiny trend line.",
   "registryDependencies": [
     "@alterbyte/foundation"

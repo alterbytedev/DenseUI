@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel",
-  "title": "Alterbyte UI carousel",
+  "title": "Dense UI carousel",
   "description": "Slides to swipe through.",
   "registryDependencies": [
     "@alterbyte/foundation"

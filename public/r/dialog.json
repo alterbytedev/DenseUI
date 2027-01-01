@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dialog",
-  "title": "Alterbyte UI dialog",
+  "title": "Dense UI dialog",
   "description": "Dialog and ConfirmDialog. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

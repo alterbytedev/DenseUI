@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast",
-  "title": "Alterbyte UI toast",
+  "title": "Dense UI toast",
   "description": "Short messages, callable from anywhere. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stat-strip",
-  "title": "Alterbyte UI stat strip",
+  "title": "Dense UI stat strip",
   "description": "One row of key figures.",
   "registryDependencies": [
     "@alterbyte/foundation",

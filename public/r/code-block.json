@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-block",
-  "title": "Alterbyte UI code block",
+  "title": "Dense UI code block",
   "description": "Code, logs and diffs with a copy button.",
   "registryDependencies": [
     "@alterbyte/foundation"

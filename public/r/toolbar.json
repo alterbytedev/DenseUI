@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toolbar",
-  "title": "Alterbyte UI toolbar",
+  "title": "Dense UI toolbar",
   "description": "Row of commands with one Tab stop. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

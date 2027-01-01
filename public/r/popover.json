@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
-  "title": "Alterbyte UI popover",
+  "title": "Dense UI popover",
   "description": "Popover, Tooltip and HoverCard. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

@@ -51,7 +51,7 @@ ${fence("css", `@import "tailwindcss";
 Density: \`data-density="ultra"\` (default, 24 px), \`"compact"\` (28 px) or \`"comfortable"\` (32 px).
 Theme: \`data-theme="light"\` (default), \`"dark"\` or \`"system"\`.`;
 
-const index = `# Alterbyte UI ${version}
+const index = `# Dense UI by Alterbyte ${version}
 
 > Very dense React 19 components for ops consoles and admin apps. MIT. Installed with the shadcn CLI.
 
@@ -80,7 +80,7 @@ const part = (item) => {
   return out.join("\n\n");
 };
 
-const full = `# Alterbyte UI ${version}: full reference
+const full = `# Dense UI by Alterbyte ${version}: full reference
 
 ${rules}
 

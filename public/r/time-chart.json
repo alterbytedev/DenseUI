@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "time-chart",
-  "title": "Alterbyte UI time chart",
+  "title": "Dense UI time chart",
   "description": "Time chart: lines or stacked areas, limit line, table view. Built on Recharts.",
   "dependencies": [
     "recharts@^3.11.3",

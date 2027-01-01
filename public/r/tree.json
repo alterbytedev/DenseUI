@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tree",
-  "title": "Alterbyte UI tree",
+  "title": "Dense UI tree",
   "description": "Resource tree with keyboard support and filter.",
   "registryDependencies": [
     "@alterbyte/foundation"

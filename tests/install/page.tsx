@@ -45,7 +45,7 @@ export default function Page() {
     <ThemeProvider>
     <DensityProvider>
       <AppShell>
-        <AppHeader><b>ALTERBYTE UI</b><Badge tone="ok">INSTALLED</Badge><span className="ml-auto flex gap-2"><ThemeSwitch /><DensitySwitch /></span></AppHeader>
+        <AppHeader><b>DENSE UI</b><Badge tone="ok">INSTALLED</Badge><span className="ml-auto flex gap-2"><ThemeSwitch /><DensitySwitch /></span></AppHeader>
         <Toolbar landmark aria-label="Actions"><ToolbarButton variant="primary">Start</ToolbarButton><ToolbarButton className="px-6">Wide</ToolbarButton>
           <Dialog title="About" trigger={<ToolbarButton>Dialog</ToolbarButton>}>A dialog</Dialog>
           <ConfirmDialog title="Stop host?" confirmLabel="Stop" trigger={<ToolbarButton>Confirm</ToolbarButton>} onConfirm={() => { toast({ title: "Host stopped", tone: "ok" }); }} />

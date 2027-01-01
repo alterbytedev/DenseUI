@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "date-picker",
-  "title": "Alterbyte UI date picker",
+  "title": "Dense UI date picker",
   "description": "DatePicker, DateRangePicker with shortcuts, DateTimePicker and TimeInput.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

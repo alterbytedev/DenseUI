@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "object-header",
-  "title": "Alterbyte UI object header",
+  "title": "Dense UI object header",
   "description": "Name, status, facts and actions of the thing on screen.",
   "registryDependencies": [
     "@alterbyte/foundation"

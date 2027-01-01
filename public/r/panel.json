@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "panel",
-  "title": "Alterbyte UI panel",
+  "title": "Dense UI panel",
   "description": "Panel, PanelGrid: titled frames on a 12-column grid.",
   "registryDependencies": [
     "@alterbyte/foundation"

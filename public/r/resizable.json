@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "resizable",
-  "title": "Alterbyte UI resizable",
+  "title": "Dense UI resizable",
   "description": "Two panes with a divider to drag.",
   "registryDependencies": [
     "@alterbyte/foundation"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "navigation-menu",
-  "title": "Alterbyte UI navigation menu",
+  "title": "Dense UI navigation menu",
   "description": "Site navigation with panels of links.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

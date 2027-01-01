@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "desktop-only",
-  "title": "Alterbyte UI desktop only",
+  "title": "Dense UI desktop only",
   "description": "DesktopOnly: a message on screens too narrow for a dense page.",
   "registryDependencies": [
     "@alterbyte/foundation"

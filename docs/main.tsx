@@ -169,11 +169,11 @@ function UseWithAi() {
       <p className="doc-lead">Give your coding agent one file and it knows every part of the kit: the rules, how to install it, the TypeScript types and a working example of each.</p>
       <h2>1. Paste this into your agent</h2>
       <p>Replace the last line with what you want built.</p>
-      <Code label="Prompt">{`Use the Alterbyte UI kit. First read all of ${siteUrl()}llms-full.txt\nand follow its rules. You are done when "npx tsc --noEmit" passes.\n\nBuild: <describe your screen>`}</Code>
+      <Code label="Prompt">{`Use the Dense UI by Alterbyte kit. First read all of ${siteUrl()}llms-full.txt\nand follow its rules. You are done when "npx tsc --noEmit" passes.\n\nBuild: <describe your screen>`}</Code>
       <h2>2. Or keep a copy in your project</h2>
       <p>Some agents shorten web pages and lose details. A local file is read as it is.</p>
-      <Code label="Download command">{`curl -o alterbyte-ui.txt ${siteUrl()}llms-full.txt`}</Code>
-      <p>Then tell the agent to read <code>alterbyte-ui.txt</code>. Download it again after an update.</p>
+      <Code label="Download command">{`curl -o dense-ui.txt ${siteUrl()}llms-full.txt`}</Code>
+      <p>Then tell the agent to read <code>dense-ui.txt</code>. Download it again after an update.</p>
       <h2>The files</h2>
       <Cards items={[
         { href: "llms-full.txt", title: "llms-full.txt", text: "Everything, about 150 KB. Give this one to agents that write code." },
@@ -222,7 +222,7 @@ function Docs() {
     <AppShell>
       <AppHeader>
         <SiteMenu />
-        <AppBrand name="ALTERBYTE UI" logo={<><Wordmark /><b>UI</b></>} title={title} />
+        <AppBrand name="Dense UI by Alterbyte" logo={<><Wordmark /><b>Dense UI</b></>} title={title} />
         <CommandPalette label="Search the docs" placeholder="Component name..." trigger={<SearchButton>Search components...</SearchButton>}
           groups={[
             ...GROUPS.map((group) => ({ label: group, items: PAGES.filter((p) => p.group === group).map((p) => ({ id: p.id, label: p.title, keywords: p.summary, run: () => go(p.id) })) })),
@@ -246,7 +246,7 @@ function Docs() {
           </article>
         </Main>
       </AppBody>
-      <StatusBar><span>Alterbyte UI {__VERSION__}</span><span>MIT license</span></StatusBar>
+      <StatusBar><span>Dense UI by Alterbyte {__VERSION__}</span><span>MIT license</span></StatusBar>
     </AppShell>
   );
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert",
-  "title": "Alterbyte UI alert",
+  "title": "Dense UI alert",
   "description": "A message that stays on the page.",
   "registryDependencies": [
     "@alterbyte/foundation",

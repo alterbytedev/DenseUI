@@ -1,33 +1,19 @@
-# Alterbyte UI
+# Dense UI by Alterbyte
 
-Dense UI components for ops consoles and admin apps. React 19 + TypeScript, styled by density tokens, ready for Tailwind CSS v4.
+Very dense React components for operations consoles and admin apps. React 19 + TypeScript, sized by density tokens, ready for Tailwind CSS v4. Free and MIT licensed.
 
-Version 0.11.0 ([what changed](CHANGELOG.md)). Free and MIT licensed.
+**[Live demo](https://denseui.alterbytelabs.com/demo/)** · **[Documentation](https://denseui.alterbytelabs.com)** · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-- Docs and live demo: <https://denseui.alterbytelabs.com> (to build it yourself: `npm run build:docs`, then `npx vite preview docs`)
-- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+[![The operations console of the demo: key figures, charts, SQL list and session grid on one screen](docs/public/og.png)](https://denseui.alterbytelabs.com/demo/)
 
-Tested in Chromium only. Not yet tested: Firefox, Safari, real phones, screen readers, React 18.
+- **Dense:** 18 px read-only rows and 12 px text by default, with two roomier densities.
+- **Complete:** data grid, charts, trees, date pickers, overlays, app shell, sign-in and settings screens.
+- **Yours:** the shadcn CLI copies the source into your app. There is no package to depend on.
+- **Keyboard and themes:** every component works from the keyboard, in light and dark, left to right and right to left.
 
-## For AI agents
+## Quick start
 
-[llms.txt](llms.txt) is the short index; [llms-full.txt](llms-full.txt) has the rules, every type and an example for each part. Both are generated: `npm run build:llms`.
-
-## Densities
-
-| Name | Control height | Text |
-| --- | --- | --- |
-| ultra (default) | 24 px | 12 px |
-| compact | 28 px | 13 px |
-| comfortable | 32 px | 14 px |
-
-Set it with `<html data-density="ultra">`, on any container, or with `<DensityProvider>` and `<DensitySwitch />`.
-
-## Use it in Next.js
-
-The registry is served by the docs site. To work from a clone instead, run `npm install && npm run registry` and use `http://127.0.0.1:4877/r/{name}.json`.
-
-Then in your own app:
+In a Next.js app:
 
 ```bash
 npx shadcn@latest init
@@ -35,7 +21,7 @@ npx shadcn@latest registry add @alterbyte=https://denseui.alterbytelabs.com/r/{n
 npx shadcn@latest add @alterbyte/all        # or one part: @alterbyte/data-grid
 ```
 
-The files land in `components/alterbyte/`. A part brings along what it needs. Add one line to `app/globals.css`, next to the other imports:
+The files land in `components/alterbyte/`. A part brings along what it needs. Add the second line to `app/globals.css`:
 
 ```css
 @import "tailwindcss";
@@ -48,11 +34,21 @@ With a `src/` folder the line is the same, because `components/` moves too.
 import { Button } from "@/components/alterbyte/button";
 ```
 
-### Without Tailwind
+## Densities
+
+| Name | Control height | Text |
+| --- | --- | --- |
+| ultra (default) | 24 px | 12 px |
+| compact | 28 px | 13 px |
+| comfortable | 32 px | 14 px |
+
+Set it with `<html data-density="ultra">`, on any container, or with `<DensityProvider>` and `<DensitySwitch />`. On phones (up to 640 px) every density uses 14 px text, and fields use 16 px so the page does not zoom.
+
+## Without Tailwind
 
 The grid, tabs, toolbar and chart also need the packages listed in [THIRD_PARTY.md](THIRD_PARTY.md). Copy `registry/alterbyte/` into your app and import `alterbyte.css` instead of `tailwind.css`. The components look the same.
 
-### Tailwind utilities
+## Tailwind utilities
 
 They follow the density of the nearest `data-density`:
 
@@ -78,7 +74,7 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `toolbar` | Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator |
 | `breadcrumb` | Breadcrumb, BreadcrumbItem |
 | `object-header` | ObjectHeader: name, status, facts and actions |
-| `stat-strip` | StatStrip, StatGroup, Stat |
+| `stat-strip` | StatStrip, StatGroup, Stat (a figure can open what is behind it) |
 | `panel` | Panel, PanelGrid (12 columns) |
 | `time-chart` | TimeChart, TimeChartPanel: lines or stacked areas, limit line, table view |
 | `meter`, `sparkline`, `status` | Meter, BarValue, Sparkline, StatusDot, StatusText |
@@ -106,7 +102,7 @@ Classes you pass in `className` win over the kit: `<Button className="px-6">`.
 | `basics` | Kbd, Separator, Skeleton, Spinner, AspectRatio, ScrollArea, Typography |
 | `chat`, `trace`, `questionnaire` | Message, Bubble, MessageScroller, Attachment, Trace, Questionnaire |
 
-On phones (up to 640 px) the sidebar goes on top and panels go under each other. Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
+On phones the sidebar goes on top and panels go under each other. Read-only rows (18, 21 or 25 px) are denser than rows you can click (24, 28 or 32 px).
 
 ### Build a console
 
@@ -173,15 +169,28 @@ Without React, put `data-theme="dark"` (or `"system"`) on any element: everythin
 </ThemeProvider>
 ```
 
+## Supported
+
+React 19 and Tailwind CSS v4 (Tailwind is optional). Browser tests run in Chromium. Not yet tested: Firefox, Safari, screen readers, React 18.
+
+Since 1.0.0 the kit follows [semantic versioning](https://semver.org/): removing or renaming an export, a prop, a token, a class name or a registry item raises the major number.
+
+## For AI agents
+
+[llms.txt](llms.txt) is the short index; [llms-full.txt](llms-full.txt) has the rules, every type and an example for each part. Both are generated: `npm run build:llms`.
+
 ## Develop
 
 Needs Node 22.12 or newer.
 
 ```bash
+git clone https://github.com/alterbytedev/DenseUI.git
+cd DenseUI
 npm install
 npx playwright install chromium   # once
 npm run dev                       # demo: operations console, settings and sign-in screens
 npm run docs                      # docs site
+npm run registry                  # registry for your own apps: http://127.0.0.1:4877/r/{name}.json
 npm run check                     # types, unit tests, licenses, generated files, browser and accessibility tests
 npm run test:install              # installs the kit into a fresh Next.js app; needs network
 ```

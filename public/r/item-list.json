@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "item-list",
-  "title": "Alterbyte UI items",
+  "title": "Dense UI items",
   "description": "ItemList, Item and Marker.",
   "registryDependencies": [
     "@alterbyte/foundation"

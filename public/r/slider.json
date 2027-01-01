@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider",
-  "title": "Alterbyte UI slider",
+  "title": "Dense UI slider",
   "description": "A number or a range.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

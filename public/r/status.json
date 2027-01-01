@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status",
-  "title": "Alterbyte UI status",
+  "title": "Dense UI status",
   "description": "StatusDot and StatusText.",
   "registryDependencies": [
     "@alterbyte/foundation"

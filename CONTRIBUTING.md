@@ -48,7 +48,7 @@ npm run test:install     # installs the kit into a fresh Next.js app; needs netw
 
 Semantic versioning. Because the kit is copied into apps with the shadcn CLI, these count as breaking: removing or renaming an export, a prop, a token, a class name or a registry item, or changing what a density measures.
 
-Before 1.0.0 a breaking change raises the minor number (0.1.0 to 0.2.0). From 1.0.0 it raises the major number.
+A breaking change raises the major number (1.4.0 to 2.0.0).
 
 Changes collect under `## [Unreleased]` at the top of `CHANGELOG.md`, in `### Added`, `### Changed`, `### Fixed` or `### Removed`.
 
@@ -56,6 +56,6 @@ To release:
 
 1. `npm run release` dates those changes and raises the number in `package.json` and the lock file: the patch number when there are only fixes, the minor number otherwise. `npm run release -- 1.0.0` asks for a new major number.
 2. Run `npm run check` and `npm run test:install`.
-3. Commit, then tag: `git tag -a v0.6.0 -m "v0.6.0"`.
+3. Commit, then tag: `git tag -a v1.1.0 -m "v1.1.0"`.
 
 The unit tests fail while `registry/` or `registry.json` differ from the last tag and the number has not been raised.

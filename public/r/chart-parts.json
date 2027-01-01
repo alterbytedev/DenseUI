@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-parts",
-  "title": "Alterbyte UI chart parts",
+  "title": "Dense UI chart parts",
   "description": "Number formats and series colors shared by the charts.",
   "registryDependencies": [
     "@alterbyte/foundation"

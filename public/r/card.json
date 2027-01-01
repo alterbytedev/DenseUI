@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card",
-  "title": "Alterbyte UI card",
+  "title": "Dense UI card",
   "description": "A box of related content.",
   "registryDependencies": [
     "@alterbyte/foundation"

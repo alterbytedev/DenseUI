@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu",
-  "title": "Alterbyte UI menu",
+  "title": "Dense UI menu",
   "description": "Dropdown menu with groups, check and radio items and submenus. Built on Base UI.",
   "dependencies": [
     "@base-ui/react@^1.10.0"

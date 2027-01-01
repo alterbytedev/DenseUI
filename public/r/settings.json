@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "settings",
-  "title": "Alterbyte UI settings layout",
+  "title": "Dense UI settings layout",
   "description": "SettingsLayout, SettingsGroup, SettingRow.",
   "registryDependencies": [
     "@alterbyte/foundation",

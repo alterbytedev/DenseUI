@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pagination",
-  "title": "Alterbyte UI pagination",
+  "title": "Dense UI pagination",
   "description": "Page numbers.",
   "registryDependencies": [
     "@alterbyte/foundation"

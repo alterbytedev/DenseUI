@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state",
-  "title": "Alterbyte UI empty state",
+  "title": "Dense UI empty state",
   "description": "Message for a place with nothing to show.",
   "registryDependencies": [
     "@alterbyte/foundation"
